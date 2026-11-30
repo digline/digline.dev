@@ -113,7 +113,7 @@ home:
     title_quiet: "What got worse?"
     lede: "A tool the agent now calls in another order, a new model version, one prompt rewritten in an application that has three. The agent still finishes its turns, the tests pass, the demo works, and one answer a customer relied on is worse than it was."
     question: "Worse, or just different? Run it twice and the scores move on their own."
-    answer: "digline records what your agent, or your prompts, say to the model and what comes back — Python, Java or Node, in process or through a proxy, the code unchanged — proposes a first suite from those recordings, and from then on gates every change against a run a person approved. For an agent: steps, tool order, cost and answers, episode by episode. For a prompt: its own suite and its own verdict."
+    answer: "digline records what your agent, or your prompts, say to the model and what comes back — Python, Java or Node, the code unchanged through the proxy; in process, one wrapper and one with per turn — proposes a first suite from those recordings, and from then on gates every change against a run a person approved. For an agent: steps, tool order, cost and answers, episode by episode. For a prompt: its own suite and its own verdict."
     found: "We found this because our own noise floor turned out to be wider than the tolerance we had declared."
     requires: "Requires Python {python}"
     start: "Start here"
@@ -190,7 +190,7 @@ home:
     work:
       recorder:
         name: "The recorder"
-        text: "Python in process, Java and Node through an interceptor, any SDK through the proxy: the application is not changed."
+        text: "Any SDK through the proxy, the code unchanged; in process, Python with one wrapper and one with per turn, Java and Node with a hook on the client the application builds."
       suggest:
         name: "digline suggest"
         text: "A first suite proposed from the recordings, with an assistant if you name a model; every yes is a person&rsquo;s."
