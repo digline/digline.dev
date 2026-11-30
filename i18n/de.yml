@@ -87,7 +87,7 @@ home:
     title_quiet: Was ist schlechter geworden?
     lede: Ein Tool, das der Agent jetzt in anderer Reihenfolge aufruft, eine neue Modellversion, ein umgeschriebener Prompt in einer Anwendung, die drei davon hat. Der Agent bringt seine Turns weiterhin zu Ende, die Tests laufen durch, die Demo funktioniert, und eine Antwort, auf die sich ein Kunde verlassen hat, ist schlechter als zuvor.
     question: Schlechter oder nur anders? Lass es zweimal laufen, und die Scores bewegen sich von selbst.
-    answer: 'digline zeichnet auf, was dein Agent oder deine Prompts an das Modell schicken und was zurückkommt — Python, Java oder Node, im Prozess oder über einen Proxy, ohne Änderung am Code —, schlägt aus diesen Aufzeichnungen eine erste Suite vor und lässt von da an jede Änderung nur durch ein gate gegen einen run, den ein Mensch freigegeben hat. Für einen Agenten: Schritte, Reihenfolge der Tool-Aufrufe, Kosten und Antworten, Episode für Episode. Für einen Prompt: eine eigene Suite und ein eigenes Urteil.'
+    answer: 'digline zeichnet auf, was dein Agent oder deine Prompts an das Modell schicken und was zurückkommt — Python, Java oder Node, über den Proxy ohne Änderung am Code; im Prozess ein Wrapper und ein with pro Turn —, schlägt aus diesen Aufzeichnungen eine erste Suite vor und prüft von da an jede Änderung gegen einen run, den ein Mensch freigegeben hat. Für einen Agenten: Schritte, Reihenfolge der Tools, Kosten und Antworten, Episode für Episode. Für einen Prompt: eine eigene Suite und ein eigenes Urteil.'
     found: Aufgefallen ist uns das, weil unser eigener noise floor breiter war als die Toleranz, die wir festgelegt hatten.
     requires: Benötigt Python {python}
     start: Hier starten
@@ -150,7 +150,7 @@ home:
     work:
       recorder:
         name: Der Recorder
-        text: 'Python im Prozess, Java und Node über einen Interceptor, jedes SDK über den Proxy: die Anwendung wird nicht geändert.'
+        text: Jedes SDK über den Proxy, ohne Änderung am Code; im Prozess Python mit einem Wrapper und einem with pro Turn, Java und Node mit einem Hook am Client, den die Anwendung erzeugt.
       suggest:
         name: digline suggest
         text: Eine erste Suite, vorgeschlagen aus den Aufzeichnungen, mit einem Assistenten, wenn du ein Modell angibst; jedes Ja stammt von einem Menschen.
@@ -369,7 +369,7 @@ source_keys:
       title: 643212005eca
       title_accent: 715190aecf13
     hero:
-      answer: f5271a563ecd
+      answer: c8ac3fe11590
       facts:
         exit_code: 2b1739c50e37
         no_key: ff65c9ef70d1
@@ -461,7 +461,7 @@ source_keys:
           text: 1094d2f34130
         recorder:
           name: f87ca4ac9799
-          text: 3bdab89fb0db
+          text: 5ad695e20479
         suggest:
           name: fdd8d8cd34bc
           text: b91516bc35e5

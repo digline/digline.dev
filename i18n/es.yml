@@ -87,7 +87,7 @@ home:
     title_quiet: ¿Qué empeoró?
     lede: Una herramienta que el agente ahora llama en otro orden, una nueva versión del modelo, un prompt reescrito en una aplicación que tiene tres. El agente sigue completando sus turnos, las pruebas pasan, la demostración funciona, y una respuesta de la que dependía un cliente es peor que antes.
     question: ¿Peor, o solo distinta? Ejecútalo dos veces y las puntuaciones se mueven por sí solas.
-    answer: 'digline registra lo que tu agente, o tus prompts, le dicen al modelo y lo que llega de vuelta — Python, Java o Node, en proceso o a través de un proxy, sin cambiar el código —, propone una primera suite a partir de esos registros y, a partir de entonces, hace pasar cada cambio por un gate frente a un run que una persona aprobó. Para un agente: pasos, orden de herramientas, coste y respuestas, episodio a episodio. Para un prompt: su propia suite y su propio veredicto.'
+    answer: 'digline registra lo que tu agente, o tus prompts, le dicen al modelo y lo que vuelve — Python, Java o Node, el código sin tocar a través del proxy; en proceso, un wrapper y un with por turno —, propone una primera suite a partir de esos registros y, desde ahí, somete a un gate cada cambio frente a un run que una persona aprobó. Para un agente: pasos, orden de las herramientas, coste y respuestas, episodio a episodio. Para un prompt: su propia suite y su propio veredicto.'
     found: Nos dimos cuenta porque nuestro propio noise floor resultó ser más ancho que la tolerancia que habíamos declarado.
     requires: Requiere Python {python}
     start: Empieza aquí
@@ -150,7 +150,7 @@ home:
     work:
       recorder:
         name: El recorder
-        text: 'Python en proceso, Java y Node a través de un interceptor, cualquier SDK a través del proxy: la aplicación no se modifica.'
+        text: Cualquier SDK a través del proxy, con el código sin tocar; en proceso, Python con un wrapper y un with por turno, Java y Node con un hook en el cliente que construye la aplicación.
       suggest:
         name: digline suggest
         text: Una primera suite propuesta a partir de los registros, con un asistente si indicas un modelo; cada sí es de una persona.
@@ -369,7 +369,7 @@ source_keys:
       title: 643212005eca
       title_accent: 715190aecf13
     hero:
-      answer: f5271a563ecd
+      answer: c8ac3fe11590
       facts:
         exit_code: 2b1739c50e37
         no_key: ff65c9ef70d1
@@ -461,7 +461,7 @@ source_keys:
           text: 1094d2f34130
         recorder:
           name: f87ca4ac9799
-          text: 3bdab89fb0db
+          text: 5ad695e20479
         suggest:
           name: fdd8d8cd34bc
           text: b91516bc35e5
