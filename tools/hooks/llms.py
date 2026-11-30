@@ -222,6 +222,11 @@ DESCRIPTIONS: dict[str, str] = {
         "set declared per case in a `suite.py`, and why an empty selection must "
         "never pass alone"
     ),
+    "product/retrieval-gate.md": (
+        "How to gate a retriever with no model: a target that returns the ids "
+        "of the sections it found, exact checks, a reference and a comparison, "
+        "at a cost of zero"
+    ),
     "product/tools.md": (
         "How to detect a rewritten MCP tool description: a canonical "
         "`tools/list` dump declared as an artifact, and the stale dump that "

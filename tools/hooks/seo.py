@@ -216,6 +216,11 @@ PRODUCT: dict[str, tuple[str, str]] = {
         "declare the offered set per case in a suite.py, and two checks cover "
         "what was invented, what leaked and what went missing.",
     ),
+    "product/retrieval-gate.md": (
+        "A retrieval gate without a model",
+        "How to gate the step that picks the sections a model will read: a "
+        "target returns their ids, exact checks hold them, and no model is called.",
+    ),
     "product/tools.md": (
         "Watching an MCP server",
         "How to tell whether an MCP server's tool descriptions changed under "
