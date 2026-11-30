@@ -249,6 +249,7 @@ nav:
           - Metrics: product/metrics.md
           - Calibrating a judge: product/calibration.md
           - Testing a selection: product/selection.md
+          - A retrieval gate without a model: product/retrieval-gate.md
           - Watching an MCP server: product/tools.md
           - Suites as data: product/declarative.md
           - digline for Java: product/record-java.md
