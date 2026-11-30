@@ -87,7 +87,7 @@ home:
     title_quiet: Cosa è peggiorato?
     lede: Uno strumento che l&rsquo;agente ora chiama in un altro ordine, una nuova versione del modello, un prompt riscritto in un&rsquo;applicazione che ne ha tre. L&rsquo;agente porta ancora a termine i suoi turni, i test passano, la demo funziona, e una risposta su cui un cliente contava è peggiore di prima.
     question: Peggiore, o solo diversa? Eseguilo due volte e i punteggi si muovono da soli.
-    answer: 'digline registra ciò che il tuo agente, o i tuoi prompt, dicono al modello e ciò che torna indietro — Python, Java o Node, nel processo o tramite un proxy, senza modifiche al codice — propone una prima suite a partire da quelle registrazioni, e da lì in poi sottopone ogni modifica a un gate rispetto a un run che una persona ha approvato. Per un agente: passi, ordine degli strumenti, costo e risposte, episodio per episodio. Per un prompt: la sua suite e il suo verdetto.'
+    answer: 'digline registra ciò che il tuo agente, o i tuoi prompt, dicono al modello e ciò che torna indietro — Python, Java o Node, il codice invariato attraverso il proxy; in process, un wrapper e un with per turno — propone una prima suite a partire da quelle registrazioni, e da lì in poi mette un gate a ogni modifica rispetto a un run che una persona ha approvato. Per un agente: passi, ordine degli strumenti, costo e risposte, episodio per episodio. Per un prompt: la sua suite e il suo verdetto.'
     found: Ce ne siamo accorti perché il nostro stesso noise floor è risultato più largo della tolleranza che avevamo dichiarato.
     requires: Richiede Python {python}
     start: Inizia qui
@@ -150,7 +150,7 @@ home:
     work:
       recorder:
         name: Il recorder
-        text: 'Python nel processo, Java e Node tramite un interceptor, qualsiasi SDK tramite il proxy: l&rsquo;applicazione non viene modificata.'
+        text: Qualsiasi SDK attraverso il proxy, il codice invariato; in process, Python con un wrapper e un with per turno, Java e Node con un hook sul client che l&rsquo;applicazione costruisce.
       suggest:
         name: digline suggest
         text: Una prima suite proposta a partire dalle registrazioni, con un assistente se indichi un modello; ogni sì è di una persona.
@@ -369,7 +369,7 @@ source_keys:
       title: 643212005eca
       title_accent: 715190aecf13
     hero:
-      answer: f5271a563ecd
+      answer: c8ac3fe11590
       facts:
         exit_code: 2b1739c50e37
         no_key: ff65c9ef70d1
@@ -461,7 +461,7 @@ source_keys:
           text: 1094d2f34130
         recorder:
           name: f87ca4ac9799
-          text: 3bdab89fb0db
+          text: 5ad695e20479
         suggest:
           name: fdd8d8cd34bc
           text: b91516bc35e5
