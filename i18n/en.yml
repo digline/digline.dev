@@ -190,7 +190,7 @@ home:
     work:
       recorder:
         name: "The recorder"
-        text: "Python in process, Java and Node through an interceptor, any SDK through the proxy: the application is not changed."
+        text: "Any SDK through the proxy, the code unchanged; in process, Python with one wrapper and one with per turn, Java and Node with a hook on the client the application builds."
       suggest:
         name: "digline suggest"
         text: "A first suite proposed from the recordings, with an assistant if you name a model; every yes is a person&rsquo;s."
