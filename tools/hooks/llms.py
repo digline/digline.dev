@@ -990,6 +990,11 @@ DESCRIPTIONS: dict[str, str] = {
         "recorded per kind of judge; accepted, the digest per kind of judge "
         "built in 1.3.0, the table not built"
     ),
+    "product/adr/0069-an-expectation-per-case.md": (
+        "Three ways a hand-written case could declare what a check expects of "
+        "it, a needle or a rubric read by a key's name, and the one "
+        "recommended; proposed, not accepted, not built"
+    ),
     # Writing
     "blog/index.md": (
         "The posts, newest first, each with the runs behind it \u2014 written "

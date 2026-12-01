@@ -785,6 +785,11 @@ PRODUCT: dict[str, tuple[str, str]] = {
         "Why a suite.toml may give its judge a max_tokens, a temperature and "
         "a price, and why the instruction is recorded per kind of judge.",
     ),
+    "product/adr/0069-an-expectation-per-case.md": (
+        "ADR 0069: an expectation per case",
+        "A proposal: how a hand-written case could say what it expects of a "
+        "check, and why a case that says nothing is not asked that check.",
+    ),
     "product/walkthroughs/index.md": (
         "Walkthroughs",
         "Come to see how digline is used: five applications, from the first "
