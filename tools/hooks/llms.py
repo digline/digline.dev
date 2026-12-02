@@ -995,6 +995,11 @@ DESCRIPTIONS: dict[str, str] = {
         "it, a needle or a rubric read by a key's name, and the one "
         "recommended; proposed, not accepted, not built"
     ),
+    "product/adr/0070-the-perimeter-and-the-root.md": (
+        "Four ways to let a suite record a file its root does not hold, and to "
+        "find a store below the repository's top, and the one recommended; "
+        "proposed, not accepted, not built"
+    ),
     # Writing
     "blog/index.md": (
         "The posts, newest first, each with the runs behind it \u2014 written "

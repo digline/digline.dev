@@ -790,6 +790,11 @@ PRODUCT: dict[str, tuple[str, str]] = {
         "A proposal: how a hand-written case could say what it expects of a "
         "check, and why a case that says nothing is not asked that check.",
     ),
+    "product/adr/0070-the-perimeter-and-the-root.md": (
+        "ADR 0070: the perimeter and the root",
+        "A proposal: how a suite could record a file shared by several roots "
+        "of one repository, and how a store below the top is found.",
+    ),
     "product/walkthroughs/index.md": (
         "Walkthroughs",
         "Come to see how digline is used: five applications, from the first "
