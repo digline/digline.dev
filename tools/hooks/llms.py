@@ -1024,15 +1024,15 @@ DESCRIPTIONS: dict[str, str] = {
         "Three ways to read and cap what the runs toward one measurement cost "
         "together, and the one recommended: a series named on each run, its "
         "spend read in where, explain and the state page, and a ceiling that "
-        "gives a run what the series has left; proposed, not accepted, not "
-        "built"
+        "gives a run what the series has left; accepted and built, not "
+        "released"
     ),
     "product/adr/0074-reviewed-answers-after-a-setup-changed.md": (
         "Three ways to review again, after a setup changed, the questions "
         "whose reviewed answers the earlier setup gave, and the one "
         "recommended: record import --carry, which carries the question and "
-        "its held-out membership and never a verdict; proposed, not "
-        "accepted, not built"
+        "its held-out membership and never a verdict; accepted and built, "
+        "not released"
     ),
     # Writing
     "blog/index.md": (
