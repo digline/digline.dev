@@ -801,6 +801,12 @@ PRODUCT: dict[str, tuple[str, str]] = {
         "How a suite records a file shared by several roots of one "
         "repository, and how a store below the top is found: digline.toml.",
     ),
+    "product/adr/0071-the-commands-that-do-not-measure-and-the-target.md": (
+        "ADR 0071: the commands that do not measure, and the target",
+        "A proposal: why every command pays for a suite.py that builds its "
+        "target at import, and how a person is told to build it at the first "
+        "call instead.",
+    ),
     "product/walkthroughs/index.md": (
         "Walkthroughs",
         "Come to see how digline is used: five applications, from the first "
