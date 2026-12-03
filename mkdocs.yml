@@ -284,6 +284,7 @@ nav:
           - The operator loop: product/operator.md
       - Reference:
           - "digline API": product/api.md
+          - Where digline lives in a repository: product/repository.md
           # About digline rather than about using it: the page that
           # describes every surface at once.
           - Security: product/security.md

@@ -347,6 +347,13 @@ DESCRIPTIONS: dict[str, str] = {
         "How to gate a pytest run on a digline comparison: one row per check, "
         "a suspension as a skip, and no provider call unless you ask for one"
     ),
+    "product/repository.md": (
+        "Where digline keeps its data in a repository with several instances: "
+        "digline.toml declares the roots and the files each shares, a command "
+        "climbs to the first .git to find it, --root wins and says so, and a "
+        "shared file is recorded under repo:/ with the risk between instances "
+        "stated"
+    ),
     "product/github-action.md": (
         "How the digline GitHub Action gates a pull request: which exit codes "
         "are the verdict, which are digline's without being one, and which are "
@@ -988,17 +995,17 @@ DESCRIPTIONS: dict[str, str] = {
         "A judge in a suite.toml may be a table of model, max_tokens, "
         "temperature and pricing, and the digest of its instruction is "
         "recorded per kind of judge; accepted, the digest per kind of judge "
-        "built in 1.3.0, the table not built"
+        "built in 1.3.0, the table in 1.4.0"
     ),
     "product/adr/0069-an-expectation-per-case.md": (
         "Three ways a hand-written case could declare what a check expects of "
         "it, a needle or a rubric read by a key's name, and the one "
-        "recommended; proposed, not accepted, not built"
+        "recommended; accepted and built, not released"
     ),
     "product/adr/0070-the-perimeter-and-the-root.md": (
         "Four ways to let a suite record a file its root does not hold, and to "
         "find a store below the repository's top, and the one recommended; "
-        "proposed, not accepted, not built"
+        "accepted and built, not released"
     ),
     # Writing
     "blog/index.md": (

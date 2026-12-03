@@ -337,6 +337,12 @@ PRODUCT: dict[str, tuple[str, str]] = {
         "in pytest's own report, gating on the baseline committed in your "
         "repository \u2014 and why a pytest run costs nothing by default.",
     ),
+    "product/repository.md": (
+        "Where digline lives in a repository",
+        "digline.toml at a repository's top: the roots that hold a .digline/, "
+        "the root a command uses, the files a root shares and the key they "
+        "are recorded under, and the risk between instances.",
+    ),
     "product/github-action.md": (
         "The GitHub Action",
         "digline-action, the gate on a pull request: its exit codes in three "
@@ -787,13 +793,13 @@ PRODUCT: dict[str, tuple[str, str]] = {
     ),
     "product/adr/0069-an-expectation-per-case.md": (
         "ADR 0069: an expectation per case",
-        "A proposal: how a hand-written case could say what it expects of a "
-        "check, and why a case that says nothing is not asked that check.",
+        "How a hand-written case says what it expects of a check, read by a "
+        "key's name, and why a case that says nothing is not asked that check.",
     ),
     "product/adr/0070-the-perimeter-and-the-root.md": (
         "ADR 0070: the perimeter and the root",
-        "A proposal: how a suite could record a file shared by several roots "
-        "of one repository, and how a store below the top is found.",
+        "How a suite records a file shared by several roots of one "
+        "repository, and how a store below the top is found: digline.toml.",
     ),
     "product/walkthroughs/index.md": (
         "Walkthroughs",
