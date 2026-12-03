@@ -1007,6 +1007,12 @@ DESCRIPTIONS: dict[str, str] = {
         "find a store below the repository's top, and the one recommended; "
         "accepted and built, not released"
     ),
+    "product/adr/0071-the-commands-that-do-not-measure-and-the-target.md": (
+        "Three ways to spare the commands that do not call a target the cost "
+        "of a suite.py that builds it at import, and the one recommended: the "
+        "remedy said where a suite is written and when a load was slow; "
+        "proposed, not accepted, not built"
+    ),
     # Writing
     "blog/index.md": (
         "The posts, newest first, each with the runs behind it \u2014 written "
