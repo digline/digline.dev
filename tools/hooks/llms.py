@@ -1017,8 +1017,22 @@ DESCRIPTIONS: dict[str, str] = {
         "Three ways to stop a reference promoted from a failing run from "
         "making those failures the norm, and to keep a declared case out of "
         "the reference, and the one recommended: a warning at promote, a fact "
-        "compare reads from the reference, and --exclude widened; proposed, "
-        "not accepted, not built"
+        "compare reads from the reference, and --exclude widened; accepted "
+        "and built, not released"
+    ),
+    "product/adr/0073-the-cost-of-a-series-of-runs.md": (
+        "Three ways to read and cap what the runs toward one measurement cost "
+        "together, and the one recommended: a series named on each run, its "
+        "spend read in where, explain and the state page, and a ceiling that "
+        "gives a run what the series has left; proposed, not accepted, not "
+        "built"
+    ),
+    "product/adr/0074-reviewed-answers-after-a-setup-changed.md": (
+        "Three ways to review again, after a setup changed, the questions "
+        "whose reviewed answers the earlier setup gave, and the one "
+        "recommended: record import --carry, which carries the question and "
+        "its held-out membership and never a verdict; proposed, not "
+        "accepted, not built"
     ),
     # Writing
     "blog/index.md": (
