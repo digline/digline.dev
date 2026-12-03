@@ -399,6 +399,8 @@ nav:
           - ADR 0070 — The perimeter and the root: product/adr/0070-the-perimeter-and-the-root.md
           - ADR 0071 — The commands that do not measure, and the target: product/adr/0071-the-commands-that-do-not-measure-and-the-target.md
           - ADR 0072 — Promoting a case that does not pass: product/adr/0072-promoting-a-case-that-does-not-pass.md
+          - ADR 0073 — The cost of a series of runs: product/adr/0073-the-cost-of-a-series-of-runs.md
+          - ADR 0074 — Reviewed answers after a setup changed: product/adr/0074-reviewed-answers-after-a-setup-changed.md
       # The decisions say why it is shaped this way; the roadmap says what is
       # not decided yet. Both come out of digline/digline, like everything here.
       - Changelog: product/changelog.md
