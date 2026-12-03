@@ -803,9 +803,14 @@ PRODUCT: dict[str, tuple[str, str]] = {
     ),
     "product/adr/0071-the-commands-that-do-not-measure-and-the-target.md": (
         "ADR 0071: the commands that do not measure, and the target",
-        "A proposal: why every command pays for a suite.py that builds its "
-        "target at import, and how a person is told to build it at the first "
-        "call instead.",
+        "Why every command pays for a suite.py that builds its target at "
+        "import, and how a slow import is said, with the remedy: build it at "
+        "the first call.",
+    ),
+    "product/adr/0072-promoting-a-case-that-does-not-pass.md": (
+        "ADR 0072: promoting a case that does not pass",
+        "A proposal: how promote and compare could say the cases a reference "
+        "does not pass, and how a declared case could be kept out of it.",
     ),
     "product/walkthroughs/index.md": (
         "Walkthroughs",

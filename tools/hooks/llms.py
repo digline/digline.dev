@@ -1011,7 +1011,14 @@ DESCRIPTIONS: dict[str, str] = {
         "Three ways to spare the commands that do not call a target the cost "
         "of a suite.py that builds it at import, and the one recommended: the "
         "remedy said where a suite is written and when a load was slow; "
-        "proposed, not accepted, not built"
+        "accepted and built, not released"
+    ),
+    "product/adr/0072-promoting-a-case-that-does-not-pass.md": (
+        "Three ways to stop a reference promoted from a failing run from "
+        "making those failures the norm, and to keep a declared case out of "
+        "the reference, and the one recommended: a warning at promote, a fact "
+        "compare reads from the reference, and --exclude widened; proposed, "
+        "not accepted, not built"
     ),
     # Writing
     "blog/index.md": (
