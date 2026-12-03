@@ -814,13 +814,13 @@ PRODUCT: dict[str, tuple[str, str]] = {
     ),
     "product/adr/0073-the-cost-of-a-series-of-runs.md": (
         "ADR 0073: the cost of a series of runs",
-        "A proposal: how the runs toward one measurement could be named as a "
-        "series, their spend read together, and capped by one ceiling.",
+        "How the runs toward one measurement are named as a series, their "
+        "spend read together, and capped by one ceiling.",
     ),
     "product/adr/0074-reviewed-answers-after-a-setup-changed.md": (
         "ADR 0074: reviewed answers after a setup changed",
-        "A proposal: how the questions reviewed under an earlier setup could "
-        "be carried to the setup in force, awaiting a new verdict.",
+        "How the questions reviewed under an earlier setup are carried to the "
+        "setup in force, awaiting a new verdict.",
     ),
     "product/walkthroughs/index.md": (
         "Walkthroughs",
