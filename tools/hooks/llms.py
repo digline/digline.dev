@@ -989,7 +989,7 @@ DESCRIPTIONS: dict[str, str] = {
         "first, reviewed blind, compared check by check, corrected one round "
         "at a time on the reviewed answers alone, and tested on a held-out "
         "set; a contradiction accepted at promotion only where the judge's "
-        "samples split, and at_least for k of n; accepted, not built"
+        "samples split, and at_least for k of n; accepted, built in 1.4.0"
     ),
     "product/adr/0068-a-judge-set-up-in-the-suite-toml.md": (
         "A judge in a suite.toml may be a table of model, max_tokens, "
