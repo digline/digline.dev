@@ -1000,39 +1000,38 @@ DESCRIPTIONS: dict[str, str] = {
     "product/adr/0069-an-expectation-per-case.md": (
         "Three ways a hand-written case could declare what a check expects of "
         "it, a needle or a rubric read by a key's name, and the one "
-        "recommended; accepted and built, not released"
+        "recommended; accepted, built in 1.5.0"
     ),
     "product/adr/0070-the-perimeter-and-the-root.md": (
         "Four ways to let a suite record a file its root does not hold, and to "
         "find a store below the repository's top, and the one recommended; "
-        "accepted and built, not released"
+        "accepted, built in 1.5.0"
     ),
     "product/adr/0071-the-commands-that-do-not-measure-and-the-target.md": (
         "Three ways to spare the commands that do not call a target the cost "
         "of a suite.py that builds it at import, and the one recommended: the "
         "remedy said where a suite is written and when a load was slow; "
-        "accepted and built, not released"
+        "accepted, built in 1.5.0"
     ),
     "product/adr/0072-promoting-a-case-that-does-not-pass.md": (
         "Three ways to stop a reference promoted from a failing run from "
         "making those failures the norm, and to keep a declared case out of "
         "the reference, and the one recommended: a warning at promote, a fact "
-        "compare reads from the reference, and --exclude widened; accepted "
-        "and built, not released"
+        "compare reads from the reference, and --exclude widened; accepted, "
+        "built in 1.5.0"
     ),
     "product/adr/0073-the-cost-of-a-series-of-runs.md": (
         "Three ways to read and cap what the runs toward one measurement cost "
         "together, and the one recommended: a series named on each run, its "
         "spend read in where, explain and the state page, and a ceiling that "
-        "gives a run what the series has left; accepted and built, not "
-        "released"
+        "gives a run what the series has left; accepted, built in 1.5.0"
     ),
     "product/adr/0074-reviewed-answers-after-a-setup-changed.md": (
         "Three ways to review again, after a setup changed, the questions "
         "whose reviewed answers the earlier setup gave, and the one "
         "recommended: record import --carry, which carries the question and "
-        "its held-out membership and never a verdict; accepted and built, "
-        "not released"
+        "its held-out membership and never a verdict; accepted, built in "
+        "1.5.0"
     ),
     # Writing
     "blog/index.md": (
