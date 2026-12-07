@@ -227,6 +227,12 @@ PRODUCT: dict[str, tuple[str, str]] = {
         "you: dump tools/list canonically, declare it as a digline artifact, "
         "and why a stale dump is worse than no check at all.",
     ),
+    "product/agents.md": (
+        "digline for agents",
+        "How to hold an agent whose path changes between runs: checks on its "
+        "steps that name what must hold, a judged rubric on what the customer "
+        "reads, and the noise measured so a move can be read.",
+    ),
     "product/declarative.md": (
         "Suites as data",
         "How to write a suite in a suite.toml rather than a suite.py: what the "
@@ -920,6 +926,12 @@ PRODUCT: dict[str, tuple[str, str]] = {
         "One tool description gains a clause, no name and no schema changes, "
         "and a tool stops being called — with the canonical tools/list dump "
         "declared as an artifact so the diff sits above the scores it moved.",
+    ),
+    "product/examples/support-agent.md": (
+        "Example: a support agent and its approvals",
+        "A real model with five fake tools handling refunds: no refund while "
+        "an approval is pending, the lookups in either order, the email judged, "
+        "and the model's turns replayed so CI needs no key.",
     ),
     "product/examples/operator.md": (
         "Example: a suite watched on a schedule",

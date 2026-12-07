@@ -251,6 +251,7 @@ nav:
           - Testing a selection: product/selection.md
           - A retrieval gate without a model: product/retrieval-gate.md
           - Watching an MCP server: product/tools.md
+          - digline for agents: product/agents.md
           - Suites as data: product/declarative.md
           - digline for Java: product/record-java.md
           - digline for Node: product/record-node.md
@@ -316,6 +317,7 @@ nav:
           - A team that does not write Python: product/examples/quickstart-toml.md
           - A suite watched on a schedule: product/examples/operator.md
           - An MCP server you do not control: product/examples/mcp-tools.md
+          - A support agent and its approvals: product/examples/support-agent.md
           - A whole product (digline/brief): https://github.com/digline/brief
       # A new ADR does not get its line here on main. Its three entries — this
       # line, PRODUCT in tools/hooks/seo.py, DESCRIPTIONS in tools/hooks/llms.py —
