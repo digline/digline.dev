@@ -356,8 +356,12 @@ done
 manifest="$here/.lastmod.tsv"
 : > "$manifest"
 
+# Each date is the commit's day in UTC, as tools/hooks/seo.py reads it, and not
+# %cs, its day in the committer's own zone: tools/check-sitemap.py reads today in
+# UTC, and a commit made just after midnight east of Greenwich was refused as a
+# date in the future. A past instant's UTC day is never after today's.
 if git -C "$src" rev-parse --git-dir >/dev/null 2>&1; then
-  git -C "$src" log --format='%x01%cs' --name-only |
+  TZ=UTC git -C "$src" log --date=format-local:%Y-%m-%d --format='%x01%cd' --name-only |
   awk -v OFS='\t' '
     /^\001/ { date = substr($0, 2); next }
     !NF || !date { next }
@@ -393,7 +397,7 @@ fi
 if git -C "$here" rev-parse --git-dir >/dev/null 2>&1; then
   find "$native" -name '*.md' -type f | while read -r page; do
     rel="${page#"$native"/}"
-    date="$(git -C "$here" log -1 --format=%cs -- "pages/product/$rel")"
+    date="$(TZ=UTC git -C "$here" log -1 --date=format-local:%Y-%m-%d --format=%cd -- "pages/product/$rel")"
     if [ -n "$date" ]; then
       printf 'product/%s\t%s\n' "$rel" "$date" >> "$manifest"
     fi
