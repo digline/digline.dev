@@ -131,6 +131,13 @@
 /* The question in the title holds together from 1024px up; under that it
    wraps where it falls. */
 @media (min-width: 1024px) { .lk-keep { white-space: nowrap; } }
+/* From 1024px up, the row under the title starts at the top of the bricks'
+   card rather than at its middle, one line of body text (18px × 1.6) under
+   the title, with no row gap besides. */
+@media (min-width: 1024px) {
+  .lk-hero__grid { align-items: start; row-gap: 0; }
+  .lk-hero h1 { margin-bottom: calc(18px * 1.6); }
+}
 .lk-hero__sub { font-size: 1.2rem; }
 .dg-page--look .lk-install { margin: 1.25rem 0 0; }
 .lk-install code { font: 500 .95rem/1.4 var(--mono-page); color: var(--paper); }

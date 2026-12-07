@@ -51,7 +51,7 @@ FLOORS = {
     "tokens.css": 6,
     # The look taken from euretik.com, /style/.
     "css/fonts.css": 10,  # Barlow 400/500/600 and Barlow Condensed 500/600, latin and latin-ext
-    "css/look.css": 87,  # the home (its strip of figures removed, P-1802), the band's release line, the swatches of /style/
+    "css/look.css": 90,  # the home (its strip of figures removed, P-1802), the band's release line, the swatches of /style/
     "css/tokens.css": 1,  # Euretik's :root, as copied
 }
 
