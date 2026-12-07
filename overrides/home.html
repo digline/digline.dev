@@ -27,13 +27,16 @@
 
 <section class="lk-band lk-hero" aria-labelledby="hero-h">
   <div class="lk-wide lk-hero__grid">
+    {#- The notice and the title span the grid, so the question keeps one line
+        from 1024px up (.lk-keep, look.css) at the brief's h1 size; under them,
+        the words on the left and the bricks on the right. -#}
+    {%- if notice %}
+    <p class="lk-notice lk-hero__full{% if notice.stale %} lk-notice--stale{% endif %}" data-translation-notice>
+      {%- if notice.stale %}{{ "do_not_translate.stale" | t }}{% else %}{{ "do_not_translate.notice" | t }}{% endif %}
+      <a href="{{ root }}/{{ notice.original }}" hreflang="en">{{ "do_not_translate.original" | t(date=notice.date) }}</a></p>
+    {%- endif %}
+    <h1 class="lk-hero__full" id="hero-h">{{ "home.hero.headline" | t }} <span class="lk-keep">{{ "home.hero.headline_question" | t }}</span></h1>
     <div class="lk-hero__text">
-      {%- if notice %}
-      <p class="lk-notice{% if notice.stale %} lk-notice--stale{% endif %}" data-translation-notice>
-        {%- if notice.stale %}{{ "do_not_translate.stale" | t }}{% else %}{{ "do_not_translate.notice" | t }}{% endif %}
-        <a href="{{ root }}/{{ notice.original }}" hreflang="en">{{ "do_not_translate.original" | t(date=notice.date) }}</a></p>
-      {%- endif %}
-      <h1 id="hero-h">{{ "home.hero.headline" | t }}</h1>
       <p class="lk-hero__sub">{{ "home.hero.sub" | t }}</p>
       <p class="lk-actions">
         <a class="lk-btn lk-btn--primary" href="{{ root }}/start/">{{ "home.hero.cta_start" | t }}</a>

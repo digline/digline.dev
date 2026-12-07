@@ -127,6 +127,10 @@
   align-items: center;
 }
 .lk-hero h1 { margin-bottom: 1.5rem; }
+.lk-hero__full { grid-column: 1 / -1; }
+/* The question in the title holds together from 1024px up; under that it
+   wraps where it falls. */
+@media (min-width: 1024px) { .lk-keep { white-space: nowrap; } }
 .lk-hero__sub { font-size: 1.2rem; }
 .dg-page--look .lk-install { margin: 1.25rem 0 0; }
 .lk-install code { font: 500 .95rem/1.4 var(--mono-page); color: var(--paper); }

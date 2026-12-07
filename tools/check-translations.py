@@ -863,7 +863,7 @@ def selftest() -> int:
             ("f) a notice link with no hreflang", "site/de/why/index.html",
              first_in_main(r'(data-translation-notice>.*?<a [^>]*?) hreflang="en"', r"\1"), "hreflang=None"),
             ("f) a notice marked stale on an original that has not changed", "site/it/index.html",
-             first_in_main(r'class="lk-notice"', 'class="lk-notice lk-notice--stale"'), "marked stale"),
+             first_in_main(r'class="lk-notice lk-hero__full"', 'class="lk-notice lk-hero__full lk-notice--stale"'), "marked stale"),
             ("f) a notice in words that are not the fixed ones", "site/it/index.html",
              first_in_main(r"Tradotto dall'inglese con un modello AI\.", "Tradotto automaticamente."), "the notice says"),
             ("g) a fixed text changed in a catalog", "i18n/es.yml",

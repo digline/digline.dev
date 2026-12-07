@@ -105,7 +105,8 @@ home:
       no_key: Il quickstart non richiede una chiave API
       no_server: Nessun server, nessuna telemetria
       exit_code: Exit code per la CI
-    headline: "Your agent took a different path. Worse, or just&nbsp;noise?"
+    headline: "Your agent took a different path."
+    headline_question: "Worse, or just noise?"
     sub: "Run it twice and the scores move on their own. digline measures how far they move with nothing changed, and calls a change worse only past that."
     cta_start: "Start"
     cta_example: "See the agent example"
