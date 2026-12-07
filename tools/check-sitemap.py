@@ -46,7 +46,9 @@ def main(site: str) -> int:
     if root.tag != f"{{{NS}}}urlset":
         errors.append(f"root element is {root.tag}, expected {{{NS}}}urlset")
 
-    today = datetime.date.today()
+    # Today in UTC, the zone the pages are dated in (tools/sync-docs.sh,
+    # tools/hooks/seo.py), whatever the zone of the machine running this.
+    today = datetime.datetime.now(datetime.UTC).date()
     seen: set[str] = set()
     listed: set[str] = set()
 

@@ -1017,8 +1017,16 @@ MANIFEST = ".lastmod.tsv"
 def _git_dates(root: str, *paths: str) -> dict[str, str]:
     """{path relative to root: YYYY-MM-DD of the commit that last touched it}."""
     try:
+        # The day in UTC, not %cs, the day in the committer's own zone: a
+        # commit made at 01:10 in Tokyo is the day before in UTC, and
+        # tools/check-sitemap.py, reading today in UTC, refused it as a date
+        # in the future. A past instant's UTC day is never after today's.
         out = subprocess.run(
-            ["git", "-C", root, "log", "--format=%x01%cs", "--name-only", "--", *paths],
+            [
+                "git", "-C", root, "log", "--date=format-local:%Y-%m-%d",
+                "--format=%x01%cd", "--name-only", "--", *paths,
+            ],
+            env={**os.environ, "TZ": "UTC"},
             capture_output=True,
             text=True,
             timeout=60,
