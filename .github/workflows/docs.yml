@@ -248,13 +248,14 @@ jobs:
         # is not a post.
         run: tools/check-feed.py site
 
-      - name: Check the Plex glyphs
+      - name: Check the glyphs
         # The fonts are subsets, and a browser draws a character a subset
         # lacks in the system face without a word. Every page, the
-        # presentation pages and Material's: the text each Plex face draws
-        # there, prose in Sans and code in Mono, against the cmap of each woff2,
-        # the characters Plex itself lacks aside. --selftest first: a clean page
-        # of each kind passes, a planted ✱ fails on both.
+        # presentation pages and Material's: the text each face draws there,
+        # prose and titles in Barlow with Plex Symbols behind it, code in Plex
+        # Mono, against what each woff2 serves — its cmap inside its
+        # unicode-range — the characters no face here has aside. --selftest
+        # first: a clean page of each kind passes, a planted ✱ fails on both.
         run: |
           uv run tools/check-glyphs.py --selftest
           uv run tools/check-glyphs.py site

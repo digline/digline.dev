@@ -40,8 +40,9 @@ theme:
   name: material
   custom_dir: overrides
   # No Google Fonts: no face and no stylesheet is fetched from anyone. The
-  # documentation reads in IBM Plex, served from this site by assets/fonts.css
-  # below, as the presentation pages do. The one third-party request the site
+  # documentation reads in Barlow, with IBM Plex Mono for code, served from
+  # this site by assets/css/fonts.css and assets/fonts.css below, as the
+  # presentation pages do. The one third-party request the site
   # makes is the counter, in overrides/partials/analytics.html.
   font: false
   language: en
@@ -78,8 +79,8 @@ theme:
 #
 # css/ is the look taken from euretik.com (/style/, docs/style.md): its tokens
 # first of all, so that where they and tokens.css name the same property — --ink
-# — the site's own value wins and follows the dark scheme; its faces beside
-# Plex; and look.css last, the rules that read them.
+# — the site's own value wins and follows the dark scheme; its faces, Barlow,
+# beside Plex Mono and Plex Symbols; and look.css last, the rules that read them.
 extra_css:
   - assets/css/tokens.css
   - assets/tokens.css

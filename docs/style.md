@@ -19,8 +19,8 @@ The look of digline.dev, taken from euretik.com: the tokens, the faces, what eac
 | What | Where |
 |---|---|
 | The tokens, Euretik's `:root` as copied | `docs/assets/css/tokens.css` |
-| The faces | `docs/assets/css/fonts.css`, the files in `docs/assets/fonts/` |
-| The rules that read them | `docs/assets/css/look.css` |
+| The faces | `docs/assets/css/fonts.css` (Barlow), `docs/assets/fonts.css` (Plex Mono, Plex Symbols), the files in `docs/assets/fonts/` |
+| The rules that read them | `docs/assets/css/look.css` (the home, the bands, focus), `docs/assets/theme.css` (the documentation, under Material's names), `docs/assets/pages.css` (the reading pages) |
 | The bricks | `tools/bricks/` draws them, `docs/assets/bricks/` holds the SVGs |
 
 `css/tokens.css` is a copy, from `euretik-website` at main `958340d`, and it does not update itself: the line at its top says so. It is not edited here. It is loaded first, before the site's own `tokens.css`, in `mkdocs.yml` (`extra_css`) and in `overrides/_shell.html`.
@@ -29,7 +29,7 @@ The look of digline.dev, taken from euretik.com: the tokens, the faces, what eac
 
 | Token | Value | | Used for |
 |---|---|---|---|
-| `--steel-900` | `#1C2732` | <span class="lk-swatch" style="background:#1C2732"></span> | the dark bands: the home's hero, the band at the foot of every page |
+| `--steel-900` | `#1C2732` | <span class="lk-swatch" style="background:#1C2732"></span> | the dark bands: the home's hero, the opening band of every other page, the band at the foot of every page |
 | `--steel-800` | `#263442` | <span class="lk-swatch" style="background:#263442"></span> | links in running text, underlined; the rules inside a dark band |
 | `--steel-600` | `#4B5B6B` | <span class="lk-swatch" style="background:#4B5B6B"></span> | suspended |
 | `--steel-100` | `#E8ECEF` | <span class="lk-swatch" style="background:#E8ECEF"></span> | links in running text in the dark scheme |
@@ -43,7 +43,7 @@ The look of digline.dev, taken from euretik.com: the tokens, the faces, what eac
 | `--sage` | `#3D6B57` | <span class="lk-swatch" style="background:#3D6B57"></span> | within the noise; primary buttons and action links |
 | `--sage-bg` | `#E5F0EA` | <span class="lk-swatch" style="background:#E5F0EA"></span> | not used |
 
-The file also carries the type, `--font-display` and `--font-sans`, and the measures: `--max-width` 900px, `--max-width-wide` 1180px, `--spacing-xs` to `--spacing-xl`, and `--band-pad`.
+The file also carries the type, `--font-display` and `--font-sans`, which no rule here reads: the site's `tokens.css` has `--display-page` and `--sans-page`, the same faces with Plex Symbols behind them (below), and the glyph check refuses Euretik's two anywhere but in `css/tokens.css`. And the measures: `--max-width` 900px, `--max-width-wide` 1180px, `--spacing-xs` to `--spacing-xl`, and `--band-pad`.
 
 **`--ink` is the site's, not Euretik's.** Both `tokens.css` files declare it on `:root`, and the site's is loaded second, so it wins on every page: it has a value for the dark scheme, `#e6e9ee`, and Euretik's has none — loaded last, Euretik's `#18202A` would be the text colour on a dark ground. The site's own amber, which had the same problem the other way round, is called `--caution`, so `var(--amber)` is Euretik's everywhere.
 
@@ -65,7 +65,9 @@ Titles are **Barlow Condensed**, 500 and 600. Text is **Barlow**, 400, 500 and 6
 <p class="lk-sample-display lk-sample-display--500">Barlow Condensed 500: Worse, or just noise?</p>
 <p class="lk-sample-text">Barlow 400: digline measures how far a score moves with nothing changed. <i>Barlow 500.</i> <b>Barlow 600.</b></p>
 
-The documentation and the reading pages still read in IBM Plex, from `docs/assets/fonts.css`, as they did before this look.
+Code is **IBM Plex Mono**, 400 and 500, the one IBM Plex face the pages show: cut by `tools/subset-fonts.py` to a fixed repertoire and the characters the code on the pages uses.
+
+**Symbols outside Barlow's subsets come from Plex Sans.** A few the pages use, such as → ≥ ≈ ↔ ≤ ⅔, are in neither the latin nor the latin-ext subset, nor is ẞ, which a German page may write. They are drawn by *Plex Symbols*: IBM Plex Sans 400 cut to exactly those characters, declared in `fonts.css` with a `unicode-range` of those code points only, and placed after Barlow and Barlow Condensed in `--sans-page` and `--display-page`. A character neither has, ∧ today, is drawn in the system face and listed in `NO_BARLOW_GLYPH` in `tools/plex.py`. `tools/check-glyphs.py` fails the build on any character a page shows outside Barlow and Plex Symbols, or outside Plex Mono in code, the two lists aside. To add a character: write it in the page, then run `make docs`, `uv run tools/subset-fonts.py` (it cuts Plex Symbols again and rewrites its `unicode-range`) and `make build`, and commit `docs/assets/fonts/` and `docs/assets/fonts.css`. If Plex Sans does not have it either, the script stops and names it: add it to `NO_BARLOW_GLYPH`, saying where it appears, or change the text.
 
 ## What the colours mean
 
@@ -86,6 +88,7 @@ A paragraph on a dark band, with [a link](product/agents.md) and <span class="lk
 - **Body**: 18px, line height 1.6; a paragraph is at most 68ch wide.
 - **Containers**: 1180px for a section, 900px for text.
 - **Bands**: padding clamp(3.5rem, 8vw, 7rem) above and below.
+- **The documentation** keeps the body, the 68ch and the faces, one step down in the titles so a page of reference stays dense: the page title in its dark band takes the `h2` measure, `h2` runs from 25.6px to 33.6px, `h3` is 22px. Code, tables and admonitions are a size under the text; every box has a 6px radius and no shadow; admonitions are neutral, a warning alone in the site's caution colour.
 
 ## The bricks
 
@@ -126,6 +129,6 @@ It runs `node tools/bricks/build.mjs`, which writes every scene into `docs/asset
 
 ## Licence of the faces
 
-Barlow and Barlow Condensed are © 2017 The Barlow Project Authors, under the SIL Open Font License, Version 1.1. The licence is beside the files, in `docs/assets/fonts/OFL.txt`. IBM Plex is under the same licence, in `OFL-IBM-Plex-Sans.txt` and `OFL-IBM-Plex-Mono.txt` in the same folder.
+Barlow and Barlow Condensed are © 2017 The Barlow Project Authors, under the SIL Open Font License, Version 1.1. The licence is beside the files, in `docs/assets/fonts/OFL.txt`. IBM Plex Mono and IBM Plex Sans, from which Plex Symbols is cut, are under the same licence, in `OFL-IBM-Plex-Mono.txt` and `OFL-IBM-Plex-Sans.txt` in the same folder.
 
 </div>

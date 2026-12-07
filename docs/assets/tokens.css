@@ -20,14 +20,19 @@
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* The text of every page but the bar and the band: IBM Plex, served from
-     docs/assets/fonts/ by the @font-face rules in fonts.css, over the system
-     faces above as the fallback — which is also where a character Plex has no
-     glyph for is drawn. .dg-page reads these in pages.css, and Material's
-     --md-text-font-family and --md-code-font-family are set to them in
-     theme.css. The bar and the band keep --sans: their breakpoints were
-     measured in it. */
-  --sans-page: "IBM Plex Sans", var(--sans);
+  /* The text of every page but the bar: Barlow for prose, Barlow Condensed for
+     titles (css/fonts.css), IBM Plex Mono for code (fonts.css), all served
+     from docs/assets/fonts/. Plex Symbols, after the two Barlows, draws the
+     few symbols their subsets lack (fonts.css); the system faces after it are
+     where a character none of them has is drawn (tools/plex.py,
+     NO_BARLOW_GLYPH). Use these, never Euretik's --font-sans and
+     --font-display (css/tokens.css), which have no Plex Symbols behind them:
+     the glyph check refuses those outside css/tokens.css. pages.css,
+     theme.css and css/look.css read them; Material's --md-text-font-family
+     and --md-code-font-family are set to them in theme.css. The bar keeps
+     --sans: its breakpoints were measured in it. */
+  --sans-page: "Barlow", "Plex Symbols", var(--sans);
+  --display-page: "Barlow Condensed", "Plex Symbols", "Arial Narrow", var(--sans);
   --mono-page: "IBM Plex Mono", var(--mono);
 
   /* The space between an opening band's last line and the page's first:
