@@ -232,6 +232,11 @@ DESCRIPTIONS: dict[str, str] = {
         "`tools/list` dump declared as an artifact, and the stale dump that "
         "reads as a verification that happened"
     ),
+    "product/agents.md": (
+        "How to hold an agent whose path changes between runs: `Before`, "
+        "`Never`, `Subsequence` and `MaxSteps` on its steps, a judged rubric on "
+        "its email, and the noise measured over two live runs"
+    ),
     "product/declarative.md": (
         "How to write a suite as data in a `suite.toml` rather than a "
         "`suite.py`, and which suites should stay Python"
@@ -452,6 +457,11 @@ DESCRIPTIONS: dict[str, str] = {
         "One added clause in a tool description, no name or schema changed, "
         "and the tool stops being called — the tools/list dump declared as an "
         "artifact so the run says why"
+    ),
+    "product/examples/support-agent.md": (
+        "A support agent with a real model and five fake tools: no refund "
+        "while an approval is pending, the email judged, and a replay of the "
+        "model's recorded turns that refuses a request it does not hold"
     ),
     "product/examples/operator.md": (
         "The operator loop assembled: a suite re-run on a schedule within a "
