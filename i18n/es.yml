@@ -282,17 +282,6 @@ home:
     body: Busco unos pocos equipos piloto que usen digline en proyectos reales &mdash; sobre todo equipos que construyen y mantienen soluciones de IA para terceros. A cambio obtienes soporte directo y voz en lo que se construya después.
     write_me: 'Escríbeme:'
     issue: o abre una issue en GitHub
-  strip:
-    kicker: "From the capture"
-    version: "the digline release that printed these figures"
-    samples:
-      one: "sample per case"
-      other: "samples per case"
-    worse:
-      one: "check worse after a prompt change"
-      other: "checks worse after a prompt change"
-    exit: "what digline compare exits with"
-    caption: "A canned model and judge: judge noise is not measured in this capture. The figures are what digline printed, read from {source} at build time."
   doors:
     title: "Where are you starting from?"
     agents_name: "Agents"

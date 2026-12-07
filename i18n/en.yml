@@ -121,19 +121,6 @@ home:
     cta_example: "See the agent example"
     art_alt: "Six columns of bricks: four end in sage, within the noise; one is low and terracotta, worse; one ends in grey, suspended."
 
-  # The strip under the hero: what home.json holds, by tools/hooks/home.py.
-  strip:
-    kicker: "From the capture"
-    version: "the digline release that printed these figures"
-    samples:
-      one: "sample per case"
-      other: "samples per case"
-    worse:
-      one: "check worse after a prompt change"
-      other: "checks worse after a prompt change"
-    exit: "what digline compare exits with"
-    caption: "A canned model and judge: judge noise is not measured in this capture. The figures are what digline printed, read from {source} at build time."
-
   doors:
     title: "Where are you starting from?"
     agents_name: "Agents"

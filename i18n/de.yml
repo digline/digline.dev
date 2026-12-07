@@ -282,17 +282,6 @@ home:
     body: Ich suche einige Pilotteams, die digline in echten Projekten einsetzen &mdash; besonders Teams, die KI-Lösungen für Dritte bauen und pflegen. Im Gegenzug bekommst du direkte Unterstützung und ein Mitspracherecht darüber, was als Nächstes entsteht.
     write_me: 'Schreib mir:'
     issue: oder eröffne ein GitHub-Issue
-  strip:
-    kicker: "From the capture"
-    version: "the digline release that printed these figures"
-    samples:
-      one: "sample per case"
-      other: "samples per case"
-    worse:
-      one: "check worse after a prompt change"
-      other: "checks worse after a prompt change"
-    exit: "what digline compare exits with"
-    caption: "A canned model and judge: judge noise is not measured in this capture. The figures are what digline printed, read from {source} at build time."
   doors:
     title: "Where are you starting from?"
     agents_name: "Agents"
