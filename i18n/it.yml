@@ -28,26 +28,22 @@ bar:
   drawer_title: Navigazione
   sections_label: Sezioni
   start: Inizia qui
-  why: Perché
-  walkthroughs: Percorsi guidati
   agents: Agenti
   handbook: Manuale
   docs: Docs
-  writing: Scritti
+  examples: Esempi
+  blog: Blog
+  decisions: Decisioni
   search_title: Cerca
   github: digline su GitHub
   palette: Alterna tema chiaro e scuro
   language: 'Lingua: {language}'
-  examples: "Examples"
-  blog: "Blog"
-  decisions: "Decisions"
 footer:
   columns:
     product: Prodotto
     docs: Documentazione
     contact: Contatti
   links:
-    install: Installazione
     changelog: Changelog
     why: Perché
     comparison: Confronto
@@ -58,16 +54,16 @@ footer:
     examples: Esempi
     writing: Scritti
   line: Apache-2.0 · Fatto in Italia, mantenuto in modo aperto
+  release_label: La release
+  version: digline {version}
+  scorecard: Scorecard
+  releases: Release firmate
+  style: Stile
+  euretik: Supporto commerciale e progetti di adozione a cura di {euretik}
   meta:
     label: Questo sito
     about: Informazioni
     contact: Contatti
-  release_label: "The release"
-  version: "digline {version}"
-  scorecard: "Scorecard"
-  releases: "Signed releases"
-  style: "Style"
-  euretik: "Commercial support and adoption projects by {euretik}"
 pager:
   previous: Precedente
   next: Successivo
@@ -89,83 +85,51 @@ not_found:
   title: 404 - Non trovato
 home:
   hero:
-    license: Open source, Apache-2.0
-    version: v{version}
-    version_pre_1_0: v{version}, pre-1.0
-    title: È cambiato il tuo agente, o solo un&nbsp;prompt.
-    title_quiet: Cosa è peggiorato?
-    lede: Uno strumento che l&rsquo;agente ora chiama in un altro ordine, una nuova versione del modello, un prompt riscritto in un&rsquo;applicazione che ne ha tre. L&rsquo;agente porta ancora a termine i suoi turni, i test passano, la demo funziona, e una risposta su cui un cliente contava è peggiore di prima.
-    question: Peggiore, o solo diversa? Eseguilo due volte e i punteggi si muovono da soli.
-    answer: 'digline registra ciò che il tuo agente, o i tuoi prompt, dicono al modello e ciò che torna indietro — Python, Java o Node, nel processo o tramite un proxy, senza modifiche al codice — propone una prima suite a partire da quelle registrazioni, e da lì in poi sottopone ogni modifica a un gate rispetto a un run che una persona ha approvato. Per un agente: passi, ordine degli strumenti, costo e risposte, episodio per episodio. Per un prompt: la sua suite e il suo verdetto.'
-    found: Ce ne siamo accorti perché il nostro stesso noise floor è risultato più largo della tolleranza che avevamo dichiarato.
-    requires: Richiede Python {python}
-    start: Inizia qui
-    why: Perché un riferimento nel repo
-    facts:
-      no_key: Il quickstart non richiede una chiave API
-      no_server: Nessun server, nessuna telemetria
-      exit_code: Exit code per la CI
-    headline: "Your agent took a different path."
-    headline_question: "Worse, or just noise?"
-    sub: "Run it twice and the scores move on their own. digline measures how far they move with nothing changed, and calls a change worse only past that."
-    cta_start: "Start"
-    cta_example: "See the agent example"
-    art_alt: "Six columns of bricks: four end in sage, within the noise; one is low and terracotta, worse; one ends in grey, suspended."
+    headline: Il tuo agente ha preso un percorso diverso.
+    headline_question: Peggiore, o solo rumore?
+    sub: Eseguilo due volte e i punteggi si muovono da soli. digline misura quanto si muovono senza che nulla sia cambiato, e considera peggiore una modifica solo oltre quel limite.
+    cta_start: Inizia
+    cta_example: Vedi l&rsquo;esempio dell&rsquo;agente
+    art_alt: 'Sei colonne di mattoni: quattro finiscono in verde salvia, dentro il rumore; una è bassa e color terracotta, peggiore; una finisce in grigio, sospesa.'
+  doors:
+    title: Da dove parti?
+    agents_name: Agenti
+    agents_text: 'Il percorso può cambiare da un run all&rsquo;altro: i check dicono cosa deve valere su qualsiasi percorso, e il rumore dice quando una differenza è dovuta al caso.'
+    prompts_name: Prompt &amp; RAG
+    prompts_text: Un prompt, un classificatore o una pipeline di retrieval, ciascuno con la propria suite e il proprio verdetto, a confronto con un run approvato da una persona.
+    ci_name: CI &amp; agenti di coding
+    ci_text: La GitHub Action applica il gate a una pull request rispetto alla baseline committata, pytest-digline mostra il confronto come righe di test, e un agente di coding può misurare tutto e non approvare nulla.
+  how:
+    title: Come funziona
+    record_name: Registra
+    record_text: digline registra quello che la tua applicazione dice al modello e quello che torna indietro, senza modificare il codice, e propone una prima suite a partire da quelle registrazioni.
+    noise_name: Misura il rumore
+    noise_text: 'Un check che chiede un noise floor lo ottiene, misurato sui campioni del proprio riferimento: quanto si muove un punteggio senza che nulla sia cambiato.'
+    gate_name: Gate
+    gate_text: Ogni modifica viene confrontata con un run approvato da una persona. Uno scostamento dentro il rumore non è una regressione; oltre, il check è peggiorato e il codice di uscita lo dice.
+    art_alt: 'Una banda trasparente attraversa due colonne di mattoni: la colonna verde salvia finisce dentro la banda, dentro il rumore; la colonna terracotta si ferma sotto, peggiore.'
+  examples:
+    title:
+      one: '{Number} esempio'
+      other: '{Number} esempi'
+    all: Tutti gli esempi &rarr;
+  never:
+    title: Cosa non fa
+    tools: '<b>Nessuna simulazione degli strumenti.</b> digline non risponde mai a una chiamata al posto dell&rsquo;agente: legge quello che l&rsquo;agente ha fatto.'
+    hosted: <b>Nessun servizio ospitato.</b> Prompt, output e il giudice restano nel tuo perimetro.
+    calls: <b>Nessuna chiamata propria.</b> digline non effettua chiamate di rete tranne quelle configurate dalla tua suite.
   python:
     or_newer: '{version} o successiva'
-  verdict:
-    got_worse: peggiorato
-    scale_ref: rif {score}
-    scale_run: run {score}
-    also_worse: Peggiorati anche
-    diff_head: '{path} · +{added} −{removed} righe, modificate rispetto al riferimento'
-    exit:
-      one: '{count} check è peggiorato. La CI si ferma qui.'
-      other: '{count} check sono peggiorati. La CI si ferma qui.'
-    caption:
-      one: 'Modello e giudice preregistrati, {count} campione per caso: in questa demo il rumore del giudice non viene misurato. Catturato con digline {version}, run {run} · {source}'
-      other: 'Modello e giudice preregistrati, {count} campioni per caso: in questa demo il rumore del giudice non viene misurato. Catturato con digline {version}, run {run} · {source}'
-    caption_unsampled: 'Modello e giudice preregistrati: in questa demo il rumore del giudice non viene misurato. Catturato con digline {version}, run {run} · {source}'
-  problem:
-    kicker: Il problema
-    title: Un&rsquo;applicazione LLM può peggiorare
-    title_accent: senza che nulla si rompa.
-    intro: I test passano, l&rsquo;applicazione risponde, la demo funziona. Poi una modifica al prompt, una versione del modello o l&rsquo;aggiornamento di una libreria cambia una risposta su cui il tuo cliente contava, e nella pipeline nulla lo segnala.
-    usually: Come va di solito
-    usually_items:
-      average: Rieseguire le evals e guardare la media
-      bad_day: Nessun modo per distinguere un calo reale da un giudice in giornata cattiva
-      notebook: Ciò che è stato approvato, e quando, sta nel notebook di qualcuno
-      client: Il cliente trova la regressione per primo
-    with_reference: Con un riferimento approvato nel repo
-    with_reference_items:
-      compared: Ogni modifica viene confrontata caso per caso
-      noise: Il rumore del giudice viene misurato, e un check può chiedere che un calo sia letto rispetto a quel rumore
-      file: Il riferimento è un file in una PR, con sopra un commit e un nome
-      ci: La CI si ferma prima che lo faccia il rilascio
   fits:
-    kicker: Come si inserisce
-    title: Vive nel tuo repo,
-    title_accent: non su un server.
-    intro: Nessuna iscrizione e niente da ospitare. Il riferimento è un file, e lo strumento è un pacchetto.
-    reference_title: Il riferimento è un file nel tuo repo
-    reference_text: Punteggi, prompt e configurazione del modello, committati accanto al codice. Cambia tramite una PR, quindi ogni approvazione ha un commit e un nome.
     dependencies:
       one: '{Number} dipendenza'
       other: '{Number} dipendenze'
-    dependencies_title: '{dependencies}, nessun SDK di provider'
-    dependencies_text: digline installa {names} e nient&rsquo;altro di proprio. Nessun server, nessuna telemetria, niente in hosting. In CI l&rsquo;exit code è tutta l&rsquo;interfaccia.
   stack:
-    providers_title: Provider
-    providers_text: Un plugin per ciascuno, installato solo se lo usi.
     openai_compatible: e qualsiasi endpoint compatibile con OpenAI
-    examples_title: Esempi svolti
-    examples_text: Un&rsquo;applicazione reale su ciascun framework, con la sua suite.
-    work_title: Con cosa lavori
     work:
       recorder:
         name: Il recorder
-        text: 'Python nel processo, Java e Node tramite un interceptor, qualsiasi SDK tramite il proxy: l&rsquo;applicazione non viene modificata.'
+        text: Qualsiasi SDK attraverso il proxy, senza modificare il codice; in-process, Python con un wrapper e un with per turno, Java e Node con un hook sul client che l&rsquo;applicazione costruisce.
       suggest:
         name: digline suggest
         text: Una prima suite proposta a partire dalle registrazioni, con un assistente se indichi un modello; ogni sì è di una persona.
@@ -186,13 +150,9 @@ home:
         text: 'ghcr.io/digline/digline: il quickstart gira al suo interno.'
     work_more: Cinque percorsi guidati, dalla prima chiamata registrata a un gate, ogni passo eseguito
   commands:
-    kicker: Comandi
     count:
       one: '{Number} comando'
       other: '{Number} comandi'
-    title: '{commands},'
-    title_accent: un compito ciascuno.
-    intro: Ogni comando ha la sua pagina o un posto nella guida.
     groups:
       before: Prima della suite
       record: Registra e approva
@@ -200,16 +160,9 @@ home:
       history: Storico
       maintenance: Manutenzione
   checks:
-    kicker: Check
-    title: Prima il deterministico,
-    title_accent: il giudice per ultimo.
-    count:
-      one: '{count} check'
-      other: '{count} check'
     kind_count:
       one: '{number} tipo'
       other: '{number} tipi'
-    intro: '{checks} oggi, in {kinds}. L&rsquo;elenco cresce; i tipi restano.'
     kinds:
       deterministic:
         label: Deterministici
@@ -227,95 +180,18 @@ home:
         label: Wrapper
         description: Assume la natura del check che avvolge.
   readings:
-    kicker: Senza riferimento, e con uno
-    title: Lo stesso run di eval,
-    title_accent: letto in due modi.
-    intro: Una riga del prompt è cambiata tra due run. A sinistra, i punteggi che ottieni senza un riferimento. A destra, ciò che digline stampa a confronto con quello approvato.
-    alone_head: Il nuovo run da solo
-    alone_tag: nessun riferimento
-    were_these_score: Ieri erano {score}? È cambiato qualcosa?
-    were_these_better: Ieri erano migliori? È cambiato qualcosa?
-    nothing_says: Qui nulla lo dice.
-    alone_tags:
-      no_baseline: nessuna baseline
-      no_change: nessuna modifica registrata
-      no_exit: nessun exit code
-    compare_tag: a confronto con il riferimento
-    compare_tags:
-      named: ogni check con il suo nome
-      prompt: modifica del prompt rilevata
     more_lines:
       one: … {count} altra riga
       other: … {count} altre righe
-    note: Entrambe le colonne vengono dallo stesso run catturato, digline {version}. Quella di sinistra mostra solo i punteggi nuovi; quella di destra è l&rsquo;output del confronto, abbreviato dove indicato.
-  try:
-    kicker: Provalo
-    title: Il quickstart funziona
-    title_accent: senza chiave API.
-    intro: Serve Python {python}. La guida usa modello e giudice preregistrati, così puoi vedere l&rsquo;intero ciclo prima di collegare un provider reale.
-    steps:
-      run: Esegue la suite e scrive un file di run.
-      promote: Una persona approva quel run come riferimento.
-      compare: Ogni run successivo viene verificato rispetto a quello.
-    you_type: scrivi
-    digline_prints: digline stampa
-    note: Output catturato da digline {version}, run {run}. {guide}
-    full_guide: Guida completa
-  flow:
-    kicker: In un flusso agentico
-    title: Dove si colloca il check
-    title_accent: quando le modifiche le fa un agente.
-    intro: L&rsquo;agente modifica, digline decide se la modifica può andare avanti.
-    alt: 'Diagramma animato di digline in un flusso agentico: la modifica di un agente di programmazione passa attraverso digline, un gate interno al tuo repository, che la confronta con la baseline approvata. Uno scostamento entro un noise floor dichiarato viene assorbito senza far cadere il gate, e il riepilogo lo conta; dove un check non ne dichiara nessuno decide la sua tolleranza; uno scostamento reale arriva a una persona sotto forma di dossier, e solo la firma della persona aggiorna la baseline. Quando l&rsquo;agente prova a usare promote, il server risponde che quello strumento non esiste.'
-  roadmap:
-    kicker: Roadmap
-    title: Dove sta
-    title_accent: andando
-    shipped_label: 'Rilasciato &mdash; credibilità del verdetto:'
-    shipped_text: un check che chiede un noise floor lo ottiene, misurato sui campioni del proprio riferimento, e un check che non lo chiede è deciso dalla tolleranza che il suo autore ha scritto; il lavoro aperto adesso è l&rsquo;adozione.
-    never_label: Due cose non entreranno mai nella roadmap.
-    never_text: Un servizio in hosting che riceve i tuoi payload &mdash; prompt, output e giudice restano nel tuo perimetro. E la raccolta di dati d&rsquo;uso, mai.
-    more: l&rsquo;intera roadmap, per percorsi e gate anziché per date &rarr;
-  pilots:
-    kicker: Progetti pilota
-    title: Sviluppi funzionalità LLM
-    title_accent: per i clienti?
-    body: Cerco alcuni team pilota che usino digline su progetti reali &mdash; in particolare team che sviluppano e mantengono soluzioni di AI per conto terzi. In cambio ottieni supporto diretto e voce in capitolo su cosa verrà sviluppato dopo.
-    write_me: 'Scrivimi:'
-    issue: oppure apri una issue su GitHub
-  doors:
-    title: "Where are you starting from?"
-    agents_name: "Agents"
-    agents_text: "The path can change from run to run: the checks say what must hold on any path, and the noise says when a difference is luck."
-    prompts_name: "Prompts &amp; RAG"
-    prompts_text: "A prompt, a classifier or a retrieval pipeline, each with its own suite and its own verdict, against a run a person approved."
-    ci_name: "CI &amp; coding agents"
-    ci_text: "The GitHub Action gates a pull request against the committed baseline, pytest-digline shows the comparison as test rows, and a coding agent can measure everything and approve nothing."
-  how:
-    title: "How it works"
-    record_name: "Record"
-    record_text: "digline records what your application says to the model and what comes back, the code unchanged, and proposes a first suite from those recordings."
-    noise_name: "Measure the noise"
-    noise_text: "A check that asks for a noise floor gets one, measured from its reference's own samples: how far a score moves with nothing changed."
-    gate_name: "Gate"
-    gate_text: "Every change is compared with a run a person approved. A move inside the noise is not a regression; past it, the check got worse and the exit code says so."
-    art_alt: "A see-through band across two columns of bricks: the sage column ends inside the band, within the noise; the terracotta column stops below it, worse."
-  examples:
-    title:
-      one: "{Number} example"
-      other: "{Number} examples"
-    all: "All the examples &rarr;"
-  never:
-    title: "What it does not do"
-    tools: "<b>No tool simulation.</b> digline never answers a call on the agent&rsquo;s behalf: it reads what the agent did."
-    hosted: "<b>No hosted service.</b> Prompts, outputs and the judge stay in your perimeter."
-    calls: "<b>No calls of its own.</b> digline makes no network calls except the ones your suite configures."
 
 source_keys:
   bar:
     agents: 279b44d2ab4b
+    blog: 8c6bc099534a
+    decisions: cfa6a08af3ed
     docs: 7af023c43013
     drawer_title: 3db65f8c2a7d
+    examples: e68ee04dff59
     github: 21dc59760b94
     handbook: aba68d704930
     language: c09c83fed7aa
@@ -323,9 +199,6 @@ source_keys:
     search_title: 49c266baaaa7
     sections_label: 9bae918add9a
     start: 2adc964c0847
-    walkthroughs: d5c7fe9b2175
-    why: d3ae14a50bfe
-    writing: a8bfae3eee94
   closing:
     copied: 8d525e5f158b
     copy: e21f935f11d7
@@ -342,6 +215,7 @@ source_keys:
       contact: 2b5c3d26721a
       docs: 7af023c43013
       product: fb9ef894175c
+    euretik: 8010a6a6351d
     line: 3f6f938caf22
     links:
       agents: 04acce351310
@@ -349,7 +223,6 @@ source_keys:
       comparison: 571527339d0e
       examples: e68ee04dff59
       guide: 8dd65d0952ed
-      install: 569ca49f4aaf
       metrics: a58da793c725
       reference: 71bf90935fc2
       why: d3ae14a50bfe
@@ -358,11 +231,13 @@ source_keys:
       about: 4efca0d10c5f
       contact: 2b5c3d26721a
       label: e487482d00f6
+    release_label: f28245fd1d79
+    releases: e7aa7af469fa
+    scorecard: fb99322b0290
+    style: 7e744141b40e
+    version: 4ad0198562b6
   home:
     checks:
-      count: c5547b32a0c4
-      intro: 41bbea994662
-      kicker: de07d0720955
       kind_count: d9a0cf460241
       kinds:
         aggregate:
@@ -380,8 +255,6 @@ source_keys:
         wrapper:
           description: 4d1ea81e1ea3
           label: 514b6b44a43b
-      title: 7278ca32da8e
-      title_accent: f30e6e81d891
     commands:
       count: 1bd725b48897
       groups:
@@ -390,104 +263,46 @@ source_keys:
         history: 0e7696009337
         maintenance: 17ccfa5b681e
         record: 46d054c91b00
-      intro: 1c59e5e40b2e
-      kicker: b269dc4e81a5
-      title: ef5162438554
-      title_accent: 67110764da90
+    doors:
+      agents_name: 279b44d2ab4b
+      agents_text: fe9a7253f495
+      ci_name: 36c5d9b7469c
+      ci_text: 9371cfa9a7b8
+      prompts_name: 0a030a3b6178
+      prompts_text: c60badd87879
+      title: 1a64b2329ff6
+    examples:
+      all: 4c662072611f
+      title: 99fddaea1fd5
     fits:
       dependencies: 688176f27369
-      dependencies_text: 1746d0c5acb8
-      dependencies_title: 3139ddf442b9
-      intro: 222c841abac7
-      kicker: e343d230c956
-      reference_text: 3d29a39c2d9e
-      reference_title: ca1cc1dfdd55
-      title: f5c04e5b9def
-      title_accent: dd712cf62d1a
-    flow:
-      alt: cbf58e56f5ac
-      intro: 164b5787998c
-      kicker: 173d98ef1236
-      title: 643212005eca
-      title_accent: 715190aecf13
     hero:
-      answer: f5271a563ecd
-      facts:
-        exit_code: 2b1739c50e37
-        no_key: ff65c9ef70d1
-        no_server: 04230bb3d69e
-      found: 0d2c5258beda
-      lede: 3fce3f6a4626
-      license: 2a43a93eceec
-      question: 3dea1b23a573
-      requires: 1763678e27ee
-      start: 2adc964c0847
-      title: b4a0923a0465
-      title_quiet: ff7c4f0a3a11
-      version: da95c4621978
-      version_pre_1_0: dc5c77e014f4
-      why: 054a1f39a740
-    pilots:
-      body: 29b15d6c20a8
-      issue: 3106669dcd65
-      kicker: d3d4d03a81f9
-      title: 8994e049047e
-      title_accent: 7417db1fabf8
-      write_me: cf0fa77a62bb
-    problem:
-      intro: 5a1c5304bbd3
-      kicker: e01d77b4a0bd
-      title: 85f74bafa4bf
-      title_accent: 6189e2f53760
-      usually: d75eeff66f0a
-      usually_items:
-        average: 470b8d6e36cb
-        bad_day: 0715c79452c9
-        client: aaab2e20790a
-        notebook: a0db7be7d898
-      with_reference: f310ef47822a
-      with_reference_items:
-        ci: a3b241cea305
-        compared: d7f22d7416d0
-        file: 9268df605542
-        noise: dc7d087c7c05
+      art_alt: 56634b0f745f
+      cta_example: efca987b3064
+      cta_start: e4bb9f1ece9a
+      headline: 4e235e936430
+      headline_question: ff90bd1afd05
+      sub: 955bc21b0caa
+    how:
+      art_alt: 6416f2b6b6af
+      gate_name: fa77a5252d38
+      gate_text: ec1c14565cd5
+      noise_name: 07fb1c4f9e1e
+      noise_text: 7edbac922fa3
+      record_name: bfdd510698ef
+      record_text: df8b098ed739
+      title: 9c870aa6e5e9
+    never:
+      calls: 3ea73f88a53b
+      hosted: '189576569492'
+      title: b3a53baf5dfd
+      tools: 27e311519552
     python:
       or_newer: 57613e146b4f
     readings:
-      alone_head: 1846e948b39c
-      alone_tag: 28dcce55f46b
-      alone_tags:
-        no_baseline: 66e7dd59209e
-        no_change: 28bfedef1ee1
-        no_exit: 9445b01bab55
-      compare_tag: f2b4f82048b8
-      compare_tags:
-        named: 12fe14379b00
-        prompt: f75f7cf48857
-      intro: cdd1ef9345ec
-      kicker: 8650e5adb11b
       more_lines: 42d60fe51386
-      note: f80e09cc6069
-      nothing_says: d3b6ca1bf8cc
-      title: 66fc7de21cc1
-      title_accent: b078b8d4a2d0
-      were_these_better: fd3aa25df797
-      were_these_score: 0f273f723deb
-    roadmap:
-      kicker: 92375f997ffe
-      more: 6b46556662b6
-      never_label: 7d28fb40af98
-      never_text: 33f7bcb41643
-      shipped_label: bb070b8e3da5
-      shipped_text: 6a14cbf4624e
-      title: 87ab0cab1a67
-      title_accent: 3aada874b683
     stack:
-      examples_text: df62c6ce232d
-      examples_title: 936698aa1941
       openai_compatible: 2b6834dd6a7e
-      providers_text: 94c9fedb11ec
-      providers_title: 996c32b35f21
       work:
         action:
           name: 24cb793e12c6
@@ -503,7 +318,7 @@ source_keys:
           text: 1094d2f34130
         recorder:
           name: f87ca4ac9799
-          text: 3bdab89fb0db
+          text: 5ad695e20479
         suggest:
           name: fdd8d8cd34bc
           text: b91516bc35e5
@@ -511,29 +326,6 @@ source_keys:
           name: c596285cd054
           text: 2e1e38e36753
       work_more: c60c41bbd345
-      work_title: 6ab5cd770cb2
-    try:
-      digline_prints: 49ec85ad555a
-      full_guide: 800c497de8ba
-      intro: 8efd525de5f4
-      kicker: fe6951113784
-      note: 4179237417b8
-      steps:
-        compare: 0377e3b4322c
-        promote: e037ac2caf74
-        run: 8cd21b0fa786
-      title: d6b58bd094bd
-      title_accent: 5886a3455596
-      you_type: f9f5fc63ff66
-    verdict:
-      also_worse: 3f04469d3f9b
-      caption: 713dd2a3426f
-      caption_unsampled: d084abde98f0
-      diff_head: a5d014623bd1
-      exit: 497660dffb5f
-      got_worse: ca5b318393bf
-      scale_ref: 5ae084af93a4
-      scale_run: 5537e3975c73
   nav:
     english_docs: 33b9aad6b620
   not_found:
