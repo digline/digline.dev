@@ -1082,14 +1082,15 @@ def selftest() -> int:
                                                    links("product/guide/index.html").locale), ("en", "en"))
 
         it_why = _read(site, "it/why/index.html")
-        expect("the bar marks Why on /it/why/, and leads to it",
-               bool(re.search(r'<a class="dg-nav__optional" href="\.\./\.\./it/why/" aria-current="page">', it_why)), True)
+        expect("Why is not in the bar; on /it/why/ the footer leads to it",
+               ("/why/" in re.search(r'<nav class="dg-nav".*?</nav>', it_why, re.S).group(0),
+                bool(re.search(r'<footer class="dg-foot">.*?href="\.\./\.\./it/why/"', it_why, re.S))), (False, True))
         closing = re.search(r'<p class="closing__links">(.*?)</p>', it_why, re.S).group(1)
         expect("the closing band leaves Why out on /it/why/", re.findall(r'href="[./]*([a-z/]*)"', closing),
                ["product/guide/", "agents/", "comparison/"])
         expect("the footer marks About on /it/about/, and leads to it",
                bool(re.search(r'href="\.\./\.\./it/about/" aria-current="page"', _read(site, "it/about/index.html"))), True)
-        expect("the Italian home is the home", 'class="hero__title"' in _read(site, "it/index.html"), True)
+        expect("the Italian home is the home", 'class="lk-band lk-hero"' in _read(site, "it/index.html"), True)
         expect("the Italian Why links a post, which stays English, in English",
                'href="../../blog/bad-evals-my-own/"' in it_why, True)
 
@@ -1202,9 +1203,9 @@ def selftest() -> int:
             nav = re.search(r'<nav class="dg-nav".*?</nav>', html, re.S).group(0)
             return re.findall(r'href="([^"]*)"[^>]*\saria-current=', nav)
 
-        expect("the bar marks the Handbook, and only it, on /it/handbook/03-ground-truth/; not on /it/why/",
-               (current_in_bar(it_chapter), current_in_bar(it_why)),
-               (["../../../it/handbook/"], ["../../it/why/"]))
+        # The bar has neither the Handbook nor Why: it marks nothing on either.
+        expect("the bar marks nothing on /it/handbook/03-ground-truth/ or on /it/why/",
+               (current_in_bar(it_chapter), current_in_bar(it_why)), ([], []))
 
         # The links of a translation: to a page translated into its language, the
         # translation; to one that is not, the English page. The fixture has
@@ -1216,13 +1217,13 @@ def selftest() -> int:
                (hrefs("it/why/index.html", r'class="dg-brand" href="([^"]*)"'), '<a href="../../start/">' in it_why,
                 'href="../../it/about/"' in it_why, 'href="../../about/"' in it_why),
                (["../../it/"], True, True, False))
-        expect("on /it/: the hero's Why to /it/why/, its Start to the English page, #install kept",
-               ('class="hero__link--quiet" href="../it/why/"' in _read(site, "it/index.html"),
-                'class="hero__link--primary" href="../start/"' in _read(site, "it/index.html"),
-                'href="../it/#install"' in _read(site, "it/index.html")), (True, True, True))
+        expect("on /it/: the footer's Why to /it/why/, the hero's Start to the English page, id=install kept",
+               ('href="../it/why/"' in _read(site, "it/index.html"),
+                'class="lk-btn lk-btn--primary" href="../start/"' in _read(site, "it/index.html"),
+                'id="install"' in _read(site, "it/index.html")), (True, True, True))
         de_why_html = _read(site, "de/why/index.html")
         expect("on /de/why/: Why to /de/why/, the logo to the English home (no German home), About in English",
-               ('href="../../de/why/" aria-current="page"' in de_why_html,
+               ('href="../../de/why/"' in de_why_html,
                 hrefs("de/why/index.html", r'class="dg-brand" href="([^"]*)"'), 'href="../../about/"' in de_why_html,
                 'href="../../it/about/"' in de_why_html), (True, ["../../"], True, False))
         expect("the language menu and the notice keep their links to other languages",
@@ -1230,7 +1231,7 @@ def selftest() -> int:
                 or bool(re.search(r'class="dg-lang__item" href="\.\./\.\./why/"[^>]*hreflang="en"', it_why)),
                 bool(re.search(r'data-translation-notice>.*?<a href="\.\./\.\./why/" hreflang="en"', it_why, re.S))),
                (True, True))
-        expect("English pages keep their English links", 'class="hero__link--quiet" href="./why/"' in _read(site, "index.html"),
+        expect("English pages keep their English links", 'href="./why/"' in _read(site, "index.html"),
                True)
         found, read = link_problems(site, groups, SITE_URL)
         expect("the link gate on the built fixture", (found, read > 100), ([], True))
@@ -1251,8 +1252,8 @@ def selftest() -> int:
         expect("the anchor gate on the built fixture", (errors, warnings, read > 50), ([], [], True))
         found, pages = protocol_relative_problems(site)
         not_found = _read(site, "404.html")
-        expect("the 404: its bar and footer lead to /why/ and /#install, no href starts with //, anywhere",
-               ('href="/why/"' in not_found, 'href="/#install"' in not_found, 'class="dg-brand" href="/"' in not_found,
+        expect("the 404: its bar and footer lead to /start/ and /style/, no href starts with //, anywhere",
+               ('href="/start/"' in not_found, 'href="/style/"' in not_found, 'class="dg-brand" href="/"' in not_found,
                 'class="dg-mark" src="/assets/favicon.svg"' in not_found, found, pages > 50), (True, True, True, True, [], True))
 
         def hrefs_planted(path, anchor):
@@ -1464,16 +1465,15 @@ def selftest() -> int:
         expect("the anchor gate refuses /it/why/#inesistente",
                any("leads to #inesistente, which /it/why/ does not have" in e for e in errors), True)
         errors, _, _ = anchors_planted("index.html", lambda h: h.replace(' id="install"', "", 1))
-        expect("the anchor gate refuses a home without id=install (and the footer's links to it)",
-               (any("index.html: no id 'install'" in e for e in errors),
-                any("leads to #install, which / does not have" in e for e in errors)), (True, True))
+        # Nothing on the site links to #install any more; links from elsewhere do.
+        expect("the anchor gate refuses a home without id=install",
+               any("index.html: no id 'install'" in e for e in errors), True)
         errors, _, _ = anchors_planted("product/metrics/index.html", lambda h: h.replace(' id="repeated"', ' id="repeated-renamed"', 1))
-        # Every page that links to #repeated: the home in both languages,
-        # /product/metrics/ itself, and /product/calibration/, whose section on
-        # repeated samples points there.
-        expect("the anchor gate refuses the links to a renamed id on /product/metrics/, from the home in English and Italian and from the pages that cite it",
+        # Every page that links to #repeated: /product/metrics/ itself, and
+        # /product/calibration/, whose section on repeated samples points there.
+        expect("the anchor gate refuses the links to a renamed id on /product/metrics/, from the pages that cite it",
                sorted({e.split(":")[0] for e in errors if "#repeated, which /product/metrics/ does not have" in e}),
-               ["index.html", "it/index.html", "product/calibration/index.html", "product/metrics/index.html"])
+               ["product/calibration/index.html", "product/metrics/index.html"])
         _groups.clear()
         _groups.update(groups)
         _behind.clear()
@@ -1545,7 +1545,7 @@ def selftest() -> int:
             about_html = _read(site, "it/about/index.html")
             body = re.findall(r'<a href="([^"]*)">(?:uno|due|tre|quattro|cinque|sei)</a>', about_html)
             expect("Italian Start added in the test: the Italian home's Start now leads to /it/start/",
-                   ('class="hero__link--primary" href="../it/start/"' in home, 'href="../start/"' in home), (True, False))
+                   ('class="lk-btn lk-btn--primary" href="../it/start/"' in home, 'href="../start/"' in home), (True, False))
             expect("links in a translation's Markdown: to /it/ with query and fragment, the documentation in English",
                    body, ["/it/why/", "https://digline.dev/it/why/?x=1#the-model-changes-under-you", "../../it/why/#a-prompt-is-not-code", "/product/guide/",
                           "../../it/start/", "../../it/"])

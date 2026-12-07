@@ -741,7 +741,7 @@ def selftest() -> int:
             ("e) a forbidden word, German", "site/de/why/index.html",
              first_in_main(r"(<p[^>]*>)", r"\1Die Basislinie "), "'Basislinie' translates a term"),
             ("e) a framework's name, read from the data, dropped from the home", "site/it/index.html",
-             first_in_main(r'(<span class="stackrow__name">)LangChain(</span>)', r"\1Catena\2"),
+             first_in_main(r'(<b>A )LangChain( pipeline</b>)', r"\1Catena\2"),
              "'LangChain', a term to keep"),
             ("f) no description", "docs/it/about.md", lambda t: re.sub(r"\ndescription:[^\n]*(\n  [^\n]*)*", "", t, count=1),
              "docs/it/about.md: no description"),
@@ -843,7 +843,7 @@ def selftest() -> int:
         if got != expected:
             failures.append(f"f) the Italian Why's notice: {got}, wanted {expected}")
         home = read_main(os.path.join(site, "it", "index.html"))
-        if home.notice_links != [("../", "en", None)] or "hero__notice" not in home.notice_class:
+        if home.notice_links != [("../", "en", None)] or "lk-notice" not in home.notice_class:
             failures.append(f"f) the Italian home's notice: {home.notice_class} {home.notice_links}")
         english = read_main(os.path.join(site, "why", "index.html"))
         if english.notice:
@@ -863,7 +863,7 @@ def selftest() -> int:
             ("f) a notice link with no hreflang", "site/de/why/index.html",
              first_in_main(r'(data-translation-notice>.*?<a [^>]*?) hreflang="en"', r"\1"), "hreflang=None"),
             ("f) a notice marked stale on an original that has not changed", "site/it/index.html",
-             first_in_main(r'class="hero__notice"', 'class="hero__notice hero__notice--stale"'), "marked stale"),
+             first_in_main(r'class="lk-notice"', 'class="lk-notice lk-notice--stale"'), "marked stale"),
             ("f) a notice in words that are not the fixed ones", "site/it/index.html",
              first_in_main(r"Tradotto dall'inglese con un modello AI\.", "Tradotto automaticamente."), "the notice says"),
             ("g) a fixed text changed in a catalog", "i18n/es.yml",
