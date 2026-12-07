@@ -45,8 +45,8 @@ import tinycss2
 # number in the commit that removes the rule.
 FLOORS = {
     "chrome.css": 56,
-    "fonts.css": 6,  # the six @font-face rules, out of pages.css
-    "pages.css": 176,  # the home moved in from an inline <style>
+    "fonts.css": 3,  # Plex Symbols and Plex Mono 400/500; Plex Sans out (P-1811)
+    "pages.css": 83,  # the reading pages; the old home's rules out (P-1811)
     "theme.css": 56,  # the typeset: faces, weights, code, tables, quotes, the band
     "tokens.css": 6,
     # The look taken from euretik.com, /style/.

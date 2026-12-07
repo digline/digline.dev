@@ -1,5 +1,13 @@
-/* The presentation pages — home, why, about, contact. Only what is inside the
- * bar and the band: those two live in chrome.css, and the colour in tokens.css.
+/* The presentation pages — home, Why, Start here, digline for agents, About,
+ * Contact. Only what is inside the bar and the band: those two live in
+ * chrome.css, and the colour in tokens.css and css/tokens.css.
+ *
+ * The look is euretik.com's, as /style/ (docs/style.md) sets it out: the home's
+ * rules, and the ones these pages share with the documentation — the opening
+ * band, the focus ring — are in css/look.css, loaded after this file. Here is
+ * what the reading pages alone need, at the home's measures: body 18px/1.6 in
+ * Barlow, paragraphs no wider than 68ch, titles in Barlow Condensed at the
+ * home's h1 and h2, the text in the 900px column.
  *
  * Free HTML, none of the theme. What every one of these pages keeps: no asset
  * loaded from a third party — the counter's script is the only outside request,
@@ -20,7 +28,6 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
-/* Reading width, as everywhere else on the site. */
 .dg-page {
   flex: 1 0 auto;
   width: 100%;
@@ -28,14 +35,16 @@ body {
   margin: 0 auto;
   /* --bar-room: the pill floats over the top of the page (chrome.css). */
   padding: calc(3.25rem + var(--bar-room)) 1.25rem 4.5rem;
-  font-family: var(--sans-page);
+  font: 400 18px/1.6 var(--sans-page);
 }
 
-a { color: var(--link); }
+a { color: var(--lk-link); text-underline-offset: .18em; }
 
-h1 { font-size: 2rem; line-height: 1.18; letter-spacing: -.025em; font-weight: 600; margin: 0 0 1.5rem; }
-h2 { font-size: 1.125rem; line-height: 1.35; margin: 2.5rem 0 .75rem; }
+h1, h2, h3 { font-family: var(--display-page); font-weight: 600; line-height: 1.02; letter-spacing: 0; }
+h1 { font-size: clamp(2.9rem, 7.2vw, 5.6rem); margin: 0 0 1.25rem; }
+h2 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); margin: 2.5rem 0 1.25rem; }
 h2:first-child { margin-top: 0; }
+h3 { font-size: 1.6rem; font-weight: 500; margin: 0 0 .6rem; }
 
 code {
   font-family: var(--mono-page);
@@ -48,7 +57,7 @@ code {
 pre {
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: .375rem;
+  border-radius: 6px;
   padding: .875rem 1rem; margin: 0;
   overflow-x: auto;
   font-family: var(--mono-page);
@@ -68,760 +77,71 @@ pre {
   color: inherit; background: none;
 }
 
-@media (max-width: 34rem) {
-  .dg-page { padding: calc(2.25rem + var(--bar-room)) 1rem 3rem; }
-  h1 { font-size: 1.625rem; }
-  pre { font-size: .75rem; }
-}
-
-/* ══ the home ═══════════════════════════════════════════════════════════
-   Everything below is the landing, overrides/home.html. Every number, run id,
-   line of output and dependency name on it comes from tools/hooks/home.py,
-   which reads what digline printed; nothing here knows a value.
-
-   The page is wider than the reading width the other pages keep: the sections
-   run edge to edge for their rules and grounds, and .part__inner holds the
-   content to 1120px. */
-
-.dg-page--home {
-  max-width: none;
-  padding: 0;
-  /* The ground: flat, so one even layer. It is on <main>, which is what stops
-     it at the bar above and the band below without either knowing. */
-  background-image: linear-gradient(var(--wash), var(--wash));
-}
-.part__inner {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-.dg-page--home .mono { font-family: var(--mono-page); overflow-wrap: anywhere; }
-
-/* Depth, in two steps. The verdict card carries the page's one marked shadow
-   (in its own rule, below, from --shadow-card in tokens.css). Every other box
-   in the sections carries --shadow-soft, also in tokens.css: close to the box
-   and faint, enough to lift it off the ground and no more, and none in the
-   dark. */
-.contrast .panel,
-.tiles,
-.stackcol,
-.readings .panel,
-.term { box-shadow: var(--shadow-soft); }
-
-/* Output that wraps. Every block of digline's output on the home is a <pre
-   class="out"> of one <span class="out__line"> per line: a line too long for
-   its box goes on underneath itself, indented, the hanging indent .console had
-   before, and never scrolls sideways. Run ids and hashes have no space to break
-   at, so they break anywhere. An empty line keeps its height. */
-.dg-page--home pre.out,
-/* The two comparisons on Start here (tools/hooks/home.py): digline's own
-   output, set as the home sets it — a line too long for the column goes on
-   underneath itself rather than sideways, which at 390px is every one of
-   them. */
-.essay pre.out { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* digline's output: a <pre class="out"> of one <span class="out__line"> per
+   line, on Start here (tools/hooks/home.py). A line too long for its box goes
+   on underneath itself, indented, and never scrolls sideways — at 390px that is
+   every one of them. Run ids and hashes have no space to break at, so they
+   break anywhere. An empty line keeps its height. */
+pre.out { white-space: pre-wrap; overflow-wrap: anywhere; }
 .out__line { display: block; padding-left: 2ch; text-indent: -2ch; }
 .out__line:empty::before { content: "\a0"; }
 
-/* ── the hero ────────────────────────────────────────────────────────────
-   The sentence and the install on one side, and the one bold thing on the page
-   on the other: the verdict digline printed. */
-.hero {
-  padding: calc(4.5rem + var(--bar-room)) 0 4rem;
-  /* A green-and-blue glow behind the verdict card, laid on the section's
-     ground rather than on a layer of its own, so it cannot reach past the
-     section's edges. --glow-fine and --glow-link are low enough that any text
-     over their strongest point keeps 4.5:1 (tokens.css). */
-  background-image:
-    radial-gradient(30% 60% at 76% 45%, var(--glow-fine), transparent 70%),
-    radial-gradient(26% 54% at 95% 62%, var(--glow-link), transparent 70%);
+@media (max-width: 34rem) {
+  .dg-page { padding: calc(2.25rem + var(--bar-room)) 1rem 3rem; }
+  pre { font-size: .75rem; }
 }
-.hero .part__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-  gap: 3.5rem;
-  align-items: center;
-}
-.hero__status {
-  display: flex; flex-wrap: wrap; gap: .25rem .875rem;
-  margin: 0 0 1.375rem;
-  font-size: .875rem; color: var(--muted);
-}
-.hero__status span + span { padding-left: .875rem; border-left: 1px solid var(--rule); }
-.hero__title,
-.opening__title {
-  margin: 0 0 1.375rem;
-  font-size: clamp(2.25rem, 4.2vw, 3rem);
-  line-height: 1.06; letter-spacing: -.035em; font-weight: 700;
-  /* Lines of even length, so the first does not end on "one". Where balance
-     is not supported the no-break space in "one prompt." does the same job. */
-  text-wrap: balance;
-}
-/* The question the page answers, in the colour of the answer it fears. */
-.hero__quiet { display: block; color: var(--worse); }
-.hero__lede,
-.opening__lede {
-  margin: 0 0 1.875rem; max-width: 34em;
-  font-size: 1.1875rem; line-height: 1.55; color: var(--muted);
-}
-/* The home's opening is three paragraphs and a line under them: the space
-   before the install command goes after the line, not between paragraphs. */
-.hero__lede { margin-bottom: .625rem; }
-.hero__found { margin: 0 0 .75rem; max-width: 40em; font-size: .9375rem; line-height: 1.5; }
-.hero__found a { color: var(--muted); text-decoration: underline; text-underline-offset: .2em; }
-.hero__found a:hover { color: var(--link); }
-/* The two ways on: Start here as the one filled button on the page, the other
-   as a button drawn by its border. The arrow is drawn, not written, and is
-   left out of what a screen reader says. */
-.hero__links {
-  display: flex; flex-wrap: wrap; align-items: center; gap: .75rem;
-  margin: 1.25rem 0 0; font-size: .9375rem;
-}
-.hero__links a {
-  display: inline-flex; align-items: center; gap: .5rem;
-  height: 2.75rem; padding: 0 1.25rem; border-radius: 999px;
-  font-weight: 600; text-decoration: none;
-}
-.hero__links a.hero__link--primary {
-  color: var(--on-grad);
-  background-image: var(--grad);
-  box-shadow: 0 8px 20px -10px var(--grad-shadow);
-}
-.hero__links a.hero__link--primary::after { content: "\2192"; content: "\2192" / ""; }
-.hero__links a.hero__link--primary:hover { filter: brightness(1.08); }
-.hero__links a.hero__link--quiet {
-  color: var(--ink); background: var(--bg);
-  border: 1px solid var(--rule);
-}
-.hero__links a.hero__link--quiet:hover { border-color: var(--link); }
-
-.facts {
-  display: flex; flex-wrap: wrap; gap: .5rem 1.25rem;
-  list-style: none; margin: 1.625rem 0 0; padding: 0;
-  font-size: .875rem; color: var(--muted);
-}
-.facts li { display: flex; align-items: center; gap: .4375rem; }
-.facts svg { flex: none; color: var(--fine); }
-
-/* The command, and the button the script adds beside it. Without script the
-   command is still there, selectable. */
-.install {
-  display: flex; align-items: stretch;
-  max-width: 26rem;
-  background: var(--surface);
-  border: 1px solid var(--rule); border-radius: .625rem;
-  overflow: hidden;
-}
-.install__cmd {
-  flex: 1; min-width: 0;
-  padding: .8125rem 1rem;
-  font-family: var(--mono-page); font-size: .9375rem; color: var(--ink);
-  white-space: nowrap; overflow-x: auto;
-}
-.install__cmd::before { content: "$ "; color: var(--faint); }
-.install__copy {
-  flex: none;
-  font: 600 .875rem/1 var(--sans-page);
-  padding: 0 1.125rem; cursor: pointer;
-  color: var(--on-grad); background-image: var(--grad);
-  border: 0;
-}
-.install__copy:hover { filter: brightness(1.08); }
-/* What the install needs, from digline's own metadata. */
-.install__req { margin: .5rem 0 0; font-size: .8125rem; color: var(--muted); }
-
-/* ── the verdict card ────────────────────────────────────────────────────── */
-.verdict {
-  margin: 0;
-  background: var(--bg);
-  border: 1px solid var(--rule); border-radius: .875rem;
-  box-shadow: 0 24px 60px -32px var(--shadow-card);
-  min-width: 0;
-}
-.verdict__head {
-  display: flex; justify-content: space-between; gap: 1rem;
-  padding: .875rem 1.125rem;
-  border-bottom: 1px solid var(--rule);
-  font-size: .8125rem; color: var(--muted);
-}
-.verdict__head .mono { color: var(--ink); }
-.verdict__body { padding: 1.25rem 1.125rem 1.125rem; }
-.verdict__case {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
-  gap: .5rem .75rem; margin: 0 0 1rem;
-}
-/* A case id is one token: it never breaks inside itself, only between one id
-   and the next (the ", " in "Also worse"), wherever the card is narrow. */
-.verdict__name { font-family: var(--mono-page); font-size: .9375rem; font-weight: 500; white-space: nowrap; }
-.verdict__case-id { white-space: nowrap; }
-.verdict__pill {
-  font-size: .8125rem; font-weight: 600;
-  color: var(--worse); background: var(--worse-wash);
-  padding: .1875rem .625rem; border-radius: 999px;
-}
-
-/* The scale: a picture of the first check's two numbers, which are also in the
-   rows under it, so it is hidden from assistive technology. Positions come from
-   the hook as --ref and --run. */
-.scale { position: relative; height: 5.75rem; margin: .25rem .25rem 0; }
-.scale__axis {
-  position: absolute; left: 0; right: 0; top: 2.5rem;
-  height: 2px; background: var(--rule);
-}
-.scale__tick {
-  position: absolute; top: 1.625rem;
-  width: 2px; height: 1.875rem; margin-left: -1px;
-}
-.scale__tick--ref { left: var(--ref); background: var(--fine); }
-.scale__tick--run { left: var(--run); background: var(--worse); }
-.scale__label {
-  position: absolute; left: 50%;
-  font: 500 .75rem/1 var(--mono-page); white-space: nowrap;
-  transform: translateX(-50%);
-}
-.scale__tick--ref .scale__label { bottom: calc(100% + .375rem); color: var(--fine); }
-.scale__tick--run .scale__label { top: calc(100% + .375rem); color: var(--worse); }
-.scale__label--start { transform: translateX(0); }
-.scale__label--end   { transform: translateX(-100%); }
-.scale__ends {
-  position: absolute; left: 0; right: 0; bottom: 0;
-  display: flex; justify-content: space-between;
-  font: .75rem/1 var(--mono-page); color: var(--faint);
-}
-
-/* The one animation on the page: the run's mark leaves the reference and
-   settles where the run scored. Everything above is the finished picture. */
-@media (prefers-reduced-motion: no-preference) {
-  .scale__tick--run { animation: scale-run .9s cubic-bezier(.2, .7, .2, 1) .4s both; }
-  @keyframes scale-run {
-    from { left: var(--ref); opacity: .25; }
-    to   { left: var(--run); opacity: 1; }
-  }
-}
-
-.verdict__rows {
-  display: grid; grid-template-columns: auto minmax(0, 1fr);
-  gap: .375rem 1.125rem; margin: 1.25rem 0 0; font-size: .875rem;
-}
-.verdict__rows dt { color: var(--muted); }
-.verdict__rows dd { margin: 0; font-family: var(--mono-page); font-size: .84375rem; overflow-wrap: anywhere; }
-
-.diff {
-  margin: 1rem 0 0;
-  border: 1px solid var(--rule); border-radius: .375rem; overflow: hidden;
-}
-.diff__head {
-  padding: .4375rem .75rem;
-  font-size: .78125rem; color: var(--muted);
-  background: var(--surface); border-bottom: 1px solid var(--rule);
-}
-.diff pre {
-  border: 0; border-radius: 0; background: transparent;
-  padding: .625rem .75rem; font-size: .78125rem; line-height: 1.6;
-}
-.diff__del { color: var(--worse); }
-.diff__add { color: var(--fine); }
-
-.verdict__exit {
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-  margin: 1.125rem 0 0; padding: .6875rem .875rem;
-  border-radius: .375rem; background: var(--surface);
-  font-size: .875rem;
-}
-.verdict__exit b { font-family: var(--mono-page); font-weight: 500; color: var(--worse); white-space: nowrap; }
-.verdict__caption {
-  padding: 0 1.125rem 1rem;
-  font-size: .78125rem; line-height: 1.5; color: var(--muted);
-}
-
-/* ── the parts under the hero ────────────────────────────────────────────── */
-.part { padding: 5rem 0; border-top: 1px solid var(--rule-soft); }
-/* A section's label: a pill in the green of what holds, on every page that has
-   one — the home's sections, and an opening band with a `kicker:`. */
-.part__kicker {
-  display: inline-block;
-  margin: 0 0 .75rem; padding: .1875rem .75rem;
-  font-size: .8125rem; font-weight: 600; line-height: 1.5;
-  color: var(--fine); background: var(--wash-fine);
-  border: 1px solid var(--rule-fine); border-radius: 999px;
-}
-/* The second half of a section title, in the gradient. Text that forced
-   colours or a missing background-clip would leave transparent keeps its
-   ink. */
-.grad-text {
-  color: var(--grad-mid);
-  background-image: var(--grad);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-box-decoration-break: clone; box-decoration-break: clone;
-}
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .grad-text { color: transparent; }
-}
-@media (forced-colors: active) {
-  .grad-text { color: CanvasText; background-image: none; }
-}
-.part__title {
-  margin: 0 0 .875rem; max-width: 22em;
-  font-size: clamp(1.75rem, 3.2vw, 2.375rem);
-  line-height: 1.12; letter-spacing: -.025em; font-weight: 700;
-}
-.part__intro { margin: 0 0 2.5rem; max-width: 40em; font-size: 1.0625rem; color: var(--muted); }
-.part__note { margin: .875rem 0 0; font-size: .875rem; color: var(--muted); }
-
-/* A panel: the problem's two lists, and the two readings of one run. */
-.panel {
-  display: flex; flex-direction: column; min-width: 0;
-  background: var(--bg);
-  border: 1px solid var(--rule); border-radius: .875rem;
-  overflow: hidden;
-}
-/* The panel that does not hold, and the one that does: in The problem the
-   usual way and the way with a reference, in the two readings the run on its
-   own and digline's compare. The heading on its wash, the edge in its rule;
-   the good one a little heavier, with its wash fading down its body. */
-.contrast .panel:not(.panel--good),
-.readings .panel:not(.panel--good) { border-color: var(--rule-worse); }
-.contrast .panel:not(.panel--good) .panel__head,
-.readings .panel:not(.panel--good) .panel__head {
-  color: var(--worse); background: var(--wash-worse); border-bottom-color: var(--rule-worse);
-}
-.panel--good { border: 1.5px solid var(--rule-fine); }
-.panel--good .panel__head {
-  color: var(--fine); background: var(--wash-fine); border-bottom-color: var(--rule-fine);
-}
-.panel--good .contrast__list,
-.panel--good pre { background-image: linear-gradient(180deg, var(--wash-fine), transparent 70%); }
-.panel__head {
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem;
-  margin: 0; padding: .875rem 1.125rem;
-  border-bottom: 1px solid var(--rule);
-  font-size: .875rem; font-weight: 600;
-}
-.panel__head span { font-weight: 400; color: var(--muted); }
-.panel pre {
-  flex: 1;
-  border: 0; border-radius: 0; background: transparent;
-  padding: 1.125rem; font-size: .84375rem; line-height: 1.7;
-}
-.panel pre .quiet { color: var(--muted); }
-.panel pre .worse { color: var(--worse); font-weight: 500; }
-
-/* The problem */
-.contrast { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.125rem; }
-.contrast__list {
-  display: grid; gap: .75rem;
-  list-style: none; margin: 0; padding: 1.125rem 1.125rem 1.25rem;
-  font-size: .96875rem;
-}
-.contrast__list li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: .625rem; }
-.contrast__list svg { margin-top: .25rem; }
-.contrast__list--no svg  { color: var(--worse); }
-.contrast__list--yes svg { color: var(--fine); }
-
-/* How it fits */
-.tiles {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px;
-  background: var(--rule);
-  border: 1px solid var(--rule); border-radius: .875rem; overflow: hidden;
-}
-.tile { background: var(--bg); padding: 1.75rem; }
-.tile__icon {
-  display: grid; place-items: center;
-  width: 2.5rem; height: 2.5rem; margin: 0 0 1rem;
-  border-radius: 50%; color: var(--on-grad); background-image: var(--grad);
-}
-.tile__title { margin: 0 0 .375rem; font-size: 1.0625rem; line-height: 1.3; letter-spacing: -.01em; }
-.tile__text { margin: 0; font-size: .9375rem; color: var(--muted); }
-
-/* The stack band: providers, worked examples and the other ways to run it, as
-   three blocks side by side, the examples a little wider for their questions.
-   A block is its group's colour — --c: blue, green, violet — as a line along
-   its top and a glow under it (--tile-glow, as the Commands tiles), with the
-   gradient on its icon. Rows that lead somewhere are links, the whole row, with
-   an arrow that moves on hover; a provider's row is only a name and a package. */
-.stackcol--providers { --c: var(--grad-end); }
-.stackcol--examples { --c: var(--grad-start); }
-.stackcol--run { --c: var(--violet); }
-
-.stacks {
-  display: grid; gap: 1.125rem;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
-  margin: 1.375rem 0 0;
-}
-.stackcol {
-  position: relative; isolation: isolate;
-  display: flex; flex-direction: column; min-width: 0;
-  background: var(--bg);
-  border: 1px solid var(--rule); border-radius: 1.125rem;
-  overflow: hidden;
-}
-.stackcol::before {
-  content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0;
-  height: 3px; background: var(--c);
-}
-.stackcol::after {
-  content: ""; position: absolute; z-index: -1; inset: 0;
-  background-image: radial-gradient(90% 40% at 20% 0%,
-    color-mix(in srgb, var(--c) var(--tile-glow), transparent), transparent 70%);
-}
-.stackcol__head { display: flex; gap: .875rem; align-items: center; padding: 1.375rem 1.375rem .375rem; }
-.stackcol__icon {
-  flex: none; display: grid; place-items: center;
-  width: 2.625rem; height: 2.625rem; border-radius: .75rem;
-  color: var(--on-grad); background-image: var(--grad);
-}
-.stackcol__title { margin: 0; font-size: 1.0625rem; line-height: 1.3; letter-spacing: -.01em; }
-.stackcol__text { margin: .125rem 0 0; font-size: .875rem; line-height: 1.45; color: var(--muted); }
-.stackcol__rows { list-style: none; margin: .625rem 0 0; padding: 0 .625rem .75rem; }
-.stackrow {
-  display: block;
-  padding: .6875rem .75rem;
-}
-.stackcol__rows li + li .stackrow { border-top: 1px solid var(--rule-soft); }
-.stackrow__name { display: block; font-size: .96875rem; font-weight: 600; line-height: 1.35; color: var(--ink); }
-.stackrow__sub { display: block; margin-top: .0625rem; font-size: .84375rem; line-height: 1.45; color: var(--muted); }
-.stackrow__sub--mono { font-family: var(--mono-page); font-size: .78125rem; }
-/* A package followed by words (OpenAI's "and any OpenAI-compatible endpoint"):
-   the package in the mono line's face and size, the words as the sans line. */
-.stackrow__pkg { font-family: var(--mono-page); font-size: .78125rem; }
-.stackrow__word { white-space: nowrap; }
-/* The question is the page's title after its colon, as written there; its
-   first letter is capitalised here, the text is not touched. */
-.stackrow__sub--question::first-letter { text-transform: uppercase; }
-.stackrow--link {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .75rem;
-  border-radius: .75rem; text-decoration: none; color: inherit;
-}
-.stackrow__arrow { color: var(--muted); transition: transform .15s, color .15s; }
-.stackrow--link:hover { background: var(--surface); }
-.stackcol__rows li + li .stackrow--link:hover { border-top-color: transparent; }
-.stackrow--link:hover .stackrow__arrow { color: var(--c); transform: translateX(3px); }
-.stackrow--link:focus-visible { outline-offset: 0; }
-@media (prefers-reduced-motion: reduce) {
-  .stackrow__arrow { transition: none; }
-}
-/* Side by side while every example's question takes two lines at most; at
-   730px LangGraph's takes three, measured in Chrome, so from there down the
-   blocks stack. */
-@media (max-width: 730px) {
-  .stacks { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* Commands and Checks: every command in the groups tools/hooks/home.py
-   declares, and every check by the kind it declares. A group, or a kind, is a
-   colour — --c — used for the legend's dot, a tile's icon and count, the edge
-   a tile takes on hover and the glow at its top (--tile-glow of the colour,
-   16% in the light and 10% in the dark, which keeps every text on it at 4.75:1
-   or more). */
-.group--record, .kind--deterministic { --c: var(--grad-start); }
-.group--compare, .kind--judged { --c: var(--grad-end); }
-.group--history, .kind--aggregate { --c: var(--violet); }
-.group--maintenance, .kind--budget { --c: var(--caution); }
-.kind--wrapper { --c: var(--muted); }
-
-.legend {
-  display: flex; flex-wrap: wrap; gap: .5rem 1.125rem;
-  list-style: none; margin: 0 0 1.375rem; padding: 0;
-  font-size: .875rem; color: var(--muted);
-}
-.legend li { display: flex; align-items: center; gap: .4375rem; }
-.legend li::before {
-  content: ""; flex: none;
-  width: .625rem; height: .625rem; border-radius: 50%; background: var(--c);
-}
-
-.cmds,
-.kinds { display: grid; gap: .875rem; list-style: none; margin: 0; padding: 0; }
-.cmds { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-
-.cmd,
-.kind {
-  position: relative; isolation: isolate; box-sizing: border-box;
-  background: var(--bg);
-  border: 1px solid var(--rule); border-radius: 1rem;
-  box-shadow: var(--shadow-soft);
-  overflow: hidden;
-}
-.cmd::before,
-.kind::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background-image: radial-gradient(80% 60% at 50% 0%,
-    color-mix(in srgb, var(--c) var(--tile-glow), transparent), transparent 75%);
-}
-.cmd {
-  display: block; height: 100%;
-  padding: 1.25rem 1.125rem 1.125rem;
-  color: var(--ink); text-decoration: none;
-}
-.cmd:hover { border-color: var(--c); }
-.cmd__icon {
-  display: grid; place-items: center;
-  width: 2.625rem; height: 2.625rem; margin: 0 0 .875rem;
-  border-radius: .75rem; color: var(--c);
-  background: var(--bg); border: 1px solid var(--rule);
-}
-.cmd__name { display: block; font-family: var(--mono-page); font-size: .9375rem; font-weight: 500; color: var(--ink); }
-/* digline's help lines start in lower case, as argparse prints them; the tile
-   capitalises the first letter without touching the text. */
-.cmd__help { display: block; margin: .25rem 0 0; font-size: .875rem; line-height: 1.4; color: var(--muted); }
-.cmd__help::first-letter { text-transform: uppercase; }
-
-/* Five kinds in one row of six columns: the deterministic checks, by far the
-   most, take two, so their chips need no more lines than the others'. */
-.kinds { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.kind--deterministic { grid-column: span 2; }
-.kind { padding: 1.25rem; }
-.kind__head {
-  display: flex; justify-content: space-between; align-items: baseline; gap: .75rem;
-  margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.3;
-}
-.kind__count { font-family: var(--mono-page); font-size: 1.625rem; font-weight: 500; line-height: 1; color: var(--c); }
-.kind__text { margin: .375rem 0 .875rem; font-size: .875rem; line-height: 1.45; color: var(--muted); }
-.kind__checks { display: flex; flex-wrap: wrap; gap: .375rem; list-style: none; margin: 0; padding: 0; }
-.kind__check {
-  display: block;
-  padding: .25rem .5625rem; border-radius: .5rem;
-  font-family: var(--mono-page); font-size: .8125rem;
-  color: var(--ink); background: var(--bg); text-decoration: none;
-  border: 1px solid var(--rule);
-}
-.kind__check:hover { color: var(--c); border-color: var(--c); }
-
-@media (max-width: 999px) {
-  .cmds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 519px) {
-  .cmds,
-  .kinds { grid-template-columns: minmax(0, 1fr); }
-  .kind--deterministic { grid-column: auto; }
-}
-
-/* The same run, read two ways */
-.readings {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  gap: 1.125rem; align-items: stretch;
-}
-.readings__arrow {
-  align-self: center;
-  display: grid; place-items: center;
-  width: 2.375rem; height: 2.375rem; border-radius: 50%;
-  color: var(--fine); background: var(--fine-wash);
-}
-.tags { display: flex; flex-wrap: wrap; gap: .375rem; padding: 0 1.125rem 1.125rem; }
-.tags span {
-  font-size: .78125rem; color: var(--muted);
-  padding: .1875rem .625rem; border: 1px solid var(--rule); border-radius: 999px;
-}
-.panel--good .tags span {
-  color: var(--fine); background: var(--fine-wash);
-  border-color: color-mix(in srgb, var(--fine) 35%, var(--rule));
-}
-
-/* Try it */
-.steps {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  list-style: none; margin: 0 0 2.75rem; padding: 0;
-  counter-reset: step;
-}
-.steps li { position: relative; padding: 0 1.5rem 0 0; }
-.steps li::before {
-  counter-increment: step; content: counter(step);
-  position: relative; z-index: 1;
-  display: grid; place-items: center;
-  width: 2.125rem; height: 2.125rem; border-radius: 50%;
-  color: var(--on-grad); background-image: var(--grad);
-  font-size: .875rem; font-weight: 600;
-}
-.steps li:not(:last-child)::after {
-  content: ""; position: absolute; top: 1.0625rem; left: 2.125rem; right: 0;
-  height: 2px; background-image: linear-gradient(90deg, var(--rule-fine), var(--rule));
-}
-.steps code { display: block; margin: .875rem 0 .25rem; font-size: .90625rem; font-weight: 500; }
-.steps p { margin: 0; max-width: 18em; font-size: .9375rem; color: var(--muted); }
-
-/* The quickstart: a grid of command / output pairs under the two headings,
-   so each output sits level with the command that printed it, however either
-   one wraps. */
-.term {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  background: var(--bg);
-  border: 1px solid var(--rule); border-radius: .875rem; overflow: hidden;
-}
-.term__bar {
-  padding: .6875rem 1rem;
-  font-size: .8125rem; color: var(--muted);
-  background: var(--surface); border-bottom: 1px solid var(--rule);
-}
-.term__bar + .term__bar,
-.term__out { border-left: 1px solid var(--rule); }
-.term pre {
-  border: 0; border-radius: 0; background: transparent;
-  padding: .5rem 1.125rem; font-size: .84375rem; line-height: 1.75;
-}
-.term__bar + .term__bar + pre,
-.term__bar + .term__bar + pre + pre { padding-top: 1.125rem; }
-.term pre:nth-last-child(-n+2) { padding-bottom: 1.125rem; }
-.term__prompt { color: var(--faint); }
-/* A flag and its value, or one word: a command wraps between these only. */
-.term__group { white-space: nowrap; }
-
-/* The flow: the same animated SVG the README opens with, as an <img>. It
-   animates with SMIL and keeps its own reduced-motion rule. One file per theme,
-   switched by the rules the toggle's sun and moon use rather than by <picture>,
-   which would follow the system and ignore the toggle. */
-.flow { margin: 0; }
-.flow img { display: block; width: 100%; height: auto; }
-.flow .flow__dark { display: none; }
-[data-md-color-scheme="slate"] .flow .flow__dark  { display: block; }
-[data-md-color-scheme="slate"] .flow .flow__light { display: none; }
-@media (prefers-color-scheme: dark) {
-  body:not([data-md-color-scheme="default"]) .flow .flow__dark  { display: block; }
-  body:not([data-md-color-scheme="default"]) .flow .flow__light { display: none; }
-}
-
-/* ── the text that was already here ──────────────────────────────────────
-   Where it is headed, and the invitation: their words unchanged, laid out as
-   the parts above them are, with the text held to a reading width. */
-.ahead p:not(.part__kicker),
-.pilot p:not(.part__kicker) { margin: 0 0 .75rem; max-width: 44rem; font-size: 1rem; line-height: 1.6; color: var(--muted); }
-.ahead p b { color: var(--ink); font-weight: 600; }
-.ahead .ahead__more { margin: 1.125rem 0 0; }
-.ahead__more a { text-decoration: none; border-bottom: 1px solid var(--rule-soft); }
-.ahead__more a:hover { border-bottom-color: currentColor; }
-
-.pilot .pilot__body { max-width: 40rem; margin: 0; }
-.pilot .pilot__cta {
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: .375rem .625rem;
-  max-width: 40rem; margin: 1.375rem 0 0; padding-top: 1.125rem;
-  border-top: 1px solid var(--rule);
-}
-.pilot__mail {
-  font-family: var(--mono-page); font-size: .875rem; font-weight: 500;
-  color: var(--link); text-decoration: none; border-bottom: 1px solid var(--rule);
-}
-.pilot__mail:hover { border-bottom-color: currentColor; }
-.pilot__sep { color: var(--faint); }
-
-/* ── the closing band ────────────────────────────────────────────────────── */
-.closing {
-  /* Its ground — the band's glow over one more layer of --wash than the body
-     it closes, rising out of the body over --band-fade, so there is no line
-     where the band begins — is .closing in chrome.css. */
-  padding: 4.5rem 0;
-}
-.closing .part__inner {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto;
-  gap: 2rem; align-items: center;
-}
-.closing .part__title { margin: 0 0 .375rem; }
-.closing p { margin: 0; color: var(--muted); }
-.closing .install { min-width: 18.75rem; }
-/* The four ways further in, the links the home had under its console before:
-   a row of their own under the install, across the band. */
-.closing__links {
-  grid-column: 1 / -1;
-  display: flex; flex-wrap: wrap; gap: .625rem;
-  margin: .25rem 0 0; font-size: .875rem;
-}
-.closing__links a {
-  padding: .375rem .875rem; border-radius: 999px;
-  color: var(--link); background: var(--bg); text-decoration: none;
-  border: 1px solid var(--rule);
-}
-.closing__links a:hover { border-color: var(--link); }
 
 /* ══ the reading pages ══════════════════════════════════════════════════
-   Why, Start here, About and Contact: overrides/{why,start,about,contact}.html.
-   They open the way the home does — a band on the home's ground, the title in
-   the hero's style (.opening__title shares .hero__title's rule above) and the
-   first paragraph as the lede (.hero__lede's) — then the text in a reading
-   column. tools/hooks/opening.py splits the title and the first paragraph out
-   of the page; the Markdown is unchanged.
+   Why, Start here, digline for agents, About and Contact:
+   overrides/{why,start,agents,about,contact}.html. They open on the dark band
+   the home opens on (.opening, css/look.css): the title in the home's h1 and,
+   where the page opens on a paragraph, that paragraph as the lede.
+   tools/hooks/opening.py splits the two out of the page; the Markdown is
+   unchanged. Under it, the text in the 900px column on the page's own ground,
+   and the closing band on the surface. */
+.dg-page--reading { max-width: none; padding: 0; }
+.reading__inner { max-width: var(--max-width); margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2rem); }
 
-   The ground is the home's, laid the home's way: one flat layer of --wash on
-   <main>, over the --bg of <body>, edge to edge at any width because <main>
-   is. The opening keeps its place against it by being one layer deeper — a
-   second --wash over the ground, with the closing band's glow on its right,
-   which fades into it at the band's foot rather than stopping at a rule; the
-   closing band is the home's, glow and all. */
-.dg-page--reading {
-  max-width: none; padding: 0;
-  background-image: linear-gradient(var(--wash), var(--wash));
-}
-.reading__inner { max-width: 52rem; margin: 0 auto; padding: 0 1.25rem; }
-
-.opening {
-  /* Its ground — the glow over one more layer of --wash than the body, thinning
-     out into the body's tint across the last --band-gap — is .opening::before
-     in chrome.css: the fade sits in the band's own bottom space, with no rule
-     and no step. */
-  padding: calc(4rem + var(--bar-room)) 0 var(--band-gap);
-}
-.opening__title { margin-bottom: 1rem; }
-/* A band with a title and no lede ends on the title: its margin would add to
-   --band-gap. */
+.opening { padding: calc(var(--band-pad) + var(--bar-room)) 0 var(--band-pad); }
+.opening__title { margin: 0 0 1.25rem; font-size: clamp(2.9rem, 7.2vw, 5.6rem); }
 .opening__title:last-child { margin-bottom: 0; }
-.opening__lede { margin: 0; max-width: 40rem; }
-.opening__lede a { color: var(--link); }
-.opening__lede code { font-size: .875em; }
+/* The lede at the size of the home's subtitle. */
+.opening__lede { margin: 0; font-size: 1.2rem; }
 
-.reading { padding: var(--band-gap) 0 4.5rem; }
-/* The closing band is the home's partial. On a reading page it is one column:
-   title, line, install and links stacked on the text column's left edge, and
-   nothing wider than the column (40rem). The home keeps its two. */
-.dg-page--reading .closing .part__inner {
-  max-width: 52rem; padding: 0 1.25rem;
-  grid-template-columns: minmax(0, 40rem); justify-content: start;
-  gap: 1.25rem; align-items: start;
-}
-.dg-page--reading .closing .install { min-width: 0; }
+.reading { padding: var(--band-pad) 0; }
 
-/* ── .essay: Why and Start here ──────────────────────────────────────────
-   Long-form reading: a narrower measure than the landing, and a rule between
-   the sections so each one is a stop rather than a paragraph break. The
-   section titles are the home's, at a reading scale. */
-.essay { max-width: 40rem; }
-.essay h2 {
-  margin: 0 0 .875rem;
-  font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; font-weight: 700;
-  color: var(--ink);
-}
+/* ── the text: Why and Start here (.essay), digline for agents ──────────── */
+.essay p,
+.essay ul,
+.plain p { max-width: 68ch; }
+.essay h2 { margin: 0 0 1.25rem; color: var(--ink); }
 .essay h2 + p { margin-top: 0; }
-/* The body of the text is --ink; --muted is kept for the opening's lede and
-   for captions. */
 .essay p { margin: 0 0 1rem; color: var(--ink); }
 .essay p:last-child { margin-bottom: 0; }
 .essay strong { color: var(--ink); font-weight: 600; }
 .essay em { font-style: italic; }
-.essay a { color: var(--link); }
+/* A rule between the sections, so each is a stop rather than a paragraph
+   break. */
 .essay > h2 {
-  padding-top: 2.25rem;
-  margin-top: 2.25rem;
-  border-top: 1px solid var(--rule-soft);
+  padding-top: 2.5rem;
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--rule);
 }
 .essay > h2:first-child { padding-top: 0; margin-top: 0; border-top: 0; }
-.essay code { font-family: var(--mono-page); font-size: .875em; color: var(--ink); }
 
-/* Lists, quotes and the video: only Start here reaches for them, and without
-   these rules the browser's defaults would be the design on that page. */
-.essay ul {
-  margin: 0 0 1rem;
-  padding-left: 1.125rem;
-  color: var(--ink);
-}
+/* Lists, quotes and the video: only Start here reaches for them. */
+.essay ul { margin: 0 0 1rem; padding-left: 1.125rem; color: var(--ink); }
 .essay li { margin: 0 0 .5rem; padding-left: .25rem; }
 .essay li:last-child { margin-bottom: 0; }
-.essay li::marker { color: var(--faint); }
+.essay li::marker { color: var(--soft); }
 
 /* The two headlines digline prints: quoted because they are the product's own
-   words, and set as the home sets output — a panel with no heading, in Plex
-   Mono. */
+   words, and set as output — a panel with no heading, in Plex Mono. */
 .essay blockquote {
   margin: 0 0 1rem;
   padding: 1rem 1.125rem;
   background: var(--bg);
-  border: 1px solid var(--rule); border-radius: .875rem;
-  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--rule); border-radius: 6px;
 }
 .essay blockquote p {
   margin: 0;
@@ -830,155 +150,115 @@ pre {
   color: var(--ink);
 }
 
+/* The video carries its own width, ratio and ground inline, in docs/start.md,
+   so it is correct under any stylesheet; here, the frame and the line under it. */
+.essay video {
+  display: block; margin: 0;
+  border: 1px solid var(--rule); border-radius: 6px;
+}
+.essay video + p { margin: .875rem 0 1rem; font-size: .9rem; color: var(--muted); }
+
 /* ── digline for agents ───────────────────────────────────────────────────
    The essay, with three things of its own (overrides/agents.html):
-   .principle — the thesis the page stands on, set apart by the gradient rule
-   along its side; the four surfaces as the home's .tiles, each with a title
-   and a closing "Not there" line; .aside — the agent under test, a panel with
-   its own kicker, because it is about another agent than the rest of the page;
-   and .agents-rule, the quotation of AGENTS.md that closes it. */
+   .principle — the thesis the page stands on, set apart by a rule in ink
+   down its side; the four surfaces as .tiles, each with a title and a closing
+   "Not there" line; .aside — the agent under test, a panel on the surface,
+   because it is about another agent than the rest of the page; and
+   .agents-rule, the quotation of AGENTS.md that closes it. */
 .essay--agents > h2,
 .essay--agents > .principle,
 .essay--agents > .tiles,
-.essay--agents > .aside { margin-top: 2.25rem; }
-.essay--agents .principle {
-  padding: .25rem 0 .25rem 1.25rem;
-  border-left: 3px solid transparent;
-  border-image: var(--grad) 1;
-}
+.essay--agents > .aside { margin-top: 2.5rem; }
+.essay--agents .principle { padding: .25rem 0 .25rem 1.25rem; border-left: 3px solid var(--ink); }
 .essay--agents .principle h2 { margin-bottom: .75rem; }
-.essay--agents > h2 { padding-top: 2.25rem; border-top: 1px solid var(--rule-soft); }
 .essay--agents .tiles { margin-top: 1.25rem; }
-.essay--agents .tile h3 {
-  margin: 0 0 .5rem;
-  font-size: 1.0625rem; line-height: 1.3; letter-spacing: -.01em; font-weight: 700;
-  color: var(--ink);
+.tiles {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem;
 }
-.essay--agents .tile p { font-size: .9375rem; }
+.tile { padding: 1.6rem 1.6rem 1.2rem; border: 2px solid var(--rule); border-radius: 6px; }
+.essay--agents .tile h3 { margin: 0 0 .6rem; color: var(--ink); }
+.essay--agents .tile p { font-size: 1rem; }
 .essay--agents .tile p + p { color: var(--muted); }
 .essay--agents .tile p + p + p { margin-top: -.5rem; }
 .essay--agents .aside {
-  padding: 1.5rem;
-  background: var(--wash);
-  border: 1px solid var(--rule); border-radius: .875rem;
+  padding: 1.6rem;
+  background: var(--surface);
+  border-radius: 6px;
 }
 .essay--agents .aside h2 { margin-top: .25rem; }
-.essay--agents .aside__kicker {
-  margin: 0 0 .75rem;
-  font-size: .875rem; font-style: italic;
-  color: var(--muted);
-}
-.agents-rule { max-width: 40rem; margin: 2.75rem 0 0; }
+.essay--agents .aside__kicker { margin: 0 0 .75rem; font-size: .95rem; font-style: italic; color: var(--muted); }
+.agents-rule { max-width: 68ch; margin: 2.75rem 0 0; }
 .essay--agents .agents-rule + .aside { margin-top: 2.75rem; }
 .agents-rule__quote {
   margin: 0;
   padding: 1.25rem 1.5rem;
   background: var(--bg);
-  border: 1px solid var(--rule); border-radius: .875rem;
-  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--rule); border-radius: 6px;
 }
-/* Inside .essay since it sits between the tiles and the .aside: its words are
-   prose, not digline's output, so not the monospace of .essay blockquote p. */
-.essay .agents-rule__quote p {
-  margin: 0; font-family: inherit;
-  font-size: 1.0625rem; line-height: 1.6; color: var(--ink);
-}
+/* Its words are prose, not digline's output: not the monospace of .essay
+   blockquote p. */
+.essay .agents-rule__quote p { margin: 0; font-family: inherit; font-size: 1.1rem; line-height: 1.6; color: var(--ink); }
 .agents-rule__quote code { font-family: var(--mono-page); font-size: .875em; }
-.agents-rule__source { margin: .625rem 0 0; font-size: .875rem; color: var(--muted); }
-.agents-rule__source a { color: var(--link); }
+.agents-rule__source { margin: .625rem 0 0; font-size: .9rem; color: var(--muted); }
 /* Code inside a link — AGENTS.md, operating-digline — is the link: its colour,
-   in both themes, and on one line (.essay code would make it --ink, and a
-   hyphenated name would break across two). */
+   in both themes, and on one line. */
 .essay--agents a code { color: inherit; white-space: nowrap; }
 
-/* The video carries its own width, ratio and ground inline, in docs/start.md,
-   so it is correct under any stylesheet. What is left here is the frame the
-   home's panels have, and the line under it set as the home's notes. */
-.essay video {
-  display: block; margin: 0;
-  border: 1px solid var(--rule); border-radius: .875rem;
-  box-shadow: var(--shadow-soft);
-}
-.essay video + p {
-  margin: .875rem 0 1rem;
-  font-size: .875rem;
-  color: var(--muted);
-}
-
-/* ── .plain: About and Contact ───────────────────────────────────────────
-   Three lines, a short measure. */
-.plain { max-width: 36rem; }
+/* ── .plain: About and Contact ───────────────────────────────────────────── */
 .plain p { margin: 0 0 1rem; color: var(--ink); }
 .plain p:last-child { margin-bottom: 0; }
-.plain a { color: var(--link); }
-.plain code { font-family: var(--mono-page); font-size: .875em; color: var(--ink); }
 
-/* ── narrow ──────────────────────────────────────────────────────────────
-   One column below 900px, and a phone's gutter below 34rem. */
+/* ── the closing band ─────────────────────────────────────────────────────
+   overrides/partials/closing.html, at the foot of Why, Start here and digline
+   for agents: a title, a line, the install and the four ways further in, on
+   the surface the home's tinted sections use, in one column on the text's left
+   edge. The links are action links, in sage; the Copy button is a pill. */
+.closing { padding: var(--band-pad) 0; background: var(--surface); }
+.part__inner { max-width: var(--max-width); margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2rem); }
+.closing .part__inner { display: grid; grid-template-columns: minmax(0, 68ch); gap: 1.25rem; justify-content: start; }
+.closing .part__title { margin: 0 0 .6rem; font-size: clamp(2.1rem, 4.6vw, 3.5rem); }
+.closing p { margin: 0; color: var(--muted); }
+/* The command, and the button the script adds beside it. Without script the
+   command is still there, selectable. */
+.install {
+  display: flex; align-items: center; gap: .75rem;
+  max-width: 26rem; min-width: 0;
+  padding: .375rem .375rem .375rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--rule); border-radius: 999px;
+}
+.install__cmd {
+  flex: 1; min-width: 0;
+  font-family: var(--mono-page); font-size: .9375rem; color: var(--ink);
+  white-space: nowrap; overflow-x: auto;
+}
+.install__cmd::before { content: "$ "; color: var(--soft); }
+.install__copy {
+  flex: none;
+  font: 600 .95rem/1 var(--sans-page);
+  padding: .6rem 1.2rem; cursor: pointer;
+  color: var(--paper); background: var(--sage);
+  border: 2px solid var(--sage); border-radius: 999px;
+}
+.install__copy:hover { background: color-mix(in srgb, var(--sage) 82%, var(--steel-900)); }
+.closing__links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: .25rem 0 0; }
+.closing__links a { color: var(--lk-action); font-weight: 600; text-decoration: none; }
+.closing__links a:hover { text-decoration: underline; }
+
 @media (max-width: 900px) {
-  .hero .part__inner,
-  .closing .part__inner,
-  .contrast,
-  .readings,
-  .term { grid-template-columns: minmax(0, 1fr); }
-  .hero { padding: calc(3rem + var(--bar-room)) 0 3rem; }
-  .part { padding: 3.5rem 0; }
-  .readings__arrow { justify-self: center; transform: rotate(90deg); }
-  /* Each pair stacks, command first; the headings go, the $ says which is
-     which, and a rule separates one pair from the next. */
-  .term__bar { display: none; }
-  .term__out { border-left: 0; }
-  .term .term__cmd { padding-top: .875rem; padding-bottom: .25rem; }
-  .term .term__out { padding-top: 0; padding-bottom: .875rem; }
-  .term__cmd ~ .term__cmd { border-top: 1px solid var(--rule); }
-  .term__out:empty { display: none; }
-  .term pre.term__cmd:nth-last-child(2) { padding-bottom: .25rem; }
-  .term__cmd:has(+ .term__out:empty) { padding-bottom: .875rem; }
-  .steps { grid-template-columns: minmax(0, 1fr); gap: 1.625rem; }
-  .steps li::after { display: none; }
-  .closing .install { min-width: 0; }
-}
-@media (max-width: 34rem) {
-  .part__inner,
-  .reading__inner,
-  .dg-page--reading .closing .part__inner { padding: 0 1rem; }
-  .opening { padding: calc(2.75rem + var(--bar-room)) 0 var(--band-gap); }
-  .reading { padding: var(--band-gap) 0 3rem; }
-  .essay h2 { font-size: 1.3125rem; }
   .tiles { grid-template-columns: minmax(0, 1fr); }
-  .tile { padding: 1.375rem; }
 }
 
-/* ══ the day a post was published ═══════════════════════════════════════
-   Under the lede of a post, and on no other page (.opening__date,
-   overrides/partials/opening.html, from `date:` via tools/hooks/blog.py). It
-   sits where a translation's notice sits and is set like it — the same size,
-   the same --muted, the same distance under the lede — because it is the same
-   kind of line: something about the page rather than of it. The contrast is
-   the one already measured for --muted on a band, 5.69:1 in the light and
-   5.93:1 in the dark or more; no new colour is introduced here. The date is
-   kept whole, since one broken at its spaces reads as two. */
-.opening__date { margin: .875rem 0 0; font-size: .875rem; line-height: 1.5; color: var(--muted); }
+/* ══ the day a post was published, and the notice on a translation ══════
+   Under the lede of a post (.opening__date, from `date:` via
+   tools/hooks/blog.py) and of a translated reading page (.opening__notice,
+   overrides/partials/opening.html): something about the page rather than of
+   it, set smaller, in the band's paragraph colour (css/look.css). The date
+   and the link are kept whole, since one broken at its spaces reads as two.
+   When the original has changed since the translation (--stale), the words
+   say so in the band's label sage, as the home's notice does. */
+.opening__date { margin: .875rem 0 0; font-size: .9rem; line-height: 1.5; }
 .opening__date time { white-space: nowrap; }
-
-/* ══ the notice on a translation ════════════════════════════════════════
-   A translated page says that it is one: under the lede of a reading page
-   (.opening__notice, overrides/partials/opening.html) and as the third item
-   of the home's status line (.hero__notice). Plain text, the size of the
-   status line, with a link to the English original. When the original has
-   changed since the translation (--stale), the words say so and take the
-   amber of the tokens. Measured on the fixture at 1280, against the pixels
-   under the notice with its text made transparent: the amber 5.81:1 or more
-   in the light and 8.08:1 in the dark on a reading page's band, 6.03 and 8.61
-   on the home's; against the strongest point of the glow, where the notice
-   does not reach, still 4.67 and 6.60. --muted is 5.69 and 5.93 or more,
-   --link 7.30 or more. No English page carries either. */
-.opening__notice { margin: .875rem 0 0; max-width: 40rem; font-size: .875rem; line-height: 1.5; color: var(--muted); }
-/* On the home it is too long to share the status line: a line of its own under
-   it, with no separator in front of it. */
-.hero__status .hero__notice { flex-basis: 100%; padding-left: 0; border-left: 0; }
-/* The link is kept whole: a date broken at its hyphen reads as two. */
-.opening__notice a,
-.hero__notice a { color: var(--link); white-space: nowrap; }
-.opening__notice--stale,
-.hero__notice--stale { color: var(--caution); font-weight: 500; }
+.opening__notice { margin: .875rem 0 0; max-width: 68ch; font-size: .9rem; line-height: 1.5; }
+.opening__notice a { white-space: nowrap; }
+.opening__notice--stale { font-weight: 500; }

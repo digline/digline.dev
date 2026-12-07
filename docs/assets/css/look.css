@@ -47,18 +47,59 @@
   --lk-action: var(--sage);
 }
 
+/* ── focus, on every page ─────────────────────────────────────────────────
+   The ring chrome.css draws, in the action colour and a pixel heavier, as on
+   the home. On a dark band it is amber (.lk-band, .opening, .dg-foot below). */
+:focus-visible { outline: 3px solid var(--lk-action); outline-offset: 3px; }
+
+/* ── the opening band, on every page that has one ─────────────────────────
+   overrides/partials/opening.html: a reading page's, every documentation
+   page's, the 404's. The home's dark band: steel, the title white in Barlow
+   Condensed, the lede in the band's paragraph colour, links and focus amber,
+   a kicker as the band's label. Its size and padding are each half's own:
+   pages.css at the home's h1, theme.css a step down, for a page that is read
+   rather than landed on. */
+.opening { background: var(--steel-900); color: var(--lk-on-dark); }
+.opening .opening__title {
+  font-family: var(--display-page);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: 0;
+  color: var(--paper);
+  text-wrap: balance;
+}
+.opening .opening__lede { max-width: 68ch; color: var(--lk-on-dark); }
+.opening .opening__date,
+.opening .opening__notice { color: var(--lk-on-dark); }
+.opening .opening__notice--stale { color: var(--lk-label-bg); }
+.opening a { color: var(--amber); }
+.opening code { color: var(--paper); }
+.opening :focus-visible { outline-color: var(--amber); }
+.opening .part__kicker {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: .1em .5em;
+  font: 600 .85rem/1.5 var(--sans-page);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--lk-label-ink);
+  background: var(--lk-label-bg);
+  border: 0;
+  border-radius: 3px;
+}
+
 /* ── the page ─────────────────────────────────────────────────────────── */
 .dg-page--look {
   max-width: none;
   padding: 0;
-  font: 400 18px/1.6 var(--font-sans);
+  font: 400 18px/1.6 var(--sans-page);
   color: var(--ink);
   background: var(--bg);
 }
 .dg-page--look h1,
 .dg-page--look h2,
 .dg-page--look h3 {
-  font-family: var(--font-display);
+  font-family: var(--display-page);
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: 0;
@@ -80,7 +121,7 @@
 .lk-section { padding: var(--band-pad) 0; }
 .lk-section--tint { background: var(--surface); }
 .lk-kicker {
-  font: 600 .85rem/1.2 var(--font-sans) !important;
+  font: 600 .85rem/1.2 var(--sans-page) !important;
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--soft);
@@ -105,7 +146,7 @@
   border: 2px solid;
   border-radius: 999px;
   padding: .85rem 1.9rem;
-  font: 600 1.05rem/1.2 var(--font-sans);
+  font: 600 1.05rem/1.2 var(--sans-page);
   text-decoration: none;
 }
 .dg-page--look .lk-btn--primary { background: var(--sage); border-color: var(--sage); color: var(--paper); }
@@ -164,7 +205,7 @@
 .lk-steps > li::before {
   content: counter(step);
   display: block;
-  font: 600 2.4rem/1 var(--font-display);
+  font: 600 2.4rem/1 var(--display-page);
   color: var(--soft);
   margin-bottom: .5rem;
 }
@@ -190,9 +231,9 @@
 .dg-foot {
   background: var(--steel-900);
   color: var(--lk-on-dark);
-  font-family: var(--font-sans);
+  font-family: var(--sans-page);
 }
-.dg-foot h2 { color: var(--paper); font-family: var(--font-sans); }
+.dg-foot h2 { color: var(--paper); font-family: var(--sans-page); }
 .dg-foot a { color: var(--amber); font-size: 15px; }
 .dg-foot a:hover { border-bottom-color: var(--amber); }
 .dg-foot :focus-visible { outline-color: var(--amber); }
@@ -223,9 +264,9 @@
   border: 1px solid var(--line);
   border-radius: 3px;
 }
-.lk-style .lk-sample-display { font: 600 2.4rem/1.02 var(--font-display); margin: .5rem 0; }
+.lk-style .lk-sample-display { font: 600 2.4rem/1.02 var(--display-page); margin: .5rem 0; }
 .lk-style .lk-sample-display--500 { font-weight: 500; }
-.lk-style .lk-sample-text { font: 400 18px/1.6 var(--font-sans); margin: .5rem 0; }
+.lk-style .lk-sample-text { font: 400 18px/1.6 var(--sans-page); margin: .5rem 0; }
 .lk-style .lk-sample-text b { font-weight: 600; }
 .lk-style .lk-sample-text i { font-style: normal; font-weight: 500; }
 .lk-style .lk-demo {
@@ -240,7 +281,7 @@
   border-radius: 999px;
   padding: .85rem 1.9rem;
   margin: 0 .6rem .6rem 0;
-  font: 600 1.05rem/1.2 var(--font-sans);
+  font: 600 1.05rem/1.2 var(--sans-page);
   text-decoration: none;
 }
 .lk-style .lk-demo .lk-btn--primary { background: var(--sage); border-color: var(--sage); color: var(--paper); }

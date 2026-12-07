@@ -4,7 +4,7 @@ A browser, and the CDN in front of GitHub Pages, keep a stylesheet or a font
 for as long as they like. A change to pages.css that reaches the server can
 sit behind yesterday's copy for hours, and a page then draws today's markup
 with yesterday's rules. So every asset this repository writes — the
-stylesheets in docs/assets/ and the Plex subsets in docs/assets/fonts/ — is
+stylesheets in docs/assets/ and the fonts in docs/assets/fonts/ — is
 linked as ``<path>?v=<hash>``, the hash taken from the file's content at build
 time. A changed file is a new URL; an unchanged one keeps its cache.
 
