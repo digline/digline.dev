@@ -18,7 +18,6 @@
       <section>
         <h2>{{ "footer.columns.product" | t }}</h2>
         <ul>
-          <li><a href="{{ base_url.rstrip('/') }}/#install">{{ "footer.links.install" | t }}</a></li>
           <li><a href="{{ base_url.rstrip('/') }}/product/changelog/">{{ "footer.links.changelog" | t }}</a></li>
           <li><a href="{{ config.repo_url }}">GitHub</a></li>
           <li><a href="https://pypi.org/project/digline/">PyPI</a></li>
@@ -47,6 +46,20 @@
         </ul>
       </section>
 
+    </div>
+    {#- The release the site documents, digline_version from home.json
+        (tools/hooks/home.py, on_env), and where its supply chain can be
+        checked: text links, no badge and no score. Then Euretik, the one
+        place on the site that names it, and /style/, which no nav lists. -#}
+    <div class="dg-foot__release">
+      <nav aria-label="{{ 'footer.release_label' | t }}">
+        <span translate="no">{{ "footer.version" | t(version=digline_version) }}</span>
+        <a href="https://securityscorecards.dev/viewer/?uri=github.com/digline/digline">{{ "footer.scorecard" | t }}</a>
+        <a href="https://github.com/digline/digline/releases">{{ "footer.releases" | t }}</a>
+        <a href="{{ base_url.rstrip('/') }}/style/"{% if here == "style.md" %} aria-current="page"{% endif %}>{{ "footer.style" | t }}</a>
+      </nav>
+      {%- set euretik_html %}<a href="https://euretik.com">Euretik</a>{% endset %}
+      <p>{{ "footer.euretik" | t(euretik=euretik_html) }}</p>
     </div>
     <div class="dg-foot__line">
       <p>{{ "footer.line" | t }}</p>

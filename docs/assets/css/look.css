@@ -1,0 +1,250 @@
+/* The look of digline.dev, after euretik.com: the rules that read css/tokens.css
+ * (Euretik's :root, copied as it is) and css/fonts.css (Barlow). Every value
+ * and the reason for it is on /style/ (docs/style.md); read that page before
+ * changing this file.
+ *
+ * Loaded last, after the site's own stylesheets, by mkdocs.yml (extra_css) and
+ * by overrides/_shell.html. css/tokens.css is loaded first of all, so where it
+ * and the site's tokens.css name the same property the site's wins: that is
+ * --ink, which has to follow the dark scheme. The site's own amber is
+ * --caution, so var(--amber) here is Euretik's.
+ *
+ * What it styles: the home (.dg-page--look, overrides/home.html), the band at
+ * the foot of every page (.dg-foot, the release line and its links), and the
+ * swatches and samples of /style/ (.lk-style, in Markdown).
+ *
+ * Colour: only the tokens, and the values Euretik writes by hand (below,
+ * --lk-*). Sage is within the noise, and the colour of primary buttons and of
+ * action links; terracotta is "got worse", and nothing else — never a button,
+ * a link or a decoration; steel grey is suspended.
+ */
+
+/* ── the values Euretik writes by hand, and the two that follow the scheme ── */
+:root {
+  --lk-on-dark: #C3CCD4;        /* paragraphs on a dark band */
+  --lk-label-bg: #8FC4A8;       /* a label on a dark band: its ground */
+  --lk-label-ink: #1C2732;      /*                         its text */
+  --lk-on-terracotta: #FBE4DC;  /* paragraphs on a terracotta band */
+  /* A link in running text, and an action link. In the dark scheme the steel
+     and the sage would be dark on dark: the lightest steel and the label's
+     sage take their place. */
+  --lk-link: var(--steel-800);
+  --lk-action: var(--sage);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-md-color-scheme="default"]),
+  body:not([data-md-color-scheme="default"]) {
+    --lk-link: var(--steel-100);
+    --lk-action: var(--lk-label-bg);
+  }
+}
+[data-md-color-scheme="slate"] {
+  --lk-link: var(--steel-100);
+  --lk-action: var(--lk-label-bg);
+}
+[data-md-color-scheme="default"] {
+  --lk-link: var(--steel-800);
+  --lk-action: var(--sage);
+}
+
+/* ── the page ─────────────────────────────────────────────────────────── */
+.dg-page--look {
+  max-width: none;
+  padding: 0;
+  font: 400 18px/1.6 var(--font-sans);
+  color: var(--ink);
+  background: var(--bg);
+}
+.dg-page--look h1,
+.dg-page--look h2,
+.dg-page--look h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: 0;
+  margin: 0 0 1.25rem;
+}
+.dg-page--look h1 { font-size: clamp(2.9rem, 7.2vw, 5.6rem); }
+.dg-page--look h2 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); }
+.dg-page--look h3 { font-size: 1.6rem; font-weight: 500; margin-bottom: .6rem; }
+.dg-page--look p { max-width: 68ch; margin: 0 0 1rem; }
+.dg-page--look a { color: var(--lk-link); text-decoration: underline; text-underline-offset: .18em; }
+.dg-page--look :focus-visible { outline: 3px solid var(--lk-action); outline-offset: 3px; }
+
+.lk-wide {
+  box-sizing: border-box;
+  max-width: var(--max-width-wide);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2rem);
+}
+.lk-section { padding: var(--band-pad) 0; }
+.lk-section--tint { background: var(--surface); }
+.lk-kicker {
+  font: 600 .85rem/1.2 var(--font-sans) !important;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin: 0 0 1rem !important;
+}
+
+/* ── the dark band: white titles, links and focus in amber ────────────── */
+.lk-band {
+  background: var(--steel-900);
+  color: var(--lk-on-dark);
+  padding: calc(var(--band-pad) + var(--bar-room, 0px)) 0 var(--band-pad);
+}
+.lk-band h1, .lk-band h2, .lk-band h3 { color: var(--paper); }
+.lk-band a { color: var(--amber); }
+.lk-band :focus-visible { outline-color: var(--amber); }
+
+/* ── buttons: pills ───────────────────────────────────────────────────── */
+.lk-actions { display: flex; flex-wrap: wrap; gap: .9rem; margin: 2rem 0 0; }
+.dg-page--look .lk-btn {
+  display: inline-block;
+  box-sizing: border-box;
+  border: 2px solid;
+  border-radius: 999px;
+  padding: .85rem 1.9rem;
+  font: 600 1.05rem/1.2 var(--font-sans);
+  text-decoration: none;
+}
+.dg-page--look .lk-btn--primary { background: var(--sage); border-color: var(--sage); color: var(--paper); }
+.dg-page--look .lk-btn--primary:hover { background: color-mix(in srgb, var(--sage) 82%, var(--steel-900)); }
+.dg-page--look .lk-btn--ghost { background: transparent; border-color: currentColor; color: var(--paper); }
+.dg-page--look .lk-btn--ghost:hover { background: color-mix(in srgb, var(--paper) 10%, transparent); }
+.dg-page--look .lk-action { color: var(--lk-action); font-weight: 600; text-decoration: none; }
+.dg-page--look .lk-action:hover { text-decoration: underline; }
+
+/* ── the bricks ───────────────────────────────────────────────────────── */
+.lk-art { margin: 0; }
+.lk-art img { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--paper); }
+
+/* ── the home ─────────────────────────────────────────────────────────── */
+.lk-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+.lk-hero h1 { margin-bottom: 1.5rem; }
+.lk-hero__full { grid-column: 1 / -1; }
+/* The question in the title holds together from 1024px up; under that it
+   wraps where it falls. */
+@media (min-width: 1024px) { .lk-keep { white-space: nowrap; } }
+/* From 1024px up, the row under the title starts at the top of the bricks'
+   card rather than at its middle, one line of body text (18px × 1.6) under
+   the title, with no row gap besides. */
+@media (min-width: 1024px) {
+  .lk-hero__grid { align-items: start; row-gap: 0; }
+  .lk-hero h1 { margin-bottom: calc(18px * 1.6); }
+}
+.lk-hero__sub { font-size: 1.2rem; }
+.dg-page--look .lk-install { margin: 1.25rem 0 0; }
+.lk-install code { font: 500 .95rem/1.4 var(--mono-page); color: var(--paper); }
+.lk-notice { font-size: .9rem; }
+.lk-notice--stale { color: var(--lk-label-bg); }
+
+.lk-doors, .lk-steps, .lk-examples, .lk-never { list-style: none; margin: 0; padding: 0; }
+.lk-doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.dg-page--look .lk-door {
+  display: block;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 1.6rem 1.6rem 1.2rem;
+  border: 2px solid var(--rule);
+  border-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.dg-page--look .lk-door:hover { border-color: var(--lk-action); }
+.lk-door h3 { color: var(--lk-action); }
+
+.lk-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; counter-reset: step; }
+.lk-steps > li { counter-increment: step; }
+.lk-steps > li::before {
+  content: counter(step);
+  display: block;
+  font: 600 2.4rem/1 var(--font-display);
+  color: var(--soft);
+  margin-bottom: .5rem;
+}
+.lk-steps__art { margin-top: 1.25rem; max-width: 22rem; }
+
+.lk-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem 2.5rem; margin-bottom: 2rem; }
+.lk-examples li { border-top: 1px solid var(--rule); }
+.dg-page--look .lk-examples a { display: block; padding: .8rem 0; text-decoration: none; color: var(--ink); }
+.lk-examples b { display: block; font-weight: 600; color: var(--lk-link); text-decoration: underline; text-underline-offset: .18em; }
+.lk-examples span { display: block; font-size: .95rem; color: var(--muted); }
+
+.lk-never li { max-width: 68ch; padding: .35rem 0; }
+.lk-never b { font-weight: 600; }
+
+@media (max-width: 900px) {
+  .lk-hero__grid { grid-template-columns: 1fr; }
+  .lk-hero__art { max-width: 32rem; }
+  .lk-doors, .lk-steps { grid-template-columns: 1fr; }
+  .lk-examples { grid-template-columns: 1fr; }
+}
+
+/* ── the band at the foot of every page ───────────────────────────────── */
+.dg-foot {
+  background: var(--steel-900);
+  color: var(--lk-on-dark);
+  font-family: var(--font-sans);
+}
+.dg-foot h2 { color: var(--paper); font-family: var(--font-sans); }
+.dg-foot a { color: var(--amber); font-size: 15px; }
+.dg-foot a:hover { border-bottom-color: var(--amber); }
+.dg-foot :focus-visible { outline-color: var(--amber); }
+.dg-foot__release {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin: 34px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--steel-800);
+  font-size: 14px;
+}
+.dg-foot__release nav { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; }
+.dg-foot__release p { margin: 0; }
+.dg-foot__release a { font-size: 14px; }
+.dg-foot__line { border-top-color: var(--steel-800); color: var(--lk-on-dark); }
+.dg-foot__meta a { color: var(--amber); }
+.dg-foot__meta a[aria-current], .dg-foot__release a[aria-current] { color: var(--paper); }
+
+/* ── /style/: swatches and samples, in the documentation's Markdown ───── */
+.lk-style .lk-swatch {
+  display: inline-block;
+  width: 2.2em;
+  height: 1.3em;
+  vertical-align: middle;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.lk-style .lk-sample-display { font: 600 2.4rem/1.02 var(--font-display); margin: .5rem 0; }
+.lk-style .lk-sample-display--500 { font-weight: 500; }
+.lk-style .lk-sample-text { font: 400 18px/1.6 var(--font-sans); margin: .5rem 0; }
+.lk-style .lk-sample-text b { font-weight: 600; }
+.lk-style .lk-sample-text i { font-style: normal; font-weight: 500; }
+.lk-style .lk-demo {
+  padding: 1.5rem;
+  border-radius: 6px;
+  background: var(--steel-900);
+  color: var(--lk-on-dark);
+}
+.lk-style .lk-demo .lk-btn {
+  display: inline-block;
+  border: 2px solid;
+  border-radius: 999px;
+  padding: .85rem 1.9rem;
+  margin: 0 .6rem .6rem 0;
+  font: 600 1.05rem/1.2 var(--font-sans);
+  text-decoration: none;
+}
+.lk-style .lk-demo .lk-btn--primary { background: var(--sage); border-color: var(--sage); color: var(--paper); }
+.lk-style .lk-demo .lk-btn--ghost { border-color: var(--paper); color: var(--paper); }
+.lk-style .lk-demo a:not(.lk-btn) { color: var(--amber); }
+.lk-style .lk-demo .lk-label { background: var(--lk-label-bg); color: var(--lk-label-ink); padding: .1em .5em; border-radius: 3px; font-weight: 600; }
+.lk-style .lk-bricks img { display: block; max-width: 24rem; width: 100%; height: auto; border-radius: 6px; background: var(--paper); }

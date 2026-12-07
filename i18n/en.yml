@@ -38,12 +38,13 @@ bar:
   drawer_title: "Navigation"
   sections_label: "Sections"
   start: "Start here"
-  why: "Why"
-  walkthroughs: "Walkthroughs"
   agents: "Agents"
+  # Not in the bar: the Handbook's title in a translation's nav (tools/hooks/translations.py).
   handbook: "Handbook"
   docs: "Docs"
-  writing: "Writing"
+  examples: "Examples"
+  blog: "Blog"
+  decisions: "Decisions"
   search_title: "Search"
   github: "digline on GitHub"
   palette: "Switch between light and dark"
@@ -58,7 +59,6 @@ footer:
     docs: "Docs"
     contact: "Contact"
   links:
-    install: "Install"
     changelog: "Changelog"
     why: "Why"
     comparison: "Comparison"
@@ -69,6 +69,15 @@ footer:
     examples: "Examples"
     writing: "Writing"
   line: "Apache-2.0 · Made in Italy, maintained in the open"
+  # The second line: the release the site documents ({version}, home.json's),
+  # where digline's supply chain can be checked, and the page of the site's look.
+  release_label: "The release"
+  version: "digline {version}"
+  scorecard: "Scorecard"
+  releases: "Signed releases"
+  style: "Style"
+  # {euretik} is the link to https://euretik.com, its text the name.
+  euretik: "Commercial support and adoption projects by {euretik}"
   meta:
     label: "This site"
     about: "About"
@@ -106,83 +115,57 @@ not_found:
 # overrides/home.html, and the words tools/hooks/home.py puts into it.
 home:
   hero:
-    license: "Open source, Apache-2.0"
-    version: "v{version}"
-    version_pre_1_0: "v{version}, pre-1.0"
-    title: "Your agent changed, or just one&nbsp;prompt."
-    title_quiet: "What got worse?"
-    lede: "A tool the agent now calls in another order, a new model version, one prompt rewritten in an application that has three. The agent still finishes its turns, the tests pass, the demo works, and one answer a customer relied on is worse than it was."
-    question: "Worse, or just different? Run it twice and the scores move on their own."
-    answer: "digline records what your agent, or your prompts, say to the model and what comes back — Python, Java or Node, the code unchanged through the proxy; in process, one wrapper and one with per turn — proposes a first suite from those recordings, and from then on gates every change against a run a person approved. For an agent: steps, tool order, cost and answers, episode by episode. For a prompt: its own suite and its own verdict."
-    found: "We found this because our own noise floor turned out to be wider than the tolerance we had declared."
-    requires: "Requires Python {python}"
-    start: "Start here"
-    why: "Why a reference in the repo"
-    facts:
-      no_key: "Quickstart needs no API key"
-      no_server: "No server, no telemetry"
-      exit_code: "Exit code for CI"
+    headline: "Your agent took a different path."
+    headline_question: "Worse, or just noise?"
+    sub: "Run it twice and the scores move on their own. digline measures how far they move with nothing changed, and calls a change worse only past that."
+    cta_start: "Start"
+    cta_example: "See the agent example"
+    art_alt: "Six columns of bricks: four end in sage, within the noise; one is low and terracotta, worse; one ends in grey, suspended."
+
+  doors:
+    title: "Where are you starting from?"
+    agents_name: "Agents"
+    agents_text: "The path can change from run to run: the checks say what must hold on any path, and the noise says when a difference is luck."
+    prompts_name: "Prompts &amp; RAG"
+    prompts_text: "A prompt, a classifier or a retrieval pipeline, each with its own suite and its own verdict, against a run a person approved."
+    ci_name: "CI &amp; coding agents"
+    ci_text: "The GitHub Action gates a pull request against the committed baseline, pytest-digline shows the comparison as test rows, and a coding agent can measure everything and approve nothing."
+
+  how:
+    title: "How it works"
+    record_name: "Record"
+    record_text: "digline records what your application says to the model and what comes back, the code unchanged, and proposes a first suite from those recordings."
+    noise_name: "Measure the noise"
+    noise_text: "A check that asks for a noise floor gets one, measured from its reference's own samples: how far a score moves with nothing changed."
+    gate_name: "Gate"
+    gate_text: "Every change is compared with a run a person approved. A move inside the noise is not a regression; past it, the check got worse and the exit code says so."
+    art_alt: "A see-through band across two columns of bricks: the sage column ends inside the band, within the noise; the terracotta column stops below it, worse."
+
+  examples:
+    title:
+      one: "{Number} example"
+      other: "{Number} examples"
+    all: "All the examples &rarr;"
+
+  never:
+    title: "What it does not do"
+    tools: "<b>No tool simulation.</b> digline never answers a call on the agent&rsquo;s behalf: it reads what the agent did."
+    hosted: "<b>No hosted service.</b> Prompts, outputs and the judge stay in your perimeter."
+    calls: "<b>No calls of its own.</b> digline makes no network calls except the ones your suite configures."
 
   # The interpreter range, when digline declares a lower bound (home.py).
   python:
     or_newer: "{version} or newer"
 
-  verdict:
-    got_worse: "got worse"
-    scale_ref: "ref {score}"
-    scale_run: "run {score}"
-    also_worse: "Also worse"
-    diff_head: "{path} · +{added} −{removed} lines, changed since the reference"
-    exit:
-      one: "{count} check got worse. CI stops here."
-      other: "{count} checks got worse. CI stops here."
-    # {run}: the run id, shortened; {source}: the link to home.json.
-    caption:
-      one: "Canned model and judge, {count} sample per case: judge noise is not measured in this demo. Captured with digline {version}, run {run} · {source}"
-      other: "Canned model and judge, {count} samples per case: judge noise is not measured in this demo. Captured with digline {version}, run {run} · {source}"
-    caption_unsampled: "Canned model and judge: judge noise is not measured in this demo. Captured with digline {version}, run {run} · {source}"
-
-  problem:
-    kicker: "The problem"
-    title: "An LLM app can get worse"
-    title_accent: "without anything breaking."
-    intro: "The tests pass, the app answers, the demo works. Then a prompt edit, a model version or a library upgrade changes one answer your client depended on, and nothing in the pipeline says so."
-    usually: "How it usually goes"
-    usually_items:
-      average: "Re-run the evals and look at the average"
-      bad_day: "No way to tell a real drop from the judge having a bad day"
-      notebook: "What was approved, and when, lives in someone&rsquo;s notebook"
-      client: "The client finds the regression first"
-    with_reference: "With an approved reference in the repo"
-    with_reference_items:
-      compared: "Every change is compared case by case"
-      noise: "The judge&rsquo;s noise is measured, and a check can ask for a drop to be read against it"
-      file: "The reference is a file in a PR, with a commit and a name on it"
-      ci: "CI stops before the release does"
-
   fits:
-    kicker: "How it fits"
-    title: "It lives in your repo,"
-    title_accent: "not on a server."
-    intro: "Nothing to sign up for and nothing to host. The reference is a file, and the tool is a package."
-    reference_title: "The reference is a file in your repo"
-    reference_text: "Scores, prompt and model config, committed next to the code. It changes through a PR, so there is a commit and a name on every approval."
     # home.py
     dependencies:
       one: "{Number} dependency"
       other: "{Number} dependencies"
-    dependencies_title: "{dependencies}, no provider SDK"
-    # {names}: each dependency's name, in code.
-    dependencies_text: "digline installs {names} and nothing else of its own. No server, no telemetry, nothing hosted. In CI the exit code is the whole interface."
 
   stack:
-    providers_title: "Providers"
-    providers_text: "One plugin each, installed only if you use it."
     # home.py: after a provider's package, when it reaches other endpoints too.
     openai_compatible: "and any OpenAI-compatible endpoint"
-    examples_title: "Worked examples"
-    examples_text: "A real app on each framework, with its suite."
-    work_title: "What you work with"
     # home.py, STACK_WORK: the rows of "What you work with", in its order, each
     # a name and the sentence under it. home.py holds three claims of the
     # English sentences to the build: the image's name, the MCP server's count
@@ -214,14 +197,10 @@ home:
     work_more: "Five walkthroughs, from the first recorded call to a gate, every step run"
 
   commands:
-    kicker: "Commands"
     # home.py
     count:
       one: "{Number} command"
       other: "{Number} commands"
-    title: "{commands},"
-    title_accent: "one job each."
-    intro: "Every command has its own page or a place in the guide."
     # home.py, COMMAND_GROUPS: the legend on the home and the groups under
     # Commands in the documentation's sidebar.
     groups:
@@ -232,17 +211,10 @@ home:
       maintenance: "Maintenance"
 
   checks:
-    kicker: "Checks"
-    title: "Deterministic first,"
-    title_accent: "judge last."
-    count:
-      one: "{count} check"
-      other: "{count} checks"
     # home.py
     kind_count:
       one: "{number} kind"
       other: "{number} kinds"
-    intro: "{checks} today, in {kinds}. The list grows; the kinds stay."
     # home.py, CHECK_KINDS
     kinds:
       deterministic:
@@ -262,78 +234,8 @@ home:
         description: "Takes the nature of the check it wraps."
 
   readings:
-    kicker: "Without a reference, and with one"
-    title: "The same eval run,"
-    title_accent: "read two ways."
-    intro: "One line of the prompt changed between two runs. On the left, the scores you get without a reference. On the right, what digline prints against the approved one."
-    alone_head: "The new run on its own"
-    alone_tag: "no reference"
-    # Inside the output, as .out__note lines.
-    were_these_score: "Were these {score} yesterday? Did anything change?"
-    were_these_better: "Were these better yesterday? Did anything change?"
-    nothing_says: "Nothing here says."
-    alone_tags:
-      no_baseline: "no baseline"
-      no_change: "no change on record"
-      no_exit: "no exit code"
-    compare_tag: "against the reference"
-    compare_tags:
-      named: "each check named"
-      prompt: "prompt change detected"
     # home.py: where the compare output is shortened, as a .out__note line.
     more_lines:
       one: "… {count} more line"
       other: "… {count} more lines"
-    note: "Both columns come from the same captured run, digline {version}. The left one shows only the new scores; the right one is the compare output, shortened where marked."
 
-  try:
-    kicker: "Try it"
-    title: "The quickstart runs"
-    title_accent: "without an API key."
-    intro: "You need Python {python}. The guide runs on a canned model and judge, so you can see the whole loop before wiring a real provider."
-    steps:
-      run: "Runs the suite and writes a run file."
-      promote: "A person approves that run as the reference."
-      compare: "Every later run is checked against it."
-    you_type: "you type"
-    digline_prints: "digline prints"
-    # {run}: the run id, shortened; {guide}: the link to the guide.
-    note: "Output captured from digline {version}, run {run}. {guide}"
-    full_guide: "Full guide"
-
-  flow:
-    kicker: "In an agentic flow"
-    title: "Where the check sits"
-    title_accent: "when an agent is making the changes."
-    intro: "The agent edits, digline decides whether the edit can go further."
-    alt: "Animated diagram of digline in an agentic flow: a coding agent's change passes through digline, a gate inside your repository, which compares it with the approved baseline. Drift within a declared floor is absorbed without failing the gate, and the headline counts it; where a check declares none its tolerance decides; a real drift goes to a human as a dossier, and only the human's signature updates the baseline. When the agent reaches for promote, the server answers that no such tool exists."
-
-  roadmap:
-    kicker: "Roadmap"
-    title: "Where it&rsquo;s"
-    title_accent: "headed"
-    shipped_label: "Shipped &mdash; verdict credibility:"
-    shipped_text: |-
-      a check that asks for a noise floor gets one, measured from its reference's
-      own samples, and a check that does not is decided by the tolerance its author
-      wrote; the open work now is adoption.
-    never_label: "Two things will never be on the roadmap."
-    never_text: |-
-      A hosted service that
-        receives your payloads &mdash; prompts, outputs and the judge stay in your
-        perimeter. And usage data collection, ever.
-    more: |-
-      the whole
-        roadmap, tracks and gates rather than dates &rarr;
-
-  pilots:
-    kicker: "Pilots"
-    title: "Building LLM features"
-    title_accent: "for clients?"
-    body: |-
-      I&rsquo;m looking for a few pilot teams to run digline on
-        real projects &mdash; especially teams that build and maintain AI solutions for
-        third parties. In exchange you get direct support and a say in what gets built
-        next.
-    write_me: "Write me:"
-    issue: "or open a GitHub issue"

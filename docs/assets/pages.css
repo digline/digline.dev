@@ -515,7 +515,7 @@ pre {
 .group--record, .kind--deterministic { --c: var(--grad-start); }
 .group--compare, .kind--judged { --c: var(--grad-end); }
 .group--history, .kind--aggregate { --c: var(--violet); }
-.group--maintenance, .kind--budget { --c: var(--amber); }
+.group--maintenance, .kind--budget { --c: var(--caution); }
 .kind--wrapper { --c: var(--muted); }
 
 .legend {
@@ -981,4 +981,4 @@ pre {
 .opening__notice a,
 .hero__notice a { color: var(--link); white-space: nowrap; }
 .opening__notice--stale,
-.hero__notice--stale { color: var(--amber); font-weight: 500; }
+.hero__notice--stale { color: var(--caution); font-weight: 500; }

@@ -1,0 +1,42 @@
+/* Euretik: token di colore, caratteri e misure.
+   Copia di :root da euretik-website/src/styles/global.css (main 958340d, 7/12/2026). */
+
+:root {
+    /* Colors */
+    --steel-900: #1C2732;
+    --steel-800: #263442;
+    --steel-600: #4B5B6B;
+    --steel-100: #E8ECEF;
+    --paper: #FFFFFF;
+    --ink: #18202A;
+    --soft: #566270;
+    --line: #D5DBE0;
+    --accent: #C2452D;
+    --accent-dark: #A23620;
+    --amber: #D4956A;
+    --sage: #3D6B57;
+    --sage-bg: #E5F0EA;
+
+    /* Nomi precedenti, usati da contatti e privacy */
+    --color-bg: var(--paper);
+    --color-text: var(--ink);
+    --color-text-soft: var(--soft);
+    --color-accent: var(--accent);
+    --color-accent-soft: var(--amber);
+    --color-border: var(--line);
+
+    /* Typography */
+    --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --font-sans: 'Barlow', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-serif: var(--font-display);
+
+    /* Layout */
+    --max-width: 900px;
+    --max-width-wide: 1180px;
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 6rem;
+    --band-pad: clamp(3.5rem, 8vw, 7rem);
+}

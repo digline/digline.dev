@@ -902,11 +902,17 @@ def on_pre_build(config, **kwargs):
 _pages: set[str] = set()
 _rendered: dict[str, str] = {}
 _reference: list[str] = []
+# The nav's Examples group, (label, source path) in the nav's order, for the
+# home's list of examples; links that leave the site are not in it.
+_examples: list[tuple[str, str]] = []
 
 # The nav sections whose pages a command's tile may point into, after the guide:
 # every page under them, subgroups included, in the order the nav lists them.
 # "A Reference page", below, is any of those pages.
 REFERENCE_SECTIONS = ("Commands", "Running it", "Reference")
+EXAMPLES_SECTION = "Examples"
+# The example the home lists first: the agent, which the hero points to too.
+FIRST_EXAMPLE = "product/examples/support-agent.md"
 
 # The nav group that on_config splits by COMMAND_GROUPS.
 COMMANDS_SECTION = "Commands"
@@ -991,7 +997,42 @@ def on_nav(nav, config, files, **kwargs):
                     walk(item.children)
 
     walk(nav.items)
+
+    _examples.clear()
+
+    def examples(items):
+        for item in items:
+            if getattr(item, "is_section", False):
+                if item.title == EXAMPLES_SECTION:
+                    _examples.extend(
+                        (child.title, child.file.src_uri) for child in item.children
+                        if getattr(child, "is_page", False) and child.file
+                        and os.path.basename(child.file.src_uri) != "index.md")
+                    return True
+                if examples(item.children):
+                    return True
+        return False
+
+    if not examples(nav.items):
+        raise _fail_site(f"the nav has no `{EXAMPLES_SECTION}:` group, and the home lists its pages.")
+    if FIRST_EXAMPLE not in {src for _, src in _examples}:
+        raise _fail_site(f"the home lists {FIRST_EXAMPLE} first, and the nav's Examples group has no such page.")
     return nav
+
+
+def example_rows(examples: list[tuple[str, str]], rendered: dict[str, str]) -> list[dict]:
+    """The home's examples: the nav's Examples group, FIRST_EXAMPLE first and
+    the rest in the nav's order, each its nav label and the question its page
+    asks (page_question, the rule the Examples tiles use)."""
+    ordered = sorted(examples, key=lambda row: row[1] != FIRST_EXAMPLE)
+    rows = []
+    for name, source in ordered:
+        if source not in rendered:
+            raise _fail_site(f"the home lists {source}, which the build did not render.")
+        question = page_question(rendered[source], source)
+        rows.append({"name": name, "question": question if question != name else None,
+                     "href": source[: -len(".md")] + "/"})
+    return rows
 
 
 _STACK_PAGES = {row[1] for row in STACK_EXAMPLES + STACK_WORK} | {STACK_WALKTHROUGHS}
@@ -999,7 +1040,8 @@ _STACK_PAGES = {row[1] for row in STACK_EXAMPLES + STACK_WORK} | {STACK_WALKTHRO
 
 def on_page_content(html, page, config, files, **kwargs):
     if (page.file.src_uri in (GUIDE, METRICS) or page.file.src_uri in _reference
-            or page.file.src_uri in _STACK_PAGES):
+            or page.file.src_uri in _STACK_PAGES
+            or any(page.file.src_uri == src for _, src in _examples)):
         _rendered[page.file.src_uri] = html
     repo = os.path.dirname(os.path.abspath(config["config_file_path"]))
     if _is_start(page) and not _behind(page.file.src_uri, repo, config["docs_dir"]):
@@ -1199,8 +1241,17 @@ def on_page_context(context, page, config, nav, **kwargs):
         home = compute(data, lang)
         home.update(_built_grids(data, lang))
         home["stack"] = _built_stack(config, lang)
+        home["examples"] = example_rows(_examples, _rendered)
         context["home"] = home
     return context
+
+
+def on_env(env, config, files, **kwargs):
+    """The release the site documents, for the band at the foot of every page:
+    digline_version in home.json, the same value the home prints."""
+    with open(os.path.join(config["docs_dir"], HOME_JSON), encoding="utf-8") as fh:
+        env.globals["digline_version"] = json.load(fh)["digline_version"]
+    return env
 
 
 def on_post_build(config, **kwargs):

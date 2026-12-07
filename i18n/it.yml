@@ -38,6 +38,9 @@ bar:
   github: digline su GitHub
   palette: Alterna tema chiaro e scuro
   language: 'Lingua: {language}'
+  examples: "Examples"
+  blog: "Blog"
+  decisions: "Decisions"
 footer:
   columns:
     product: Prodotto
@@ -59,6 +62,12 @@ footer:
     label: Questo sito
     about: Informazioni
     contact: Contatti
+  release_label: "The release"
+  version: "digline {version}"
+  scorecard: "Scorecard"
+  releases: "Signed releases"
+  style: "Style"
+  euretik: "Commercial support and adoption projects by {euretik}"
 pager:
   previous: Precedente
   next: Successivo
@@ -96,6 +105,12 @@ home:
       no_key: Il quickstart non richiede una chiave API
       no_server: Nessun server, nessuna telemetria
       exit_code: Exit code per la CI
+    headline: "Your agent took a different path."
+    headline_question: "Worse, or just noise?"
+    sub: "Run it twice and the scores move on their own. digline measures how far they move with nothing changed, and calls a change worse only past that."
+    cta_start: "Start"
+    cta_example: "See the agent example"
+    art_alt: "Six columns of bricks: four end in sage, within the noise; one is low and terracotta, worse; one ends in grey, suspended."
   python:
     or_newer: '{version} o successiva'
   verdict:
@@ -268,6 +283,33 @@ home:
     body: Cerco alcuni team pilota che usino digline su progetti reali &mdash; in particolare team che sviluppano e mantengono soluzioni di AI per conto terzi. In cambio ottieni supporto diretto e voce in capitolo su cosa verrà sviluppato dopo.
     write_me: 'Scrivimi:'
     issue: oppure apri una issue su GitHub
+  doors:
+    title: "Where are you starting from?"
+    agents_name: "Agents"
+    agents_text: "The path can change from run to run: the checks say what must hold on any path, and the noise says when a difference is luck."
+    prompts_name: "Prompts &amp; RAG"
+    prompts_text: "A prompt, a classifier or a retrieval pipeline, each with its own suite and its own verdict, against a run a person approved."
+    ci_name: "CI &amp; coding agents"
+    ci_text: "The GitHub Action gates a pull request against the committed baseline, pytest-digline shows the comparison as test rows, and a coding agent can measure everything and approve nothing."
+  how:
+    title: "How it works"
+    record_name: "Record"
+    record_text: "digline records what your application says to the model and what comes back, the code unchanged, and proposes a first suite from those recordings."
+    noise_name: "Measure the noise"
+    noise_text: "A check that asks for a noise floor gets one, measured from its reference's own samples: how far a score moves with nothing changed."
+    gate_name: "Gate"
+    gate_text: "Every change is compared with a run a person approved. A move inside the noise is not a regression; past it, the check got worse and the exit code says so."
+    art_alt: "A see-through band across two columns of bricks: the sage column ends inside the band, within the noise; the terracotta column stops below it, worse."
+  examples:
+    title:
+      one: "{Number} example"
+      other: "{Number} examples"
+    all: "All the examples &rarr;"
+  never:
+    title: "What it does not do"
+    tools: "<b>No tool simulation.</b> digline never answers a call on the agent&rsquo;s behalf: it reads what the agent did."
+    hosted: "<b>No hosted service.</b> Prompts, outputs and the judge stay in your perimeter."
+    calls: "<b>No calls of its own.</b> digline makes no network calls except the ones your suite configures."
 
 source_keys:
   bar:

@@ -1,352 +1,103 @@
 {% extends "_shell.html" %}
 
-{#- The landing. Free HTML, none of the theme, and no stylesheet of its own: the
-    rules are in docs/assets/pages.css, under "the home".
+{#- The landing, in the look of /style/ (docs/style.md): Euretik's tokens,
+    Barlow, the bricks. Free HTML, none of the theme; its rules are in
+    docs/assets/css/look.css, under "the home".
 
-    Every number, run id, line of output and dependency name below is `home`,
-    which tools/hooks/home.py computes from docs/product/assets/home/home.json —
-    what digline printed when tools/home_capture.py ran it. None is typed here,
-    and the build fails when the file stops supporting what the page says.
+    Six parts, in this order: the hero on a dark band, the three doors, how it
+    works, the examples, what it does not do, and the band at the foot that
+    every page has.
 
-    What a translator must leave as written carries translate="no": every <pre>
-    and <code>, the case ids, the check names, the packages, the image and the
-    run ids. tools/check-translate.py fails the build on a <pre> or <code>
-    without it. Inside a <pre>, a line this site writes rather than digline
-    prints — the two questions under the scores, "… N more lines" — is a
-    .out__note with translate="yes", the one place the check lets a translator
-    back in.
+    No number of digline's is shown here: the capture in home.json has one
+    sample per case and measures no noise, and a strip of its figures would
+    say the opposite of the hero. It comes back when a capture has more
+    samples per case. The examples are home.examples, from tools/hooks/home.py:
+    the nav's Examples group, the agent first, each with the question its page
+    asks.
 
-    The words are not typed here either: each is a key in i18n/en.yml, printed
-    with the `t` filter (tools/catalog.py). A sentence with markup or a value in
-    it names them as placeholders; the markup is set once, below. -#}
+    The words are keys in i18n/en.yml, printed with the `t` filter. The bricks
+    are SVGs drawn by tools/bricks/build.mjs and committed in
+    docs/assets/bricks/; tools/check-bricks.py fails when one is stale. -#}
 
-{% block main_class %} dg-page--home{% endblock %}
+{% block main_class %} dg-page--look{% endblock %}
 
 {% block main %}
-{%- set r = home.regression %}
-{%- set s = r.scale %}
+{%- set root = base_url.rstrip('/') %}
 {%- set notice = page.meta.translation_notice %}
-{%- set run_html %}<span class="mono" title="{{ r.run_id }}" translate="no">{{ r.run_short }}…</span>{% endset %}
-{%- set home_json_html %}<a href="{{ base_url.rstrip('/') }}/product/assets/home/home.json">home.json</a>{% endset %}
-{%- set dependencies_html %}{% for name in home.dependencies.names %}<span class="mono" translate="no">{{ name }}</span>{% if not loop.last %}, {% endif %}{% endfor %}{% endset %}
-{%- set quickstart_run_html %}<span class="mono" title="{{ home.quickstart.run_id }}" translate="no">{{ home.quickstart.run_short }}…</span>{% endset %}
-{%- set guide_html %}<a href="{{ base_url.rstrip('/') }}/product/guide/">{{ "home.try.full_guide" | t }}</a>{% endset %}
 
-<section class="hero" aria-labelledby="hero-h">
-  <div class="part__inner">
-    <div>
-      <p class="hero__status"><span>{{ "home.hero.license" | t }}</span><span>{% if home.pre_1_0 %}{{ "home.hero.version_pre_1_0" | t(version=home.version) }}{% else %}{{ "home.hero.version" | t(version=home.version) }}{% endif %}</span>
-        {%- if notice %}<span class="hero__notice{% if notice.stale %} hero__notice--stale{% endif %}" data-translation-notice>
-          {%- if notice.stale %}{{ "do_not_translate.stale" | t }}{% else %}{{ "do_not_translate.notice" | t }}{% endif %}
-          <a href="{{ base_url.rstrip('/') }}/{{ notice.original }}" hreflang="en">{{ "do_not_translate.original" | t(date=notice.date) }}</a></span>
-        {%- endif %}</p>
-      <h1 class="hero__title" id="hero-h">{{ "home.hero.title" | t }}<span class="hero__quiet">{{ "home.hero.title_quiet" | t }}</span></h1>
-      <p class="hero__lede">{{ "home.hero.lede" | t }}</p>
-      <p class="hero__lede">{{ "home.hero.question" | t }}</p>
-      <p class="hero__lede">{{ "home.hero.answer" | t }}</p>
-      <p class="hero__found"><a href="{{ base_url.rstrip('/') }}/blog/more-samples-less-floor/">{{ "home.hero.found" | t }}</a></p>
-      <div class="install" id="install" data-copy>
-        <code class="install__cmd" translate="no">pip install digline</code>
-      </div>
-      <p class="install__req">{{ "home.hero.requires" | t(python=home.requires_python) }}</p>
-      <p class="hero__links">
-        <a class="hero__link--primary" href="{{ base_url.rstrip('/') }}/start/">{{ "home.hero.start" | t }}</a>
-        <a class="hero__link--quiet" href="{{ base_url.rstrip('/') }}/why/">{{ "home.hero.why" | t }}</a>
+<section class="lk-band lk-hero" aria-labelledby="hero-h">
+  <div class="lk-wide lk-hero__grid">
+    {#- The notice and the title span the grid, so the question keeps one line
+        from 1024px up (.lk-keep, look.css) at the brief's h1 size; under them,
+        the words on the left and the bricks on the right. -#}
+    {%- if notice %}
+    <p class="lk-notice lk-hero__full{% if notice.stale %} lk-notice--stale{% endif %}" data-translation-notice>
+      {%- if notice.stale %}{{ "do_not_translate.stale" | t }}{% else %}{{ "do_not_translate.notice" | t }}{% endif %}
+      <a href="{{ root }}/{{ notice.original }}" hreflang="en">{{ "do_not_translate.original" | t(date=notice.date) }}</a></p>
+    {%- endif %}
+    <h1 class="lk-hero__full" id="hero-h">{{ "home.hero.headline" | t }} <span class="lk-keep">{{ "home.hero.headline_question" | t }}</span></h1>
+    <div class="lk-hero__text">
+      <p class="lk-hero__sub">{{ "home.hero.sub" | t }}</p>
+      <p class="lk-actions">
+        <a class="lk-btn lk-btn--primary" href="{{ root }}/start/">{{ "home.hero.cta_start" | t }}</a>
+        <a class="lk-btn lk-btn--ghost" href="{{ root }}/product/examples/support-agent/">{{ "home.hero.cta_example" | t }}</a>
       </p>
-      <ul class="facts">
-        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg>{{ "home.hero.facts.no_key" | t }}</li>
-        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg>{{ "home.hero.facts.no_server" | t }}</li>
-        <li><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg>{{ "home.hero.facts.exit_code" | t }}</li>
-      </ul>
+      {#- #install: links from this site and from digline's README lead here,
+          and tools/hooks/translations.py fails the build without it. -#}
+      <p class="lk-install" id="install"><code translate="no">pip install digline</code></p>
     </div>
-
-    <figure class="verdict" aria-labelledby="verdict-h">
-      <div class="verdict__head"><span id="verdict-h" translate="no">digline compare</span><span class="mono" translate="no">{% if r.suite %}{{ r.suite }} · {% endif %}exit {{ r.exit }}</span></div>
-      <div class="verdict__body">
-        <p class="verdict__case"><span class="verdict__name" translate="no">{{ r.first_case.id }}</span><span class="verdict__pill">{{ "home.verdict.got_worse" | t }}</span></p>
-        <div class="scale" aria-hidden="true" style="--ref: {{ s.ref_pos }}; --run: {{ s.run_pos }}">
-          <div class="scale__axis"></div>
-          <div class="scale__tick scale__tick--ref"><span class="scale__label scale__label--{{ s.ref_anchor }}">{{ "home.verdict.scale_ref" | t(score=s.ref) }}</span></div>
-          <div class="scale__tick scale__tick--run"><span class="scale__label scale__label--{{ s.run_anchor }}">{{ "home.verdict.scale_run" | t(score=s.run) }}</span></div>
-          <div class="scale__ends"><span>{{ s.lo }}</span><span>{{ s.hi }}</span></div>
-        </div>
-        <dl class="verdict__rows">
-          {%- for check in r.first_case.checks %}
-          <dt translate="no">{{ check.assertion }}</dt><dd>{{ check.before }} → {{ check.after }}</dd>
-          {%- endfor %}
-          {%- if r.other_cases %}
-          <dt>{{ "home.verdict.also_worse" | t }}</dt><dd>{% for case in r.other_cases %}<span class="verdict__case-id" translate="no">{{ case }}</span>{% if not loop.last %}, {% endif %}{% endfor %}</dd>
-          {%- endif %}
-        </dl>
-        {%- if r.diff %}
-        <div class="diff">
-          <div class="diff__head">{{ "home.verdict.diff_head" | t(path=r.diff.path, added=r.diff.added, removed=r.diff.removed) }}</div>
-          <pre class="out" translate="no">
-            {%- for line in r.diff.changes %}<span class="out__line diff__{{ line.kind }}">{{ line.text }}</span>{% endfor -%}
-          </pre>
-        </div>
-        {%- endif %}
-        <p class="verdict__exit"><span>{{ "home.verdict.exit" | t(count=r.regressed_count) }}</span><b>exit {{ r.exit }}</b></p>
-      </div>
-      <figcaption class="verdict__caption">{% if r.samples %}{{ "home.verdict.caption" | t(count=r.samples, version=home.version, run=run_html, source=home_json_html) }}{% else %}{{ "home.verdict.caption_unsampled" | t(version=home.version, run=run_html, source=home_json_html) }}{% endif %}</figcaption>
+    <figure class="lk-art lk-hero__art">
+      <img src="{{ root }}/assets/bricks/hero.svg" width="720" height="450" alt="{{ 'home.hero.art_alt' | t }}">
     </figure>
   </div>
 </section>
 
-<section class="part" aria-labelledby="problem-h">
-  <div class="part__inner">
-    <p class="part__kicker">{{ "home.problem.kicker" | t }}</p>
-    <h2 class="part__title" id="problem-h">{{ "home.problem.title" | t }} <span class="grad-text">{{ "home.problem.title_accent" | t }}</span></h2>
-    <p class="part__intro">{{ "home.problem.intro" | t }}</p>
-    <div class="contrast">
-      <div class="panel">
-        <h3 class="panel__head">{{ "home.problem.usually" | t }}</h3>
-        <ul class="contrast__list contrast__list--no">
-          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8"/></svg><span>{{ "home.problem.usually_items.average" | t }}</span></li>
-          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8"/></svg><span>{{ "home.problem.usually_items.bad_day" | t }}</span></li>
-          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8"/></svg><span>{{ "home.problem.usually_items.notebook" | t }}</span></li>
-          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8"/></svg><span>{{ "home.problem.usually_items.client" | t }}</span></li>
-        </ul>
-      </div>
-      <div class="panel panel--good">
-        <h3 class="panel__head">{{ "home.problem.with_reference" | t }}</h3>
-        <ul class="contrast__list contrast__list--yes">
-          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg><span>{{ "home.problem.with_reference_items.compared" | t }}</span></li>
-          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg><span>{{ "home.problem.with_reference_items.noise" | t }}</span></li>
-          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg><span>{{ "home.problem.with_reference_items.file" | t }}</span></li>
-          <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false"><path d="M3 8.5l3 3 7-7"/></svg><span>{{ "home.problem.with_reference_items.ci" | t }}</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="part" aria-labelledby="fits-h">
-  <div class="part__inner">
-    <p class="part__kicker">{{ "home.fits.kicker" | t }}</p>
-    <h2 class="part__title" id="fits-h">{{ "home.fits.title" | t }} <span class="grad-text">{{ "home.fits.title_accent" | t }}</span></h2>
-    <p class="part__intro">{{ "home.fits.intro" | t }}</p>
-    <div class="tiles">
-      <div class="tile">
-        <div class="tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" focusable="false"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 3-3 4-9.5 5"/></svg></div>
-        <h3 class="tile__title">{{ "home.fits.reference_title" | t }}</h3>
-        <p class="tile__text">{{ "home.fits.reference_text" | t }}</p>
-      </div>
-      <div class="tile">
-        <div class="tile__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8"/></svg></div>
-        <h3 class="tile__title">{{ "home.fits.dependencies_title" | t(dependencies=home.dependencies.heading) }}</h3>
-        <p class="tile__text">{{ "home.fits.dependencies_text" | t(names=dependencies_html) }}</p>
-      </div>
-    </div>
-
-    {#- The stack band: what digline plugs into, three blocks side by side.
-        Every name below a block's title, and every second line, comes from
-        tools/hooks/home.py (home.stack), which reads it out of the build and
-        fails when it cannot. Providers are not links: a provider is a package
-        to install, not a page. -#}
-    <div class="stacks">
-      <section class="stackcol stackcol--providers" aria-labelledby="stack-providers-h">
-        <div class="stackcol__head">
-          <span class="stackcol__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 3v4M15 3v4M7 7h10v4a5 5 0 0 1-10 0z"/><path d="M12 16v5"/></svg></span>
-          <div><h3 class="stackcol__title" id="stack-providers-h">{{ "home.stack.providers_title" | t }}</h3><p class="stackcol__text">{{ "home.stack.providers_text" | t }}</p></div>
-        </div>
-        <ul class="stackcol__rows">
-          {%- for p in home.stack.providers %}
-          <li><div class="stackrow"><span class="stackrow__name">{{ p.name }}</span>{% if p.also %}<span class="stackrow__sub"><span class="stackrow__pkg" translate="no">{{ p.package }}</span> {{ p.also_html }}</span>{% else %}<span class="stackrow__sub stackrow__sub--mono" translate="no">{{ p.package }}</span>{% endif %}</div></li>
-          {%- endfor %}
-        </ul>
-      </section>
-      <section class="stackcol stackcol--examples" aria-labelledby="stack-examples-h">
-        <div class="stackcol__head">
-          <span class="stackcol__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 5h6v6H4zM14 13h6v6h-6z"/><path d="M10 8h4a3 3 0 0 1 3 3v2"/></svg></span>
-          <div><h3 class="stackcol__title" id="stack-examples-h">{{ "home.stack.examples_title" | t }}</h3><p class="stackcol__text">{{ "home.stack.examples_text" | t }}</p></div>
-        </div>
-        <ul class="stackcol__rows">
-          {%- for e in home.stack.examples %}
-          <li><a class="stackrow stackrow--link" href="{{ base_url.rstrip('/') }}/{{ e.href }}"><span><span class="stackrow__name">{{ e.name }}</span><span class="stackrow__sub stackrow__sub--question">{{ e.question }}</span></span><span class="stackrow__arrow" aria-hidden="true">&rarr;</span></a></li>
-          {%- endfor %}
-        </ul>
-      </section>
-      <section class="stackcol stackcol--run" aria-labelledby="stack-run-h">
-        <div class="stackcol__head">
-          <span class="stackcol__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></span>
-          <div><h3 class="stackcol__title" id="stack-run-h">{{ "home.stack.work_title" | t }}</h3></div>
-        </div>
-        <ul class="stackcol__rows">
-          {%- for r in home.stack.work %}
-          <li><a class="stackrow stackrow--link" href="{{ base_url.rstrip('/') }}/{{ r.href }}"><span><span class="stackrow__name">{{ r.name }}</span><span class="stackrow__sub">{{ r.text }}</span></span><span class="stackrow__arrow" aria-hidden="true">&rarr;</span></a></li>
-          {%- endfor %}
-          <li><a class="stackrow stackrow--link" href="{{ base_url.rstrip('/') }}/{{ home.stack.more.href }}"><span class="stackrow__sub">{{ home.stack.more.text }}</span><span class="stackrow__arrow" aria-hidden="true">&rarr;</span></a></li>
-        </ul>
-      </section>
-    </div>
-  </div>
-</section>
-
-{#- Every command digline has, in the groups tools/hooks/home.py declares, each
-    linked to its page or to the place in the guide that first writes it. The
-    icons are drawn here, one per command; a command that has none gets the
-    group's. -#}
-{%- set icons = {
-  "run": '<circle cx="12" cy="12" r="8"/><path d="M10 8.5l5 3.5-5 3.5z"/>',
-  "promote": '<path d="M5 12.5l4.5 4.5L19 7"/>',
-  "compare": '<path d="M4 8h12M12 4l4 4-4 4M20 16H8M12 12l-4 4 4 4"/>',
-  "diff": '<path d="M6 4v16M18 4v16M9 9h6M12 6v6M9 16h6"/>',
-  "explain": '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
-  "report": '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
-  "list": '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
-  "log": '<path d="M5 5h14M5 10h14M5 15h9M5 20h6"/>',
-  "register": '<path d="M7 4h10v16l-5-3-5 3z"/>',
-  "view": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/>',
-  "rejudge": '<path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/>',
-  "migrate": '<ellipse cx="10" cy="6" rx="6" ry="2.5"/><path d="M4 6v12c0 1.4 2.7 2.5 6 2.5M16 6v4"/><path d="M19 21v-8M16 16l3-3 3 3"/>',
-} %}
-<section class="part" aria-labelledby="commands-h">
-  <div class="part__inner">
-    <p class="part__kicker">{{ "home.commands.kicker" | t }}</p>
-    <h2 class="part__title" id="commands-h">{{ "home.commands.title" | t(commands=home.commands.heading) }} <span class="grad-text">{{ "home.commands.title_accent" | t }}</span></h2>
-    <p class="part__intro">{{ "home.commands.intro" | t }}</p>
-    <ul class="legend">
-      {%- for group in home.commands.groups %}
-      <li class="group--{{ group.key }}">{{ group.label }}</li>
-      {%- endfor %}
+<section class="lk-section" aria-labelledby="doors-h">
+  <div class="lk-wide">
+    <h2 id="doors-h">{{ "home.doors.title" | t }}</h2>
+    <ul class="lk-doors">
+      <li><a class="lk-door" href="{{ root }}/product/agents/"><h3>{{ "home.doors.agents_name" | t }}</h3><p>{{ "home.doors.agents_text" | t }}</p></a></li>
+      <li><a class="lk-door" href="{{ root }}/product/guide/"><h3>{{ "home.doors.prompts_name" | t }}</h3><p>{{ "home.doors.prompts_text" | t }}</p></a></li>
+      <li><a class="lk-door" href="{{ root }}/product/github-action/"><h3>{{ "home.doors.ci_name" | t }}</h3><p>{{ "home.doors.ci_text" | t }}</p></a></li>
     </ul>
-    <ul class="cmds">
-      {%- for group in home.commands.groups %}
-      {%- for c in group.commands %}
-      <li class="group--{{ group.key }}">
-        <a class="cmd" href="{{ base_url.rstrip('/') }}/{{ c.href }}">
-          <span class="cmd__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">{{ icons.get(c.name, '<circle cx="12" cy="12" r="3"/>') }}</svg></span>
-          <code class="cmd__name" translate="no">digline {{ c.name }}</code>
-          <span class="cmd__help">{{ c.help }}</span>
-        </a>
+  </div>
+</section>
+
+<section class="lk-section lk-section--tint" aria-labelledby="how-h">
+  <div class="lk-wide">
+    <h2 id="how-h">{{ "home.how.title" | t }}</h2>
+    <ol class="lk-steps">
+      <li><h3>{{ "home.how.record_name" | t }}</h3><p>{{ "home.how.record_text" | t }}</p></li>
+      <li><h3>{{ "home.how.noise_name" | t }}</h3><p>{{ "home.how.noise_text" | t }}</p></li>
+      <li class="lk-steps__last"><h3>{{ "home.how.gate_name" | t }}</h3><p>{{ "home.how.gate_text" | t }}</p>
+        <figure class="lk-art lk-steps__art">
+          <img src="{{ root }}/assets/bricks/noise-band.svg" width="360" height="225" loading="lazy" decoding="async" alt="{{ 'home.how.art_alt' | t }}">
+        </figure>
       </li>
-      {%- endfor %}
-      {%- endfor %}
-    </ul>
-  </div>
-</section>
-
-{#- Every check digline has, by the kind it declares, in tools/hooks/home.py's
-    order; each name links to its card in Metrics. -#}
-<section class="part" aria-labelledby="checks-h">
-  <div class="part__inner">
-    <p class="part__kicker">{{ "home.checks.kicker" | t }}</p>
-    <h2 class="part__title" id="checks-h">{{ "home.checks.title" | t }} <span class="grad-text">{{ "home.checks.title_accent" | t }}</span></h2>
-    <p class="part__intro">{{ "home.checks.intro" | t(checks="home.checks.count" | t(count=home.checks.total), kinds=home.checks.kinds_text) }}</p>
-    <ul class="kinds">
-      {%- for kind in home.checks.kinds %}
-      <li class="kind kind--{{ kind.key }}">
-        <h3 class="kind__head">{{ kind.label }}<span class="kind__count">{{ kind.count }}</span></h3>
-        <p class="kind__text">{{ kind.description }}</p>
-        <ul class="kind__checks">
-          {%- for check in kind.checks %}
-          <li><a class="kind__check" translate="no" href="{{ base_url.rstrip('/') }}/{{ check.href }}">{{ check.name }}</a></li>
-          {%- endfor %}
-        </ul>
-      </li>
-      {%- endfor %}
-    </ul>
-  </div>
-</section>
-
-<section class="part" aria-labelledby="readings-h">
-  <div class="part__inner">
-    <p class="part__kicker">{{ "home.readings.kicker" | t }}</p>
-    <h2 class="part__title" id="readings-h">{{ "home.readings.title" | t }} <span class="grad-text">{{ "home.readings.title_accent" | t }}</span></h2>
-    <p class="part__intro">{{ "home.readings.intro" | t }}</p>
-    <div class="readings">
-      <div class="panel">
-        <h3 class="panel__head">{{ "home.readings.alone_head" | t }} <span>{{ "home.readings.alone_tag" | t }}</span></h3>
-        <pre class="out" translate="no"><span class="out__line quiet">{{ r.table.header }}</span>
-          {%- for row in r.table.rows %}<span class="out__line">{{ row }}</span>{% endfor -%}
-          <span class="out__line"></span><span class="out__line quiet out__note" translate="yes">{% if r.before_common %}{{ "home.readings.were_these_score" | t(score=r.before_common) }}{% else %}{{ "home.readings.were_these_better" | t }}{% endif %}</span><span class="out__line quiet out__note" translate="yes">{{ "home.readings.nothing_says" | t }}</span></pre>
-        <div class="tags"><span>{{ "home.readings.alone_tags.no_baseline" | t }}</span><span>{{ "home.readings.alone_tags.no_change" | t }}</span><span>{{ "home.readings.alone_tags.no_exit" | t }}</span></div>
-      </div>
-      <div class="readings__arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="panel panel--good">
-        <h3 class="panel__head">digline compare <span>{{ "home.readings.compare_tag" | t }}</span></h3>
-        <pre class="out" translate="no">
-          {%- for line in r.compare_lines %}<span class="out__line{% if line.kind == "worse" %} worse{% elif line.kind in ("head", "more") %} quiet{% endif %}{% if line.kind == "more" %} out__note{% endif %}"{% if line.kind == "more" %} translate="yes"{% endif %}>{{ line.text }}</span>{% endfor -%}
-          <span class="out__line"></span><span class="out__line worse">exit {{ r.exit }}</span></pre>
-        <div class="tags"><span>{{ "home.readings.compare_tags.named" | t }}</span><span>{{ "home.readings.compare_tags.prompt" | t }}</span><span>exit {{ r.exit }}</span></div>
-      </div>
-    </div>
-    <p class="part__note">{{ "home.readings.note" | t(version=home.version) }}</p>
-  </div>
-</section>
-
-<section class="part" aria-labelledby="try-h">
-  <div class="part__inner">
-    <p class="part__kicker">{{ "home.try.kicker" | t }}</p>
-    <h2 class="part__title" id="try-h">{{ "home.try.title" | t }} <span class="grad-text">{{ "home.try.title_accent" | t }}</span></h2>
-    <p class="part__intro">{{ "home.try.intro" | t(python=home.requires_python) }}</p>
-    <ol class="steps">
-      <li><code translate="no">digline run</code><p>{{ "home.try.steps.run" | t }}</p></li>
-      <li><code translate="no">digline promote</code><p>{{ "home.try.steps.promote" | t }}</p></li>
-      <li><code translate="no">digline compare</code><p>{{ "home.try.steps.compare" | t }}</p></li>
     </ol>
-    {#- One row per command: what you type on the left, what digline printed on
-        the right, so a pair stays level when either side wraps. A command
-        breaks only between its groups (the hook's command_groups: a flag stays
-        with its value). Below 900px
-        each pair stacks, command first. The capture keeps nothing pip prints,
-        so its output cell is empty. -#}
-    <div class="term">
-      <div class="term__bar">{{ "home.try.you_type" | t }}</div>
-      <div class="term__bar">{{ "home.try.digline_prints" | t }}</div>
-      <pre class="out term__cmd" translate="no"><span class="out__line"><span class="term__prompt">$ </span>{% for g in home.pinned_install_groups %}<span class="term__group">{{ g }}</span>{% if not loop.last %} {% endif %}{% endfor %}</span></pre>
-      <pre class="out term__out" translate="no"></pre>
-      {%- for c in home.quickstart.commands %}
-      <pre class="out term__cmd" translate="no"><span class="out__line"><span class="term__prompt">$ </span>{% for g in c.groups %}<span class="term__group">{{ g }}</span>{% if not loop.last %} {% endif %}{% endfor %}</span></pre>
-      <pre class="out term__out" translate="no">{% for line in c.stdout %}<span class="out__line">{{ line }}</span>{% endfor %}</pre>
+  </div>
+</section>
+
+<section class="lk-section" aria-labelledby="examples-h">
+  <div class="lk-wide">
+    <h2 id="examples-h">{{ "home.examples.title" | t(count=home.examples | length) }}</h2>
+    <ul class="lk-examples">
+      {%- for e in home.examples %}
+      <li><a href="{{ root }}/{{ e.href }}"><b>{{ e.name }}</b>{% if e.question %}<span>{{ e.question }}</span>{% endif %}</a></li>
       {%- endfor %}
-    </div>
-    <p class="part__note">{{ "home.try.note" | t(version=home.version, run=quickstart_run_html, guide=guide_html) }}</p>
+    </ul>
+    <p><a class="lk-action" href="{{ root }}/product/examples/">{{ "home.examples.all" | t }}</a></p>
   </div>
 </section>
 
-<section class="part" aria-labelledby="flow-h">
-  <div class="part__inner">
-    <p class="part__kicker">{{ "home.flow.kicker" | t }}</p>
-    <h2 class="part__title" id="flow-h">{{ "home.flow.title" | t }} <span class="grad-text">{{ "home.flow.title_accent" | t }}</span></h2>
-    <p class="part__intro">{{ "home.flow.intro" | t }}</p>
-  {#- Copied from digline/docs/assets/flow/, where a private generator writes
-      them: replace them from there, do not edit them here. -#}
-  <div class="flow">
-    <img class="flow__light" src="{{ base_url.rstrip('/') }}/assets/flow/digline-flow-light.svg"
-         width="960" height="540" loading="lazy" decoding="async"
-         alt="{{ 'home.flow.alt' | t }}">
-    <img class="flow__dark" src="{{ base_url.rstrip('/') }}/assets/flow/digline-flow.svg"
-         width="960" height="540" loading="lazy" decoding="async"
-         alt="{{ 'home.flow.alt' | t }}">
-  </div>
+<section class="lk-section lk-section--tint" aria-labelledby="never-h">
+  <div class="lk-wide">
+    <h2 id="never-h">{{ "home.never.title" | t }}</h2>
+    <ul class="lk-never">
+      <li>{{ "home.never.tools" | t }}</li>
+      <li>{{ "home.never.hosted" | t }}</li>
+      <li>{{ "home.never.calls" | t }}</li>
+    </ul>
   </div>
 </section>
-
-<section class="part ahead" aria-labelledby="ahead-h">
-  <div class="part__inner">
-  <p class="part__kicker">{{ "home.roadmap.kicker" | t }}</p>
-  <h2 class="part__title" id="ahead-h">{{ "home.roadmap.title" | t }} <span class="grad-text">{{ "home.roadmap.title_accent" | t }}</span></h2>
-  <p><b>{{ "home.roadmap.shipped_label" | t }}</b> {{ "home.roadmap.shipped_text" | t }}</p>
-  <p><b>{{ "home.roadmap.never_label" | t }}</b> {{ "home.roadmap.never_text" | t }}</p>
-  <p class="ahead__more"><a href="{{ base_url.rstrip('/') }}/product/roadmap/">{{ "home.roadmap.more" | t }}</a></p>
-  </div>
-</section>
-
-<section class="part pilot" aria-labelledby="pilot-h">
-  <div class="part__inner">
-  <p class="part__kicker">{{ "home.pilots.kicker" | t }}</p>
-  <h2 class="part__title" id="pilot-h">{{ "home.pilots.title" | t }} <span class="grad-text">{{ "home.pilots.title_accent" | t }}</span></h2>
-  <p class="pilot__body">{{ "home.pilots.body" | t }}</p>
-  <p class="pilot__cta">
-    <span>{{ "home.pilots.write_me" | t }}</span>
-    <a class="pilot__mail" href="mailto:hello@digline.dev">hello@digline.dev</a>
-    <span class="pilot__sep" aria-hidden="true">&middot;</span>
-    <a href="https://github.com/digline/digline/issues">{{ "home.pilots.issue" | t }}</a>
-  </p>
-  </div>
-</section>
-
-{% include "partials/closing.html" %}
 {% endblock %}

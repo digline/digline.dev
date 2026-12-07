@@ -2,7 +2,7 @@
 # workflow checks the repository out and passes its path instead.
 DIGLINE ?= ../digline
 
-.PHONY: docs preview serve css makefile claims actions dispatch source home opening agents operator indexes posts feed card glyphs assets bar translate i18n translations translation-checks agent build check clean
+.PHONY: docs preview serve css bricks makefile claims actions dispatch source home opening agents operator indexes posts feed card glyphs assets bar translate i18n translations translation-checks agent build check clean
 
 docs:            ## copy digline's docs/ and examples/*/README.md into docs/product/
 	tools/sync-docs.sh $(DIGLINE)
@@ -21,6 +21,10 @@ serve: docs      ## local preview on http://127.0.0.1:8000/
 
 css:             ## parse docs/assets/*.css — needs no build, so run it first
 	uv run tools/check-css.py docs/assets
+
+bricks:          ## draw the bricks again: tools/bricks/scene/*.mjs into docs/assets/bricks/*.svg, then check them — needs Node, no build; commit the SVGs
+	node tools/bricks/build.mjs
+	python3 tools/check-bricks.py
 
 makefile:        ## this Makefile: no target declared twice, every one in .PHONY, every prerequisite real — needs no build
 	python3 tools/check-make.py --selftest
@@ -95,6 +99,7 @@ agent: docs      ## the translating agent with a fake model — prompts, skippin
 build: docs css makefile claims actions dispatch source home opening agents operator indexes posts feed card glyphs assets bar translate i18n translations translation-checks agent  ## what CI does; a broken link, a wrong sitemap, a stylesheet a browser cannot read, an action at a tag or a branch, an unreleased source, a home.json the home cannot stand behind, a post with no date or a date in the future, a card whose width and height are not the image's, a post missing from the feed or a page in it that is not one, a character with no Plex glyph, a search icon on a page without search or missing from one with it, code a translator may rewrite, a catalog key named and missing, or held and unused, or a translation that does not hold together, or strays from its original, fails it
 	uv run mkdocs build --strict
 	tools/check-sitemap.py site
+	python3 tools/check-bricks.py
 	tools/check-llms.py site
 	tools/check-feed.py site
 	uv run tools/check-glyphs.py site
@@ -106,6 +111,7 @@ build: docs css makefile claims actions dispatch source home opening agents oper
 
 check: css makefile claims actions dispatch source  ## the stylesheets, the source, the two generated indexes and the glyphs against an existing site/
 	tools/check-sitemap.py site
+	python3 tools/check-bricks.py
 	tools/check-llms.py site
 	tools/check-feed.py site
 	uv run tools/check-glyphs.py site

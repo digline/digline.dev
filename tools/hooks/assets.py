@@ -14,7 +14,9 @@ time. A changed file is a new URL; an unchanged one keeps its cache.
     overrides/_shell.html;
   * the fonts are linked from fonts.css, which is rewritten on its way into
     site/ with each ``url(fonts/….woff2)`` versioned. Its own hash is the hash
-    of what is served, so a new font is also a new fonts.css.
+    of what is served, so a new font is also a new fonts.css. css/fonts.css,
+    the Barlow faces of /style/, is served the same way: its fonts are
+    ``url(../fonts/….woff2)``, resolved from css/.
 
 The source files are not touched: docs/assets/fonts.css keeps its plain URLs,
 which tools/subset-fonts.py and tools/check-glyphs.py read.
@@ -31,17 +33,20 @@ from __future__ import annotations
 
 import hashlib
 import os
+import posixpath
 import re
 
 from mkdocs.exceptions import PluginError
 
 ASSETS = "assets"
 FONTS_CSS = "assets/fonts.css"
-_FONT_URL = re.compile(r"""url\(\s*(["']?)(fonts/[^"')?#]+\.woff2)\1\s*\)""")
+# Every stylesheet that links fonts, each rewritten with its fonts versioned.
+FONT_STYLESHEETS = (FONTS_CSS, "assets/css/fonts.css")
+_FONT_URL = re.compile(r"""url\(\s*(["']?)((?:\.\./)?fonts/[^"')?#]+\.woff2)\1\s*\)""")
 
-# path under docs/ → hash; and fonts.css as it is served.
+# path under docs/ → hash; and each of FONT_STYLESHEETS as it is served.
 _versions: dict[str, str] = {}
-_fonts_css: str | None = None
+_fonts_css: dict[str, str] = {}
 
 
 def digest(data: bytes) -> str:
@@ -59,7 +64,7 @@ def versioned_fonts_css(css: str, font_hash) -> str:
 
 
 def compute(docs_dir: str) -> tuple[dict[str, str], str]:
-    """The hash of every own stylesheet and font, and fonts.css as served."""
+    """The hash of every own stylesheet and font, and FONT_STYLESHEETS as served."""
     versions: dict[str, str] = {}
     assets = os.path.join(docs_dir, ASSETS)
     for folder, _, names in os.walk(assets):
@@ -69,15 +74,17 @@ def compute(docs_dir: str) -> tuple[dict[str, str], str]:
                 with open(path, "rb") as fh:
                     versions[os.path.relpath(path, docs_dir).replace(os.sep, "/")] = digest(fh.read())
 
-    def font_hash(url_path: str) -> str:
-        key = f"{ASSETS}/{url_path}"
-        if key not in versions:
-            raise PluginError(f"assets: fonts.css links {url_path}, which docs/{key} does not have.")
-        return versions[key]
+    served: dict[str, str] = {}
+    for stylesheet in FONT_STYLESHEETS:
+        def font_hash(url_path: str, stylesheet=stylesheet) -> str:
+            key = posixpath.normpath(posixpath.join(posixpath.dirname(stylesheet), url_path))
+            if key not in versions:
+                raise PluginError(f"assets: {stylesheet} links {url_path}, which docs/{key} does not have.")
+            return versions[key]
 
-    with open(os.path.join(docs_dir, FONTS_CSS), encoding="utf-8") as fh:
-        served = versioned_fonts_css(fh.read(), font_hash)
-    versions[FONTS_CSS] = digest(served.encode("utf-8"))
+        with open(os.path.join(docs_dir, stylesheet), encoding="utf-8") as fh:
+            served[stylesheet] = versioned_fonts_css(fh.read(), font_hash)
+        versions[stylesheet] = digest(served[stylesheet].encode("utf-8"))
     return versions, served
 
 
@@ -92,11 +99,11 @@ def versioned(path: str) -> str:
 
 
 def on_config(config, **kwargs):
-    global _fonts_css
     versions, served = compute(config["docs_dir"])
     _versions.clear()
     _versions.update(versions)
-    _fonts_css = served
+    _fonts_css.clear()
+    _fonts_css.update(served)
     config["extra_css"] = [versioned(str(path).split("?")[0]) for path in config["extra_css"]]
     return config
 
@@ -107,6 +114,7 @@ def on_env(env, config, files, **kwargs):
 
 
 def on_post_build(config, **kwargs):
-    """fonts.css as served: the one mkdocs copied, with its fonts versioned."""
-    with open(os.path.join(config["site_dir"], FONTS_CSS), "w", encoding="utf-8") as fh:
-        fh.write(_fonts_css)
+    """FONT_STYLESHEETS as served: the ones mkdocs copied, with their fonts versioned."""
+    for stylesheet, served in _fonts_css.items():
+        with open(os.path.join(config["site_dir"], stylesheet), "w", encoding="utf-8") as fh:
+            fh.write(served)
