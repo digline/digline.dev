@@ -49,6 +49,10 @@ FLOORS = {
     "pages.css": 176,  # the home moved in from an inline <style>
     "theme.css": 56,  # the typeset: faces, weights, code, tables, quotes, the band
     "tokens.css": 6,
+    # The look taken from euretik.com, /style/.
+    "css/fonts.css": 10,  # Barlow 400/500/600 and Barlow Condensed 500/600, latin and latin-ext
+    "css/look.css": 89,  # the home, the band's release line, the swatches of /style/
+    "css/tokens.css": 1,  # Euretik's :root, as copied
 }
 
 # At-rules whose body is more rules rather than declarations, and so is worth
@@ -85,6 +89,8 @@ def unmatched(rule):
 
 def check(path: str, require_floor: bool = True) -> list[str]:
     name = os.path.basename(path)
+    if os.path.basename(os.path.dirname(path)) == "css":
+        name = f"css/{name}"
     errors: list[str] = []
 
     with open(path, encoding="utf-8") as f:
@@ -130,9 +136,13 @@ def main(assets: str) -> int:
         print(f"no stylesheets at {assets}", file=sys.stderr)
         return 1
 
+    # docs/assets/*.css and docs/assets/css/*.css, the look taken from
+    # euretik.com (/style/); a file in css/ is named css/<file> in FLOORS.
     files = sorted(
-        os.path.join(assets, name)
-        for name in os.listdir(assets)
+        os.path.join(folder, name)
+        for folder in (assets, os.path.join(assets, "css"))
+        if os.path.isdir(folder)
+        for name in os.listdir(folder)
         if name.endswith(".css")
     )
     if not files:

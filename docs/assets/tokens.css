@@ -131,7 +131,7 @@
      violet and an amber, each at least 6:1 on --bg and 4.9:1 on the glow a
      tile lays under its own colour at --tile-glow. */
   --violet:      #6b3d8c;
-  --amber:       #8a5412;
+  --caution:     #8a5412;
   --tile-glow:   16%;
 }
 
@@ -188,7 +188,7 @@
     --wash-worse:  rgba(240, 154, 154, .09);
     --rule-worse:  rgba(240, 154, 154, .40);
     --violet:      #c4a5e3;
-    --amber:       #dcb47c;
+    --caution:     #dcb47c;
     --tile-glow:   10%;
   }
 }
@@ -242,7 +242,7 @@
   --wash-worse:  rgba(240, 154, 154, .09);
   --rule-worse:  rgba(240, 154, 154, .40);
   --violet:      #c4a5e3;
-  --amber:       #dcb47c;
+  --caution:     #dcb47c;
   --tile-glow:   10%;
 }
 
@@ -298,6 +298,6 @@
   --wash-worse:  #fbecec;
   --rule-worse:  #efc4c4;
   --violet:      #6b3d8c;
-  --amber:       #8a5412;
+  --caution:     #8a5412;
   --tile-glow:   16%;
 }

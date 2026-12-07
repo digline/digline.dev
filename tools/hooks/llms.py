@@ -41,6 +41,7 @@ from __future__ import annotations
 import os
 import re
 import sys
+from types import SimpleNamespace
 
 from mkdocs.exceptions import PluginError
 
@@ -58,6 +59,13 @@ import languages  # noqa: E402  tools/languages.py
 # the page. The label is only ever printed as that H2, so it names the group and
 # leaves the name to the page.
 ROOT_SECTION = "Overview"
+
+# The pages in the build that no nav lists and llms.txt still does, after every
+# section of the nav, under a heading of their own: source path → the title
+# they are listed with. Each needs a line in DESCRIPTIONS like any other page.
+#   style.md  /style/, the look of the site, linked from the footer only
+OUT_OF_NAV = {"style.md": "Style"}
+OUT_OF_NAV_SECTION = "This site"
 
 # The summary, after the line under the H1. That line, the `>`, is not written
 # here: it is mkdocs.yml's site_description, read in on_post_build, so this
@@ -152,6 +160,11 @@ DESCRIPTIONS: dict[str, str] = {
         "to deploy"
     ),
     "about.md": "Who builds digline, under which licence, and where the code is",
+    "style.md": (
+        "The look of digline.dev: the colour tokens and what sage, terracotta "
+        "and grey mean here, the two faces and their licence, the sizes, and "
+        "how the bricks are drawn and checked"
+    ),
     "contact.md": (
         "Where to write about digline: mail for questions, GitHub issues for "
         "bugs, the same address for security reports"
@@ -1240,6 +1253,22 @@ def on_post_build(config, **kwargs):
                 url = site_url + src_uri
             title = page.title or config["site_name"]
             out.append(f"- [{title}]({url}): {DESCRIPTIONS[src_uri]}")
+        out.append("")
+
+    extra = [src for src in OUT_OF_NAV if os.path.isfile(os.path.join(config["docs_dir"], src))]
+    if extra:
+        out += [f"## {OUT_OF_NAV_SECTION}", ""]
+    for src_uri in extra:
+        if src_uri not in DESCRIPTIONS:
+            raise PluginError(f"llms.txt: {src_uri} is in OUT_OF_NAV with no line in DESCRIPTIONS")
+        shim = SimpleNamespace(markdown=None, file=SimpleNamespace(
+            abs_src_path=os.path.join(config["docs_dir"], src_uri), src_uri=src_uri))
+        body = _source(shim)
+        target = os.path.join(site_dir, *src_uri.split("/"))
+        with open(target, "w", encoding="utf-8") as fh:
+            fh.write(body if body.endswith("\n") else body + "\n")
+        out.append(f"- [{OUT_OF_NAV[src_uri]}]({site_url + src_uri}): {DESCRIPTIONS[src_uri]}")
+    if extra:
         out.append("")
 
     with open(os.path.join(site_dir, "llms.txt"), "w", encoding="utf-8") as fh:

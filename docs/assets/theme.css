@@ -450,7 +450,7 @@ body {
   font-size: 14px; line-height: 1.5; color: var(--muted);
 }
 .md-container > .opening .opening__notice a { color: var(--link); white-space: nowrap; }
-.md-container > .opening .opening__notice--stale { color: var(--amber); font-weight: 500; }
+.md-container > .opening .opening__notice--stale { color: var(--caution); font-weight: 500; }
 .md-container > .opening .opening__lede code {
   font-family: var(--mono-page);
   font-size: .875em;

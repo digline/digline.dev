@@ -229,6 +229,12 @@ jobs:
         # a page that is actually in site/, and the file must parse.
         run: tools/check-sitemap.py site
 
+      - name: Check the bricks
+        # The SVGs in docs/assets/bricks/ are committed so the build needs no
+        # Node; this draws them again from tools/bricks/scene/ with the runner's
+        # own Node and fails when a committed one is stale. Fix: `make bricks`.
+        run: python3 tools/check-bricks.py
+
       - name: Check llms.txt
         # The same question about the index agents read: every URL a page in
         # the build, and every page in the build listed. A page that quietly

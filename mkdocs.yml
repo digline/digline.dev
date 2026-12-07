@@ -34,6 +34,7 @@ not_in_nav: |
   /it/
   /de/
   /es/
+  /style.md
 
 theme:
   name: material
@@ -74,11 +75,19 @@ theme:
 
 # tokens.css, fonts.css and chrome.css are loaded by the presentation pages too:
 # the colour, the faces and the two bands are shared, not imitated.
+#
+# css/ is the look taken from euretik.com (/style/, docs/style.md): its tokens
+# first of all, so that where they and tokens.css name the same property — --ink
+# — the site's own value wins and follows the dark scheme; its faces beside
+# Plex; and look.css last, the rules that read them.
 extra_css:
+  - assets/css/tokens.css
   - assets/tokens.css
   - assets/fonts.css
+  - assets/css/fonts.css
   - assets/chrome.css
   - assets/theme.css
+  - assets/css/look.css
 
 extra:
   generator: false

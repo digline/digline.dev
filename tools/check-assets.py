@@ -33,7 +33,7 @@ import sys
 import tempfile
 from urllib.parse import urlsplit
 
-OWN = re.compile(r"^assets/(?!stylesheets/|javascripts/)(?:fonts/[^/]+|[^/]+\.(?:css|js))$")
+OWN = re.compile(r"^assets/(?!stylesheets/|javascripts/)(?:fonts/[^/]+|css/[^/]+\.css|[^/]+\.(?:css|js))$")
 _ATTR = re.compile(r"""<(?:link|script|img|source)\b[^>]*?\b(?:href|src)=["']([^"']+)["']""", re.I)
 _URL = re.compile(r"""url\(\s*["']?([^"')]+)["']?\s*\)""")
 _HASH = re.compile(r"^v=([0-9a-f]{12})$")

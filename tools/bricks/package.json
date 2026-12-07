@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "The bricks of digline.dev: node tools/bricks/build.mjs writes docs/assets/bricks/*.svg. No dependencies."
+}
