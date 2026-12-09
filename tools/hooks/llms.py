@@ -1056,6 +1056,13 @@ DESCRIPTIONS: dict[str, str] = {
         "its held-out membership and never a verdict; accepted, built in "
         "1.5.0"
     ),
+    "product/adr/0075-the-distance-between-two-outputs-measured-and-deferred.md": (
+        "Seven distances between two outputs with no judge and no network, "
+        "measured on the examples' own outputs: on free text a case's samples "
+        "are as far apart as two cases, so nothing is built, and the record "
+        "names the two conditions that reopen it; accepted as a deferral, not "
+        "built"
+    ),
     "product/adr/0076-a-partial-measurement.md": (
         "A few cases and a sample count chosen at launch with run --case and "
         "--samples, written as a partial measurement that promote and compare "

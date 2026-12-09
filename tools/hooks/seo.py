@@ -828,6 +828,11 @@ PRODUCT: dict[str, tuple[str, str]] = {
         "How the questions reviewed under an earlier setup are carried to the "
         "setup in force, awaiting a new verdict.",
     ),
+    "product/adr/0075-the-distance-between-two-outputs-measured-and-deferred.md": (
+        "ADR 0075: the distance between two outputs, measured and deferred",
+        "Seven distances between two outputs without a judge, measured on the "
+        "examples, and why none is built: on free text none separates.",
+    ),
     "product/adr/0076-a-partial-measurement.md": (
         "ADR 0076: a partial measurement",
         "A few cases and a sample count chosen at launch, written as a partial "
