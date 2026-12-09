@@ -91,6 +91,17 @@ home:
     cta_start: Inizia
     cta_example: Vedi l&rsquo;esempio dell&rsquo;agente
     art_alt: 'Sei colonne di mattoni: quattro finiscono in verde salvia, dentro il rumore; una è bassa e color terracotta, peggiore; una finisce in grigio, sospesa.'
+  strip:
+    kicker: "Measured"
+    version: "the digline release that captured these figures"
+    samples:
+      one: "sample per case"
+      other: "samples per case"
+    within_noise:
+      one: "check moved within noise"
+      other: "checks moved within noise"
+    exit: "what digline compare exits with"
+    caption: "From the capture: a canned model and judge, {samples} samples per case; the band is measured from them. Figures read from {source} at build time."
   doors:
     title: Da dove parti?
     agents_name: Agenti

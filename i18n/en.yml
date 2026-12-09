@@ -122,6 +122,20 @@ home:
     cta_example: "See the agent example"
     art_alt: "Six columns of bricks: four end in sage, within the noise; one is low and terracotta, worse; one ends in grey, suspended."
 
+  # The strip under the hero: the steady scenario of home.json, by
+  # tools/hooks/home.py. Every figure is the capture's.
+  strip:
+    kicker: "Measured"
+    version: "the digline release that captured these figures"
+    samples:
+      one: "sample per case"
+      other: "samples per case"
+    within_noise:
+      one: "check moved within noise"
+      other: "checks moved within noise"
+    exit: "what digline compare exits with"
+    caption: "From the capture: a canned model and judge, {samples} samples per case; the band is measured from them. Figures read from {source} at build time."
+
   doors:
     title: "Where are you starting from?"
     agents_name: "Agents"

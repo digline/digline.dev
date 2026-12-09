@@ -4,16 +4,20 @@
     Barlow, the bricks. Free HTML, none of the theme; its rules are in
     docs/assets/css/look.css, under "the home".
 
-    Six parts, in this order: the hero on a dark band, the three doors, how it
-    works, the examples, what it does not do, and the band at the foot that
-    every page has.
+    Seven parts, in this order: the hero on a dark band, the strip of what was
+    measured, the three doors, how it works, the examples, what it does not
+    do, and the band at the foot that every page has.
 
-    No number of digline's is shown here: the capture in home.json has one
-    sample per case and measures no noise, and a strip of its figures would
-    say the opposite of the hero. It comes back when a capture has more
-    samples per case. The examples are home.examples, from tools/hooks/home.py:
-    the nav's Examples group, the agent first, each with the question its page
-    asks.
+    No number is typed here. The strip is `home.steady`, which
+    tools/hooks/home.py computes from docs/product/assets/home/home.json:
+    what digline printed when tools/home_capture.py ran it. It shows the
+    steady scenario, a comparison where nothing got worse at several samples
+    per case, because that is the one that measures the noise the hero is
+    about. It was taken off once, when it showed a capture of one sample per
+    case, and the build says so again if it ever does (samples_notice). The
+    build fails when the file stops supporting what the page says. The
+    examples are home.examples: the nav's Examples group, the agent first,
+    each with the question its page asks.
 
     The words are keys in i18n/en.yml, printed with the `t` filter. The bricks
     are SVGs drawn by tools/bricks/build.mjs and committed in
@@ -22,8 +26,10 @@
 {% block main_class %} dg-page--look{% endblock %}
 
 {% block main %}
+{%- set s = home.steady %}
 {%- set root = base_url.rstrip('/') %}
 {%- set notice = page.meta.translation_notice %}
+{%- set home_json_html %}<a href="{{ root }}/product/assets/home/home.json">home.json</a>{% endset %}
 
 <section class="lk-band lk-hero" aria-labelledby="hero-h">
   <div class="lk-wide lk-hero__grid">
@@ -49,6 +55,19 @@
     <figure class="lk-art lk-hero__art">
       <img src="{{ root }}/assets/bricks/hero.svg" width="720" height="450" alt="{{ 'home.hero.art_alt' | t }}">
     </figure>
+  </div>
+</section>
+
+<section class="lk-strip" aria-labelledby="strip-h">
+  <div class="lk-wide">
+    <h2 class="lk-kicker" id="strip-h">{{ "home.strip.kicker" | t }}</h2>
+    <ul class="lk-strip__figures">
+      <li><b translate="no">{{ home.version }}</b><span>{{ "home.strip.version" | t }}</span></li>
+      <li><b>{{ s.samples }}</b><span>{{ "home.strip.samples" | t(count=s.samples) }}</span></li>
+      <li><b>{{ s.within_noise }}</b><span>{{ "home.strip.within_noise" | t(count=s.within_noise) }}</span></li>
+      <li><b translate="no">exit {{ s.exit }}</b><span>{{ "home.strip.exit" | t }}</span></li>
+    </ul>
+    <p class="lk-strip__caption">{{ "home.strip.caption" | t(samples=s.samples, source=home_json_html) }}</p>
   </div>
 </section>
 

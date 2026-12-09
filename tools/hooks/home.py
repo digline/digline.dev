@@ -28,6 +28,9 @@ Each of these is a claim the home would make that the file does not support:
   * a ``digline compare`` in the regression did not exit 1;
   * ``compare_json`` does not say ``worse: true`` and ``artifacts_changed:
     true``;
+  * the ``steady`` scenario, whose figures the strip under the hero shows, is
+    missing, a ``digline compare`` in it did not exit 0, or no check in it
+    moved within noise;
   * ``runtime_dependencies`` is missing;
   * ``requires_python`` is missing, or carries no ``specifier``;
   * ``cli_commands`` or ``checks`` is missing, has no ``source``, or has no
@@ -318,6 +321,33 @@ def validate(data: dict, changelog_text: str) -> None:
                 "The home says a changed prompt made things worse."
             )
 
+    # The strip under the hero shows this scenario: a comparison with nothing
+    # worse, at more than one sample per case, where the noise was measured.
+    steady = scenarios.get("steady")
+    if not isinstance(steady, dict):
+        raise _fail("scenarios.steady is missing, and the strip under the hero shows it.")
+    steady_compares = [
+        c for c in _commands(steady, "steady")
+        if str(c.get("cmd", "")).startswith("digline compare")
+    ]
+    if not steady_compares:
+        raise _fail("steady has no `digline compare` command.")
+    for command in steady_compares:
+        if command.get("exit") != 0:
+            raise _fail(
+                f"steady: `{command.get('cmd')}` exited {command.get('exit')!r}, "
+                "not 0. The strip shows a comparison where nothing got worse."
+            )
+    steady_json = steady.get("compare_json")
+    if not isinstance(steady_json, dict):
+        raise _fail("steady.compare_json is missing.")
+    if moved_within_noise(steady_json) < 1:
+        raise _fail(
+            "steady.compare_json has no check that moved within noise. The strip "
+            "says how many did, and a capture where none did cannot show the "
+            "noise being measured."
+        )
+
     dependencies = data.get("runtime_dependencies")
     if not isinstance(dependencies, dict) or not isinstance(
         dependencies.get("names"), list
@@ -398,6 +428,15 @@ def command_groups(cmd: str) -> list[str]:
 
 def _stdout_lines(command: dict) -> list[str]:
     return str(command.get("stdout", "")).rstrip("\n").split("\n")
+
+
+def moved_within_noise(compare_json: dict) -> int:
+    """The checks a comparison read as moved within noise, calibration cases
+    left out: what the strip says and what /start/'s sentence counts."""
+    return sum(
+        1 for d in compare_json.get("deltas") or []
+        if d.get("within_noise") and not d.get("calibration")
+    )
 
 
 def compute(data: dict, lang: str = ORIGINAL) -> dict[str, Any]:
@@ -507,6 +546,12 @@ def compute(data: dict, lang: str = ORIGINAL) -> dict[str, Any]:
     suite_match = _SUITE.search(compare["cmd"])
     samples_match = _SAMPLES.search(str(regression.get("band", "")))
 
+    steady = scenarios["steady"]
+    steady_compare = next(
+        c for c in steady["commands"] if str(c.get("cmd", "")).startswith("digline compare")
+    )
+    steady_samples = _SAMPLES.search(str(steady.get("band", "")))
+
     run_id = regression["run_ids"][-1]
     quickstart_run = quickstart["run_ids"][0]
 
@@ -550,6 +595,12 @@ def compute(data: dict, lang: str = ORIGINAL) -> dict[str, Any]:
             "diff": diff,
             "table": table,
             "compare_lines": shortened,
+        },
+        # The strip under the hero: the comparison where nothing got worse.
+        "steady": {
+            "samples": int(steady_samples.group(1)) if steady_samples else None,
+            "within_noise": moved_within_noise(steady["compare_json"]),
+            "exit": steady_compare["exit"],
         },
         "quickstart": {
             "run_id": quickstart_run,
@@ -889,16 +940,20 @@ _home: dict[str, Any] | None = None
 
 
 def samples_notice(home: dict[str, Any]) -> str | None:
-    """The line the build says when the capture has more than one sample per
-    case, or None. The strip of measured figures was taken off the home
-    because the capture had one (overrides/home.html, the opening comment):
-    this is how a capture that changes is noticed. It reports, and fails
-    nothing."""
-    samples = home["regression"]["samples"]
-    if samples is None or samples <= 1:
+    """The line the build says when the scenario the strip shows has one
+    sample per case, or says nothing of how many, or None. The strip was taken
+    off the home once, because it showed a capture of one sample per case,
+    which measures no noise and says the opposite of the hero; it came back
+    showing `steady`, at five. This is how a strip that drifts back to one is
+    noticed. It reports, and fails nothing."""
+    samples = home["steady"]["samples"]
+    if samples is not None and samples > 1:
         return None
-    return (f"home: {HOME_JSON} has {samples} samples per case: the strip of "
-            "measured figures was taken off for a capture of one, and may come back")
+    said = "does not say how many samples per case" if samples is None else (
+        f"has {samples} sample per case")
+    return (f"home: the strip shows {HOME_JSON}'s steady scenario, which {said}: "
+            "a capture of one measures no noise, and the strip would say the "
+            "opposite of the hero")
 
 
 def on_pre_build(config, **kwargs):
@@ -1157,10 +1212,7 @@ def _behind(src_uri: str, repo: str, docs: str) -> bool:
 #: numbers in them are the capture's, and a capture that moves must take the
 #: sentence with it (RUNBOOK.md, "Translations" — the capture).
 CLAIMS = (
-    ("steady", lambda f: sum(
-        1 for d in f.get("deltas") or []
-        if d.get("within_noise") and not d.get("calibration")
-    ), "{word} checks moved"),
+    ("steady", moved_within_noise, "{word} checks moved"),
     ("steady", lambda f: int(f.get("suspended") or 0), "{word} case could not be settled"),
     ("prompt_regression", lambda f: int((f.get("counts") or {}).get("regressed") or 0),
      "{word} checks did"),
@@ -1357,14 +1409,20 @@ def selftest() -> int:
     expect("suite", r["suite"], "support")
     expect("exit", r["exit"], 1)
     expect("samples", r["samples"], 1)
-    expect("no samples notice at one", samples_notice(home), None)
-    more = copy.deepcopy(home)
-    more["regression"]["samples"] = 3
-    notice = samples_notice(more)
-    expect("a samples notice at three", bool(notice and "has 3 samples per case" in notice), True)
+    s = home["steady"]
+    expect("steady samples", s["samples"], 5)
+    expect("steady within noise", s["within_noise"], 2)
+    expect("steady exit", s["exit"], 0)
+    expect("no samples notice at five", samples_notice(home), None)
+    one = copy.deepcopy(home)
+    one["steady"]["samples"] = 1
+    notice = samples_notice(one)
+    expect("a samples notice at one", bool(notice and "has 1 sample per case" in notice), True)
     unread = copy.deepcopy(home)
-    unread["regression"]["samples"] = None
-    expect("no samples notice when unread", samples_notice(unread), None)
+    unread["steady"]["samples"] = None
+    notice = samples_notice(unread)
+    expect("a samples notice when unread",
+           bool(notice and "does not say how many samples" in notice), True)
     expect("dependencies", home["dependencies"]["names"], ["jsonschema"])
     expect("dependency heading", home["dependencies"]["heading"], "One dependency")
     expect("quickstart commands", len(home["quickstart"]["commands"]), 3)
@@ -1683,6 +1741,15 @@ def selftest() -> int:
             if c["cmd"] == "digline compare --suite support.py --run latest":
                 c["exit"] = 0
 
+    def steady_exit(d):
+        for c in d["scenarios"]["steady"]["commands"]:
+            if str(c["cmd"]).startswith("digline compare"):
+                c["exit"] = 1
+
+    def steady_quiet(d):
+        for delta in d["scenarios"]["steady"]["compare_json"]["deltas"]:
+            delta["within_noise"] = False
+
     cases = [
         ("missing file", None, None, "does not exist"),
         ("version changed", lambda d: d.update(digline_version="0.13.0"), None,
@@ -1700,6 +1767,11 @@ def selftest() -> int:
         ("artifacts unchanged",
          lambda d: d["scenarios"]["prompt_regression"]["compare_json"].update(
              artifacts_changed=False), None, "compare_json.artifacts_changed"),
+        ("no steady", lambda d: d["scenarios"].pop("steady"), None,
+         "scenarios.steady is missing"),
+        ("steady compare exit", steady_exit, None, "not 0. The strip"),
+        ("steady moved nothing within noise", steady_quiet, None,
+         "no check that moved within noise"),
         ("no runtime_dependencies", lambda d: d.pop("runtime_dependencies"), None,
          "runtime_dependencies is missing"),
         ("no requires_python", lambda d: d.pop("requires_python"), None,
