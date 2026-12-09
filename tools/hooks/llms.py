@@ -1068,6 +1068,12 @@ DESCRIPTIONS: dict[str, str] = {
         "--samples, written as a partial measurement that promote and compare "
         "refuse, diff reads, and --run latest steps over; accepted, not built"
     ),
+    "product/adr/0077-named-timings-inside-a-sample.md": (
+        "Timings a target reports by name inside a sample, the names the suite "
+        "declares summarised on the run and kept by the reference, compared in "
+        "compare and diff, and gated through LatencyBudget(timing=); accepted, "
+        "not built"
+    ),
     # Writing
     "blog/index.md": (
         "The posts, newest first, each with the runs behind it \u2014 written "

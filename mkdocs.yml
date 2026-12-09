@@ -415,6 +415,7 @@ nav:
           - ADR 0074 — Reviewed answers after a setup changed: product/adr/0074-reviewed-answers-after-a-setup-changed.md
           - ADR 0075 — The distance between two outputs, measured and deferred: product/adr/0075-the-distance-between-two-outputs-measured-and-deferred.md
           - ADR 0076 — A partial measurement: product/adr/0076-a-partial-measurement.md
+          - ADR 0077 — Named timings inside a sample: product/adr/0077-named-timings-inside-a-sample.md
       # The decisions say why it is shaped this way; the roadmap says what is
       # not decided yet. Both come out of digline/digline, like everything here.
       - Changelog: product/changelog.md
