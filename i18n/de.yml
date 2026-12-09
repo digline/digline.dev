@@ -87,7 +87,7 @@ home:
   hero:
     headline: Dein Agent hat einen anderen Weg genommen.
     headline_question: Schlechter oder nur Rauschen?
-    sub: "Run it twice and the scores move on their own. A check that asks for a noise floor gets one, measured from its reference's own samples, and digline calls a change worse only past it."
+    sub: Führe es zweimal aus, und die Werte bewegen sich von allein. Ein check, der einen noise floor verlangt, bekommt einen, gemessen an den Stichproben seiner eigenen Referenz, und digline nennt eine Änderung erst jenseits davon schlechter.
     cta_start: Starten
     cta_example: Das Agenten-Beispiel ansehen
     art_alt: 'Sechs Säulen aus Ziegeln: vier enden in Salbeigrün, innerhalb des Rauschens; eine ist niedrig und terrakottafarben, schlechter; eine endet in Grau, ausgesetzt.'
@@ -282,7 +282,7 @@ source_keys:
       cta_start: e4bb9f1ece9a
       headline: 4e235e936430
       headline_question: ff90bd1afd05
-      sub: 955bc21b0caa
+      sub: 5de8a32b1ca0
     how:
       art_alt: 6416f2b6b6af
       gate_name: fa77a5252d38
