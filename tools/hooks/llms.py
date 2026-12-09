@@ -250,6 +250,12 @@ DESCRIPTIONS: dict[str, str] = {
         "`Never`, `Subsequence` and `MaxSteps` on its steps, a judged rubric on "
         "its email, and the noise measured over two live runs"
     ),
+    "product/steps.md": (
+        "Each check on an agent's path asked in turn of one refund that must "
+        "wait for an approval: `Before`, `Never` under a condition, "
+        "`Subsequence`, `ToolsCalled`, `MaxSteps` and `ToolCalledWith`, with "
+        "the sentence each prints when the rule is broken"
+    ),
     "product/declarative.md": (
         "How to write a suite as data in a `suite.toml` rather than a "
         "`suite.py`, and which suites should stay Python"

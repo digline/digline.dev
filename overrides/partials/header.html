@@ -75,15 +75,16 @@
 
     <nav class="dg-nav" aria-label="{{ 'bar.sections_label' | t }}">
       {#- Start · Agents · Docs · Examples · Blog · Decisions, and GitHub as the
-          icon among the actions. One entry marks where you are: Agents on both
-          agents pages — product/agents.md, testing an agent, which it links
-          to, and agents.md, digline for coding agents — and Docs on every
+          icon among the actions. One entry marks where you are: Agents on the
+          three agents pages — product/agents.md, testing an agent,
+          product/steps.md, the checks on its path, which it links to, and
+          agents.md, digline for coding agents — and Docs on every
           other page under product/ but the examples and the decisions.
 
           The entries that yield when the bar runs out of room (chrome.css,
           measured): Decisions first, Blog next, then Agents and Examples.
           The footer carries each of them, and Docs leads to all four. -#}
-      {%- set agents_here = here in ("product/agents.md", "agents.md") %}
+      {%- set agents_here = here in ("product/agents.md", "product/steps.md", "agents.md") %}
       {%- set examples_here = here.startswith("product/examples/") %}
       {%- set decisions_here = here.startswith("product/adr/") %}
       <a href="{{ base_url.rstrip('/') }}/start/"{% if here == "start.md" %} aria-current="page"{% endif %}>{{ "bar.start" | t }}</a>

@@ -262,6 +262,7 @@ nav:
           - A retrieval gate without a model: product/retrieval-gate.md
           - Watching an MCP server: product/tools.md
           - digline for agents: product/agents.md
+          - Checks on the path an agent took: product/steps.md
           - Suites as data: product/declarative.md
           - digline for Java: product/record-java.md
           - digline for Node: product/record-node.md
