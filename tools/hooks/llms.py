@@ -1080,6 +1080,11 @@ DESCRIPTIONS: dict[str, str] = {
         "group and an aggregate's over; a check of your own said, not "
         "computed; accepted, not built"
     ),
+    "product/adr/0079-what-the-person-rejected-from-a-proposal.md": (
+        "suite.rejected.toml beside the suite, written by the person: digline "
+        "suggest proposes no check rejected there with the same parameters, "
+        "marks one whose parameters moved, and never quotes a reason; built"
+    ),
     # Writing
     "blog/index.md": (
         "The posts, newest first, each with the runs behind it \u2014 written "

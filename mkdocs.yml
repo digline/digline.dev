@@ -417,6 +417,7 @@ nav:
           - ADR 0076 — A partial measurement: product/adr/0076-a-partial-measurement.md
           - ADR 0077 — Named timings inside a sample: product/adr/0077-named-timings-inside-a-sample.md
           - ADR 0078 — The aggregate over the cases both runs judged: product/adr/0078-the-aggregate-over-the-cases-both-runs-judged.md
+          - ADR 0079 — What the person rejected from a proposal: product/adr/0079-what-the-person-rejected-from-a-proposal.md
       # The decisions say why it is shaped this way; the roadmap says what is
       # not decided yet. Both come out of digline/digline, like everything here.
       - Changelog: product/changelog.md
