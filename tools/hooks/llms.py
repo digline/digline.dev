@@ -1056,6 +1056,11 @@ DESCRIPTIONS: dict[str, str] = {
         "its held-out membership and never a verdict; accepted, built in "
         "1.5.0"
     ),
+    "product/adr/0076-a-partial-measurement.md": (
+        "A few cases and a sample count chosen at launch with run --case and "
+        "--samples, written as a partial measurement that promote and compare "
+        "refuse, diff reads, and --run latest steps over; accepted, not built"
+    ),
     # Writing
     "blog/index.md": (
         "The posts, newest first, each with the runs behind it \u2014 written "

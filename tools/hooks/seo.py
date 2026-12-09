@@ -828,6 +828,11 @@ PRODUCT: dict[str, tuple[str, str]] = {
         "How the questions reviewed under an earlier setup are carried to the "
         "setup in force, awaiting a new verdict.",
     ),
+    "product/adr/0076-a-partial-measurement.md": (
+        "ADR 0076: a partial measurement",
+        "A few cases and a sample count chosen at launch, written as a partial "
+        "measurement that compare and promote refuse and diff reads.",
+    ),
     "product/walkthroughs/index.md": (
         "Walkthroughs",
         "Come to see how digline is used: five applications, from the first "
