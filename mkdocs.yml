@@ -413,6 +413,7 @@ nav:
           - ADR 0072 — Promoting a case that does not pass: product/adr/0072-promoting-a-case-that-does-not-pass.md
           - ADR 0073 — The cost of a series of runs: product/adr/0073-the-cost-of-a-series-of-runs.md
           - ADR 0074 — Reviewed answers after a setup changed: product/adr/0074-reviewed-answers-after-a-setup-changed.md
+          - ADR 0076 — A partial measurement: product/adr/0076-a-partial-measurement.md
       # The decisions say why it is shaped this way; the roadmap says what is
       # not decided yet. Both come out of digline/digline, like everything here.
       - Changelog: product/changelog.md
