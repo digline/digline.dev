@@ -273,6 +273,13 @@ body {
 .md-nav__link--active,
 .md-nav__item .md-nav__link--active { color: var(--ink); font-weight: 600; }
 .md-nav__title { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+/* The section the page is in heads the sidebar ("Docs"). Material makes that
+   heading sticky, with the ground and a shadow of it, so once the sidebar
+   scrolls the first entries pass under it and one is left half covered. It
+   scrolls with its entries here, at the width Material makes it sticky. */
+@media screen and (min-width: 76.25em) {
+  .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link { position: static; box-shadow: none; }
+}
 
 /* Buttons, where a page has one: pills, sage for the primary, the outline
    in ink for the other — the home's. */

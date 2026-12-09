@@ -888,11 +888,27 @@ def load(json_path: str, changelog_path: str) -> dict[str, Any]:
 _home: dict[str, Any] | None = None
 
 
+def samples_notice(home: dict[str, Any]) -> str | None:
+    """The line the build says when the capture has more than one sample per
+    case, or None. The strip of measured figures was taken off the home
+    because the capture had one (overrides/home.html, the opening comment):
+    this is how a capture that changes is noticed. It reports, and fails
+    nothing."""
+    samples = home["regression"]["samples"]
+    if samples is None or samples <= 1:
+        return None
+    return (f"home: {HOME_JSON} has {samples} samples per case: the strip of "
+            "measured figures was taken off for a capture of one, and may come back")
+
+
 def on_pre_build(config, **kwargs):
     """Before anything renders: a home that cannot be built stops the build."""
     global _home
     docs = config["docs_dir"]
     _home = load(os.path.join(docs, HOME_JSON), os.path.join(docs, CHANGELOG))
+    notice = samples_notice(_home)
+    if notice is not None:
+        print(notice)
 
 
 # What the grids need from the rest of the site, gathered while it builds:
@@ -1341,6 +1357,14 @@ def selftest() -> int:
     expect("suite", r["suite"], "support")
     expect("exit", r["exit"], 1)
     expect("samples", r["samples"], 1)
+    expect("no samples notice at one", samples_notice(home), None)
+    more = copy.deepcopy(home)
+    more["regression"]["samples"] = 3
+    notice = samples_notice(more)
+    expect("a samples notice at three", bool(notice and "has 3 samples per case" in notice), True)
+    unread = copy.deepcopy(home)
+    unread["regression"]["samples"] = None
+    expect("no samples notice when unread", samples_notice(unread), None)
     expect("dependencies", home["dependencies"]["names"], ["jsonschema"])
     expect("dependency heading", home["dependencies"]["heading"], "One dependency")
     expect("quickstart commands", len(home["quickstart"]["commands"]), 3)
