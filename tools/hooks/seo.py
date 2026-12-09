@@ -233,6 +233,11 @@ PRODUCT: dict[str, tuple[str, str]] = {
         "steps that name what must hold, a judged rubric on what the customer "
         "reads, and the noise measured so a move can be read.",
     ),
+    "product/steps.md": (
+        "Checks on the path an agent took",
+        "The refund went out: did the approval come first? Each check on an "
+        "agent's path, asked of one case, with what it says when it fails.",
+    ),
     "product/declarative.md": (
         "Suites as data",
         "How to write a suite in a suite.toml rather than a suite.py: what the "
