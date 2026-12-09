@@ -1085,6 +1085,12 @@ DESCRIPTIONS: dict[str, str] = {
         "suggest proposes no check rejected there with the same parameters, "
         "marks one whose parameters moved, and never quotes a reason; built"
     ),
+    "product/adr/0080-schema-train-26.md": (
+        "Schema 26 and journal format 4 for 1.7.0: every key the train "
+        "carries, a migration step that removes a per-case tolerance of 0, "
+        "OUTPUT_VERSION 8 with the aggregate recount, and the order of three "
+        "pull requests; accepted, not built"
+    ),
     # Writing
     "blog/index.md": (
         "The posts, newest first, each with the runs behind it \u2014 written "
