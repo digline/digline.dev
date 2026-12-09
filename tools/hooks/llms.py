@@ -1074,6 +1074,12 @@ DESCRIPTIONS: dict[str, str] = {
         "compare and diff, and gated through LatencyBudget(timing=); accepted, "
         "not built"
     ),
+    "product/adr/0078-the-aggregate-over-the-cases-both-runs-judged.md": (
+        "The five shipped aggregates recounted on the cases both runs judged "
+        "when a suite grew or a case went unjudged, from a case's label and "
+        "group and an aggregate's over; a check of your own said, not "
+        "computed; accepted, not built"
+    ),
     # Writing
     "blog/index.md": (
         "The posts, newest first, each with the runs behind it \u2014 written "

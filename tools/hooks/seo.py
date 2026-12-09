@@ -843,6 +843,11 @@ PRODUCT: dict[str, tuple[str, str]] = {
         "A part of a sample timed by name, summarised on the run, kept by the "
         "reference, and gated through a latency budget.",
     ),
+    "product/adr/0078-the-aggregate-over-the-cases-both-runs-judged.md": (
+        "ADR 0078: the aggregate over the cases both runs judged",
+        "An aggregate recounted on the cases both runs judged, when a suite "
+        "grew or a case went unjudged, with the causes of a moved count said.",
+    ),
     "product/walkthroughs/index.md": (
         "Walkthroughs",
         "Come to see how digline is used: five applications, from the first "
