@@ -117,7 +117,7 @@ home:
   hero:
     headline: "Your agent took a different path."
     headline_question: "Worse, or just noise?"
-    sub: "Run it twice and the scores move on their own. digline measures how far they move with nothing changed, and calls a change worse only past that."
+    sub: "Run it twice and the scores move on their own. A check that asks for a noise floor gets one, measured from its reference's own samples, and digline calls a change worse only past it."
     cta_start: "Start"
     cta_example: "See the agent example"
     art_alt: "Six columns of bricks: four end in sage, within the noise; one is low and terracotta, worse; one ends in grey, suspended."
