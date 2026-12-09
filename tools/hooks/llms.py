@@ -1091,6 +1091,12 @@ DESCRIPTIONS: dict[str, str] = {
         "OUTPUT_VERSION 8 with the aggregate recount, and the order of three "
         "pull requests; accepted, not built"
     ),
+    "product/adr/0081-launch-and-a-proposals-numbers-changed-from-the-page.md": (
+        "digline view --allow-run: a partial measurement launched from the "
+        "page, with the planned calls typed back and a ceiling the page "
+        "cannot raise; then a proposal's numbers changed and measured beside "
+        "the suite; accepted, not built"
+    ),
     # Writing
     "blog/index.md": (
         "The posts, newest first, each with the runs behind it \u2014 written "

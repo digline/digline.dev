@@ -858,6 +858,11 @@ PRODUCT: dict[str, tuple[str, str]] = {
         "Five records' keys landing as one schema, one migration step that "
         "removes a zero tolerance, and the order the code follows.",
     ),
+    "product/adr/0081-launch-and-a-proposals-numbers-changed-from-the-page.md": (
+        "ADR 0081: launch from the page",
+        "A partial measurement launched from digline view, behind a flag, a "
+        "typed-back count of calls and a ceiling; then a proposal's numbers.",
+    ),
     "product/walkthroughs/index.md": (
         "Walkthroughs",
         "Come to see how digline is used: five applications, from the first "
