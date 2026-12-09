@@ -848,6 +848,11 @@ PRODUCT: dict[str, tuple[str, str]] = {
         "An aggregate recounted on the cases both runs judged, when a suite "
         "grew or a case went unjudged, with the causes of a moved count said.",
     ),
+    "product/adr/0079-what-the-person-rejected-from-a-proposal.md": (
+        "ADR 0079: what the person rejected from a proposal",
+        "A file beside the suite naming the checks a person rejected from a "
+        "proposal, with a reason, so digline suggest does not propose them again.",
+    ),
     "product/walkthroughs/index.md": (
         "Walkthroughs",
         "Come to see how digline is used: five applications, from the first "
