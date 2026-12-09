@@ -418,6 +418,7 @@ nav:
           - ADR 0077 — Named timings inside a sample: product/adr/0077-named-timings-inside-a-sample.md
           - ADR 0078 — The aggregate over the cases both runs judged: product/adr/0078-the-aggregate-over-the-cases-both-runs-judged.md
           - ADR 0079 — What the person rejected from a proposal: product/adr/0079-what-the-person-rejected-from-a-proposal.md
+          - ADR 0080 — Schema train 26: product/adr/0080-schema-train-26.md
       # The decisions say why it is shaped this way; the roadmap says what is
       # not decided yet. Both come out of digline/digline, like everything here.
       - Changelog: product/changelog.md

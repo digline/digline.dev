@@ -853,6 +853,11 @@ PRODUCT: dict[str, tuple[str, str]] = {
         "A file beside the suite naming the checks a person rejected from a "
         "proposal, with a reason, so digline suggest does not propose them again.",
     ),
+    "product/adr/0080-schema-train-26.md": (
+        "ADR 0080: schema train 26",
+        "Five records' keys landing as one schema, one migration step that "
+        "removes a zero tolerance, and the order the code follows.",
+    ),
     "product/walkthroughs/index.md": (
         "Walkthroughs",
         "Come to see how digline is used: five applications, from the first "
