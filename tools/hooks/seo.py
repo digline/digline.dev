@@ -838,6 +838,11 @@ PRODUCT: dict[str, tuple[str, str]] = {
         "A few cases and a sample count chosen at launch, written as a partial "
         "measurement that compare and promote refuse and diff reads.",
     ),
+    "product/adr/0077-named-timings-inside-a-sample.md": (
+        "ADR 0077: named timings inside a sample",
+        "A part of a sample timed by name, summarised on the run, kept by the "
+        "reference, and gated through a latency budget.",
+    ),
     "product/walkthroughs/index.md": (
         "Walkthroughs",
         "Come to see how digline is used: five applications, from the first "
