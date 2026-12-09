@@ -87,7 +87,7 @@ home:
   hero:
     headline: Il tuo agente ha preso un percorso diverso.
     headline_question: Peggiore, o solo rumore?
-    sub: Eseguilo due volte e i punteggi si muovono da soli. digline misura quanto si muovono senza che nulla sia cambiato, e considera peggiore una modifica solo oltre quel limite.
+    sub: "Run it twice and the scores move on their own. A check that asks for a noise floor gets one, measured from its reference's own samples, and digline calls a change worse only past it."
     cta_start: Inizia
     cta_example: Vedi l&rsquo;esempio dell&rsquo;agente
     art_alt: 'Sei colonne di mattoni: quattro finiscono in verde salvia, dentro il rumore; una è bassa e color terracotta, peggiore; una finisce in grigio, sospesa.'

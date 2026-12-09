@@ -63,7 +63,7 @@ Titles are **Barlow Condensed**, 500 and 600. Text is **Barlow**, 400, 500 and 6
 
 <p class="lk-sample-display">Barlow Condensed 600: Worse, or just noise?</p>
 <p class="lk-sample-display lk-sample-display--500">Barlow Condensed 500: Worse, or just noise?</p>
-<p class="lk-sample-text">Barlow 400: digline measures how far a score moves with nothing changed. <i>Barlow 500.</i> <b>Barlow 600.</b></p>
+<p class="lk-sample-text">Barlow 400: a check that asks for a noise floor gets one, measured from its reference&rsquo;s own samples. <i>Barlow 500.</i> <b>Barlow 600.</b></p>
 
 Code is **IBM Plex Mono**, 400 and 500, the one IBM Plex face the pages show: cut by `tools/subset-fonts.py` to a fixed repertoire and the characters the code on the pages uses.
 

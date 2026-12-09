@@ -87,7 +87,7 @@ home:
   hero:
     headline: Dein Agent hat einen anderen Weg genommen.
     headline_question: Schlechter oder nur Rauschen?
-    sub: Führe ihn zweimal aus, und die Werte bewegen sich von allein. digline misst, wie weit sie sich bewegen, wenn sich nichts geändert hat, und wertet eine Änderung erst jenseits davon als schlechter.
+    sub: "Run it twice and the scores move on their own. A check that asks for a noise floor gets one, measured from its reference's own samples, and digline calls a change worse only past it."
     cta_start: Starten
     cta_example: Das Agenten-Beispiel ansehen
     art_alt: 'Sechs Säulen aus Ziegeln: vier enden in Salbeigrün, innerhalb des Rauschens; eine ist niedrig und terrakottafarben, schlechter; eine endet in Grau, ausgesetzt.'
