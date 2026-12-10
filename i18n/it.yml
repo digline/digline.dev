@@ -92,16 +92,16 @@ home:
     cta_example: Vedi l&rsquo;esempio dell&rsquo;agente
     art_alt: 'Sei colonne di mattoni: quattro finiscono in verde salvia, dentro il rumore; una è bassa e color terracotta, peggiore; una finisce in grigio, sospesa.'
   strip:
-    kicker: "Measured"
-    version: "the digline release that captured these figures"
+    kicker: Misurato
+    version: la release di digline con cui sono stati rilevati questi numeri
     samples:
-      one: "sample per case"
-      other: "samples per case"
+      one: campione per caso
+      other: campioni per caso
     within_noise:
-      one: "check moved within noise"
-      other: "checks moved within noise"
-    exit: "what digline compare exits with"
-    caption: "From the capture: a canned model and judge, {samples} samples per case; the band is measured from them. Figures read from {source} at build time."
+      one: check spostato dentro il rumore
+      other: check spostati dentro il rumore
+    exit: il codice con cui esce digline compare
+    caption: 'Dalla cattura: un modello e un giudice preregistrati, {samples} campioni per caso; la banda è misurata su di essi. Numeri letti da {source} al momento della build.'
   doors:
     title: Da dove parti?
     agents_name: Agenti
@@ -337,6 +337,13 @@ source_keys:
           name: c596285cd054
           text: 2e1e38e36753
       work_more: c60c41bbd345
+    strip:
+      caption: 6f2398aca968
+      exit: cd78a9a375b2
+      kicker: 9298c8f4b3ff
+      samples: 5247c12715e8
+      version: 044009c99c60
+      within_noise: 9495cfd12b93
   nav:
     english_docs: 33b9aad6b620
   not_found:
