@@ -91,6 +91,17 @@ home:
     cta_start: Empezar
     cta_example: Ver el ejemplo del agente
     art_alt: 'Seis columnas de ladrillos: cuatro terminan en verde salvia, dentro del ruido; una es baja y de color terracota, peor; una termina en gris, en suspenso.'
+  strip:
+    kicker: "Measured"
+    version: "the digline release that captured these figures"
+    samples:
+      one: "sample per case"
+      other: "samples per case"
+    within_noise:
+      one: "check moved within noise"
+      other: "checks moved within noise"
+    exit: "what digline compare exits with"
+    caption: "From the capture: a canned model and judge, {samples} samples per case; the band is measured from them. Figures read from {source} at build time."
   doors:
     title: ¿Desde dónde empiezas?
     agents_name: Agentes

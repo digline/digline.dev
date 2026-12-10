@@ -185,6 +185,23 @@
 .lk-notice { font-size: .9rem; }
 .lk-notice--stale { color: var(--lk-label-bg); }
 
+.lk-strip { padding: 2.25rem 0; border-bottom: 1px solid var(--rule); }
+.lk-strip__figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1.25rem 2rem;
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+.lk-strip__figures b {
+  display: block;
+  font: 600 2.4rem/1.02 var(--display-page);
+  color: var(--ink);
+}
+.lk-strip__figures span { display: block; font-size: .95rem; color: var(--muted); }
+.dg-page--look .lk-strip__caption { font-size: .9rem; color: var(--muted); margin: 0; }
+
 .lk-doors, .lk-steps, .lk-examples, .lk-never { list-style: none; margin: 0; padding: 0; }
 .lk-doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .dg-page--look .lk-door {

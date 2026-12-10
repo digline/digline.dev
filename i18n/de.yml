@@ -91,6 +91,17 @@ home:
     cta_start: Starten
     cta_example: Das Agenten-Beispiel ansehen
     art_alt: 'Sechs Säulen aus Ziegeln: vier enden in Salbeigrün, innerhalb des Rauschens; eine ist niedrig und terrakottafarben, schlechter; eine endet in Grau, ausgesetzt.'
+  strip:
+    kicker: "Measured"
+    version: "the digline release that captured these figures"
+    samples:
+      one: "sample per case"
+      other: "samples per case"
+    within_noise:
+      one: "check moved within noise"
+      other: "checks moved within noise"
+    exit: "what digline compare exits with"
+    caption: "From the capture: a canned model and judge, {samples} samples per case; the band is measured from them. Figures read from {source} at build time."
   doors:
     title: Wo fängst du an?
     agents_name: Agenten
