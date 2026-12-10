@@ -868,6 +868,11 @@ PRODUCT: dict[str, tuple[str, str]] = {
         "A partial measurement launched from digline view, behind a flag, a "
         "typed-back count of calls and a ceiling; then a proposal's numbers.",
     ),
+    "product/adr/0082-the-register-from-the-page-the-command-not-the-write.md": (
+        "ADR 0082: the register from the page",
+        "The comparison page shows the digline register command, none chosen, "
+        "and writes nothing; register refuses a partial measurement.",
+    ),
     "product/walkthroughs/index.md": (
         "Walkthroughs",
         "Come to see how digline is used: five applications, from the first "

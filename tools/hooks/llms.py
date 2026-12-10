@@ -1103,6 +1103,11 @@ DESCRIPTIONS: dict[str, str] = {
         "cannot raise; then a proposal's numbers changed and measured beside "
         "the suite; accepted, not built"
     ),
+    "product/adr/0082-the-register-from-the-page-the-command-not-the-write.md": (
+        "the comparison page shows digline register for each disposition, "
+        "none chosen, and writes nothing; register refuses a partial "
+        "measurement; accepted, not released"
+    ),
     # Writing
     "blog/index.md": (
         "The posts, newest first, each with the runs behind it \u2014 written "
