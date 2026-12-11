@@ -945,7 +945,7 @@ DESCRIPTIONS: dict[str, str] = {
         "the run document keeps a reply's finish and its tool names beside its "
         "tool calls, written when the target reports them and absent where it "
         "did not, so a replay judges the trajectory the live run judged; "
-        "schema 23, with a step that writes nothing; accepted, nothing built"
+        "schema 23, with a step that writes nothing; accepted, built in 1.1.1"
     ),
     "product/adr/0058-the-recorder-a-call-recorded-where-the-application-makes-it.md": (
         "a call to a model is recorded where the application makes it, in three "
@@ -953,28 +953,28 @@ DESCRIPTIONS: dict[str, str] = {
         "for; each call site names its suite, the recorder is off by default and "
         "switched on outside the code, an import refuses another tenant's "
         "recording, and a recording carries a version of its own; accepted, "
-        "nothing built"
+        "built in 1.1.1, except the rich import's sampling by output"
     ),
     "product/adr/0059-a-reviewed-answer-a-grouped-listing-a-source-as-data.md": (
         "the yes or no a person gives at the import of recordings makes a "
         "reviewed answer, not a case's label; a yes becomes an expected only "
         "where the suite declares it, the listing groups and counts and never "
         "ranks or proposes, and a suite can declare its source as data; "
-        "accepted, unreleased"
+        "accepted, built in 1.1.1"
     ),
     "product/adr/0060-the-steps-of-a-trajectory-live-recorded-and-collected.md": (
         "one function makes the steps of an agent's trajectory, read live as "
         "the response's steps, collected from every call a target makes and "
         "recorded in the run document, with four assertions on their order "
-        "and their number; accepted, unreleased"
+        "and their number; accepted, built in 1.1.1"
     ),
     "product/adr/0061-a-local-page-whose-views-other-packages-may-extend.md": (
         "digline view becomes a local page over .digline/ that reads the "
         "recordings, compares a case across setups and writes two things, the "
         "recorder's switch and an imported case, only behind --allow-record "
         "and the launch key; on loopback alone, nothing inline under a strict "
-        "policy, and views from other packages read-only; accepted, nothing "
-        "built"
+        "policy, and views from other packages read-only; accepted, built in "
+        "1.1.1"
     ),
     "product/adr/0062-the-recorder-out-of-process-and-in-other-processes.md": (
         "an application not written in Python is recorded through three doors "
