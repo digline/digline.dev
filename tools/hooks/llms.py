@@ -1072,41 +1072,44 @@ DESCRIPTIONS: dict[str, str] = {
     "product/adr/0076-a-partial-measurement.md": (
         "A few cases and a sample count chosen at launch with run --case and "
         "--samples, written as a partial measurement that promote and compare "
-        "refuse, diff reads, and --run latest steps over; accepted, not built"
+        "refuse, diff reads, and --run latest steps over; accepted, built in "
+        "1.7.0"
     ),
     "product/adr/0077-named-timings-inside-a-sample.md": (
         "Timings a target reports by name inside a sample, the names the suite "
         "declares summarised on the run and kept by the reference, compared in "
         "compare and diff, and gated through LatencyBudget(timing=); accepted, "
-        "not built"
+        "built in 1.7.0"
     ),
     "product/adr/0078-the-aggregate-over-the-cases-both-runs-judged.md": (
         "The five shipped aggregates recounted on the cases both runs judged "
         "when a suite grew or a case went unjudged, from a case's label and "
         "group and an aggregate's over; a check of your own said, not "
-        "computed; accepted, not built"
+        "computed; accepted, built in 1.7.0"
     ),
     "product/adr/0079-what-the-person-rejected-from-a-proposal.md": (
         "suite.rejected.toml beside the suite, written by the person: digline "
         "suggest proposes no check rejected there with the same parameters, "
-        "marks one whose parameters moved, and never quotes a reason; built"
+        "marks one whose parameters moved, and never quotes a reason; "
+        "accepted, built in 1.7.0"
     ),
     "product/adr/0080-schema-train-26.md": (
         "Schema 26 and journal format 4 for 1.7.0: every key the train "
         "carries, a migration step that removes a per-case tolerance of 0, "
         "OUTPUT_VERSION 8 with the aggregate recount, and the order of three "
-        "pull requests; accepted, not built"
+        "pull requests; accepted, built in 1.7.0"
     ),
     "product/adr/0081-launch-and-a-proposals-numbers-changed-from-the-page.md": (
         "digline view --allow-run: a partial measurement launched from the "
         "page, with the planned calls typed back and a ceiling the page "
         "cannot raise; then a proposal's numbers changed and measured beside "
-        "the suite; accepted, not built"
+        "the suite; accepted, the launch (Part A) built in 1.7.0, the "
+        "proposal's numbers (Part B) waiting for schema train 27"
     ),
     "product/adr/0082-the-register-from-the-page-the-command-not-the-write.md": (
         "the comparison page shows digline register for each disposition, "
         "none chosen, and writes nothing; register refuses a partial "
-        "measurement; accepted, not released"
+        "measurement; accepted, built in 1.7.0"
     ),
     # Writing
     "blog/index.md": (
