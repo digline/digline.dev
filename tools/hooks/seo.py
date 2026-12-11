@@ -873,6 +873,21 @@ PRODUCT: dict[str, tuple[str, str]] = {
         "The comparison page shows the digline register command, none chosen, "
         "and writes nothing; register refuses a partial measurement.",
     ),
+    "product/adr/0083-rejudging-another-suites-recorded-answers.md": (
+        "ADR 0083: re-judging another suite's answers",
+        "digline rejudge --from-suite judges the recorded answers of another "
+        "suite of the same tenant, once their cases and target are checked.",
+    ),
+    "product/adr/0084-not-recorded-and-declared-empty.md": (
+        "ADR 0084: not recorded, and declared empty",
+        "An empty field is read as not recorded unless something declared it: "
+        "promotion times, configurations, a judge's calls.",
+    ),
+    "product/adr/0085-schema-train-27.md": (
+        "ADR 0085: schema train 27",
+        "Schema 27, journal 5 and output 9 in one release: three records' "
+        "keys, one migration step that writes nothing, and the order of work.",
+    ),
     "product/walkthroughs/index.md": (
         "Walkthroughs",
         "Come to see how digline is used: five applications, from the first "

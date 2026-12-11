@@ -1111,6 +1111,21 @@ DESCRIPTIONS: dict[str, str] = {
         "none chosen, and writes nothing; register refuses a partial "
         "measurement; accepted, built in 1.7.0"
     ),
+    "product/adr/0083-rejudging-another-suites-recorded-answers.md": (
+        "rejudge --from-suite judges a run of another suite of the same "
+        "tenant, cases paired by id and the target checked, and records where "
+        "the answers came from; accepted, not built"
+    ),
+    "product/adr/0084-not-recorded-and-declared-empty.md": (
+        "an empty promotion time, configuration or count of a judge's calls "
+        "is read as not recorded unless something declared it; accepted, not "
+        "built"
+    ),
+    "product/adr/0085-schema-train-27.md": (
+        "schema 27, journal 5 and output 9 in one release: the keys of ADR "
+        "0081, 0083 and 0084, one migration step that writes nothing, and the "
+        "order of the pull requests; accepted, not started"
+    ),
     # Writing
     "blog/index.md": (
         "The posts, newest first, each with the runs behind it \u2014 written "
