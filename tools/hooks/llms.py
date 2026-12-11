@@ -945,7 +945,7 @@ DESCRIPTIONS: dict[str, str] = {
         "the run document keeps a reply's finish and its tool names beside its "
         "tool calls, written when the target reports them and absent where it "
         "did not, so a replay judges the trajectory the live run judged; "
-        "schema 23, with a step that writes nothing; accepted, nothing built"
+        "schema 23, with a step that writes nothing; accepted, built in 1.1.1"
     ),
     "product/adr/0058-the-recorder-a-call-recorded-where-the-application-makes-it.md": (
         "a call to a model is recorded where the application makes it, in three "
@@ -953,28 +953,28 @@ DESCRIPTIONS: dict[str, str] = {
         "for; each call site names its suite, the recorder is off by default and "
         "switched on outside the code, an import refuses another tenant's "
         "recording, and a recording carries a version of its own; accepted, "
-        "nothing built"
+        "built in 1.1.1, except the rich import's sampling by output"
     ),
     "product/adr/0059-a-reviewed-answer-a-grouped-listing-a-source-as-data.md": (
         "the yes or no a person gives at the import of recordings makes a "
         "reviewed answer, not a case's label; a yes becomes an expected only "
         "where the suite declares it, the listing groups and counts and never "
         "ranks or proposes, and a suite can declare its source as data; "
-        "accepted, unreleased"
+        "accepted, built in 1.1.1"
     ),
     "product/adr/0060-the-steps-of-a-trajectory-live-recorded-and-collected.md": (
         "one function makes the steps of an agent's trajectory, read live as "
         "the response's steps, collected from every call a target makes and "
         "recorded in the run document, with four assertions on their order "
-        "and their number; accepted, unreleased"
+        "and their number; accepted, built in 1.1.1"
     ),
     "product/adr/0061-a-local-page-whose-views-other-packages-may-extend.md": (
         "digline view becomes a local page over .digline/ that reads the "
         "recordings, compares a case across setups and writes two things, the "
         "recorder's switch and an imported case, only behind --allow-record "
         "and the launch key; on loopback alone, nothing inline under a strict "
-        "policy, and views from other packages read-only; accepted, nothing "
-        "built"
+        "policy, and views from other packages read-only; accepted, built in "
+        "1.1.1"
     ),
     "product/adr/0062-the-recorder-out-of-process-and-in-other-processes.md": (
         "an application not written in Python is recorded through three doors "
@@ -1072,41 +1072,44 @@ DESCRIPTIONS: dict[str, str] = {
     "product/adr/0076-a-partial-measurement.md": (
         "A few cases and a sample count chosen at launch with run --case and "
         "--samples, written as a partial measurement that promote and compare "
-        "refuse, diff reads, and --run latest steps over; accepted, not built"
+        "refuse, diff reads, and --run latest steps over; accepted, built in "
+        "1.7.0"
     ),
     "product/adr/0077-named-timings-inside-a-sample.md": (
         "Timings a target reports by name inside a sample, the names the suite "
         "declares summarised on the run and kept by the reference, compared in "
         "compare and diff, and gated through LatencyBudget(timing=); accepted, "
-        "not built"
+        "built in 1.7.0"
     ),
     "product/adr/0078-the-aggregate-over-the-cases-both-runs-judged.md": (
         "The five shipped aggregates recounted on the cases both runs judged "
         "when a suite grew or a case went unjudged, from a case's label and "
         "group and an aggregate's over; a check of your own said, not "
-        "computed; accepted, not built"
+        "computed; accepted, built in 1.7.0"
     ),
     "product/adr/0079-what-the-person-rejected-from-a-proposal.md": (
         "suite.rejected.toml beside the suite, written by the person: digline "
         "suggest proposes no check rejected there with the same parameters, "
-        "marks one whose parameters moved, and never quotes a reason; built"
+        "marks one whose parameters moved, and never quotes a reason; "
+        "accepted, built in 1.7.0"
     ),
     "product/adr/0080-schema-train-26.md": (
         "Schema 26 and journal format 4 for 1.7.0: every key the train "
         "carries, a migration step that removes a per-case tolerance of 0, "
         "OUTPUT_VERSION 8 with the aggregate recount, and the order of three "
-        "pull requests; accepted, not built"
+        "pull requests; accepted, built in 1.7.0"
     ),
     "product/adr/0081-launch-and-a-proposals-numbers-changed-from-the-page.md": (
         "digline view --allow-run: a partial measurement launched from the "
         "page, with the planned calls typed back and a ceiling the page "
         "cannot raise; then a proposal's numbers changed and measured beside "
-        "the suite; accepted, not built"
+        "the suite; accepted, the launch (Part A) built in 1.7.0, the "
+        "proposal's numbers (Part B) waiting for schema train 27"
     ),
     "product/adr/0082-the-register-from-the-page-the-command-not-the-write.md": (
         "the comparison page shows digline register for each disposition, "
         "none chosen, and writes nothing; register refuses a partial "
-        "measurement; accepted, not released"
+        "measurement; accepted, built in 1.7.0"
     ),
     # Writing
     "blog/index.md": (
