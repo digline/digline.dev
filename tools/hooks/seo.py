@@ -888,6 +888,11 @@ PRODUCT: dict[str, tuple[str, str]] = {
         "Schema 27, journal 5 and output 9 in one release: three records' "
         "keys, one migration step that writes nothing, and the order of work.",
     ),
+    "product/adr/0086-checking-a-reference-without-its-run.md": (
+        "ADR 0086: checking a reference without its run",
+        "digline reference holds a committed reference against the suite in "
+        "force from its document alone, and says what it could not ask.",
+    ),
     "product/walkthroughs/index.md": (
         "Walkthroughs",
         "Come to see how digline is used: five applications, from the first "

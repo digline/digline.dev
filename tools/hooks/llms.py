@@ -1126,6 +1126,11 @@ DESCRIPTIONS: dict[str, str] = {
         "0081, 0083 and 0084, one migration step that writes nothing, and the "
         "order of the pull requests; accepted, not started"
     ),
+    "product/adr/0086-checking-a-reference-without-its-run.md": (
+        "digline reference holds the committed reference against the suite in "
+        "force from its document alone, where its run is not in the store, and "
+        "says what it could not ask; accepted, not released"
+    ),
     # Writing
     "blog/index.md": (
         "The posts, newest first, each with the runs behind it \u2014 written "

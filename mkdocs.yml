@@ -425,6 +425,7 @@ nav:
           - ADR 0083 — Re-judging another suite's recorded answers: product/adr/0083-rejudging-another-suites-recorded-answers.md
           - ADR 0084 — Not recorded, and declared empty: product/adr/0084-not-recorded-and-declared-empty.md
           - ADR 0085 — Schema train 27: product/adr/0085-schema-train-27.md
+          - ADR 0086 — Checking a reference without its run: product/adr/0086-checking-a-reference-without-its-run.md
       # The decisions say why it is shaped this way; the roadmap says what is
       # not decided yet. Both come out of digline/digline, like everything here.
       - Changelog: product/changelog.md
