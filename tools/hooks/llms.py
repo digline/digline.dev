@@ -1131,6 +1131,12 @@ DESCRIPTIONS: dict[str, str] = {
         "force from its document alone, where its run is not in the store, and "
         "says what it could not ask; accepted, not released"
     ),
+    "product/adr/0087-what-a-program-reading-a-store-may-rely-on.md": (
+        "What a program that reads a store may rely on: a journal's process "
+        "id and host, the fields of diffed and not its text, a declaration "
+        "that may gain sets, and two run --json documents that carry no run; "
+        "accepted, not released"
+    ),
     # Writing
     "blog/index.md": (
         "The posts, newest first, each with the runs behind it \u2014 written "

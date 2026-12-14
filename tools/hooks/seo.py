@@ -893,6 +893,11 @@ PRODUCT: dict[str, tuple[str, str]] = {
         "digline reference holds a committed reference against the suite in "
         "force from its document alone, and says what it could not ask.",
     ),
+    "product/adr/0087-what-a-program-reading-a-store-may-rely-on.md": (
+        "ADR 0087: what a program reading a store may rely on",
+        "What a program reading a digline store may rely on, what may change "
+        "in a minor, and the two run --json documents that carry no run.",
+    ),
     "product/walkthroughs/index.md": (
         "Walkthroughs",
         "Come to see how digline is used: five applications, from the first "
