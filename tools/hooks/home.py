@@ -127,7 +127,7 @@ SCORE_HI = 1.0
 # group's title under Commands in the documentation's sidebar (split_commands).
 COMMAND_GROUPS = (
     ("before", ("where", "record", "suggest")),
-    ("record", ("run", "promote")),
+    ("record", ("run", "promote", "reference")),
     ("compare", ("compare", "diff", "explain", "report")),
     ("history", ("list", "log", "register", "view")),
     ("maintenance", ("rejudge", "migrate", "delete")),
@@ -1472,11 +1472,11 @@ def selftest() -> int:
     metrics_ids = {c["anchor"] for c in grid_data["checks"]["items"]}
     g = grids(grid_data, pages, guide_html, metrics_ids, reference)
     links = {c["name"]: c["href"] for grp in g["commands"]["groups"] for c in grp["commands"]}
-    expect("command count", g["commands"]["count"], 16)
-    expect("command heading", g["commands"]["heading"], "Sixteen commands")
+    expect("command count", g["commands"]["count"], 17)
+    expect("command heading", g["commands"]["heading"], "Seventeen commands")
     expect("group order", [grp["key"] for grp in g["commands"]["groups"]],
            ["before", "record", "compare", "history", "maintenance"])
-    expect("group sizes", [len(grp["commands"]) for grp in g["commands"]["groups"]], [3, 2, 4, 4, 3])
+    expect("group sizes", [len(grp["commands"]) for grp in g["commands"]["groups"]], [3, 3, 4, 4, 3])
     expect("a command with a page", links["diff"], "product/diff/")
     expect("2. a guide heading with the name in code, over the reference and the text",
            links["promote"], "product/guide/#approving")

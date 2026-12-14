@@ -697,6 +697,10 @@
         "help": "make a run the baseline"
       },
       {
+        "name": "reference",
+        "help": "hold the reference in force against the suite in force, from its document alone: no run is read and no target called"
+      },
+      {
         "name": "delete",
         "help": "remove a run, its journal legs and its replays across the tenant"
       },
