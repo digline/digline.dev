@@ -1150,6 +1150,11 @@ DESCRIPTIONS: dict[str, str] = {
         "target, says so and is compared only with its own kind; accepted, not "
         "built"
     ),
+    "product/adr/0090-what-a-checks-noise-floor-says-about-its-own-false-alarms.md": (
+        "Each check with a noise floor states how often it is reported worse "
+        "when nothing changed and the smallest drop it reports, and the run "
+        "states how many such false alarms to expect; accepted, not released"
+    ),
     # Writing
     "blog/index.md": (
         "The posts, newest first, each with the runs behind it \u2014 written "
