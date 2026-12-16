@@ -429,6 +429,7 @@ nav:
           - ADR 0087 — What a program reading a store may rely on: product/adr/0087-what-a-program-reading-a-store-may-rely-on.md
           - ADR 0088 — The judges' time and a run's duration: product/adr/0088-the-judges-time-and-a-runs-duration.md
           - ADR 0089 — A target that declares it replays captured answers: product/adr/0089-a-target-that-declares-it-replays-captured-answers.md
+          - ADR 0090 — What a check's noise floor says about its own false alarms: product/adr/0090-what-a-checks-noise-floor-says-about-its-own-false-alarms.md
       # The decisions say why it is shaped this way; the roadmap says what is
       # not decided yet. Both come out of digline/digline, like everything here.
       - Changelog: product/changelog.md

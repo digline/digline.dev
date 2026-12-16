@@ -908,6 +908,11 @@ PRODUCT: dict[str, tuple[str, str]] = {
         "A run whose answers were given before it says so in every reading, "
         "and is compared only with a reference of its own kind.",
     ),
+    "product/adr/0090-what-a-checks-noise-floor-says-about-its-own-false-alarms.md": (
+        "ADR 0090: what a check's noise floor says about its own false alarms",
+        "How often a digline check with a noise floor is reported worse when "
+        "nothing changed, the smallest drop it reports, and the run's count.",
+    ),
     "product/walkthroughs/index.md": (
         "Walkthroughs",
         "Come to see how digline is used: five applications, from the first "
