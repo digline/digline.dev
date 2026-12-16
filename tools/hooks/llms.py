@@ -1137,6 +1137,18 @@ DESCRIPTIONS: dict[str, str] = {
         "that may gain sets, and two run --json documents that carry no run; "
         "accepted, not released"
     ),
+    "product/adr/0088-the-judges-time-and-a-runs-duration.md": (
+        "A run records its duration, its target's time and its judges' time, "
+        "and each case's judges' time, kept by the reference; a resumed run is "
+        "byte for byte the uninterrupted one less those keys; accepted, not "
+        "built, the legs of a resumed run held"
+    ),
+    "product/adr/0089-a-target-that-declares-it-replays-captured-answers.md": (
+        "A target declares that it replays captured answers, and a run whose "
+        "answers were given before it, by such a target or by a suite with no "
+        "target, says so and is compared only with its own kind; accepted, not "
+        "built"
+    ),
     # Writing
     "blog/index.md": (
         "The posts, newest first, each with the runs behind it \u2014 written "

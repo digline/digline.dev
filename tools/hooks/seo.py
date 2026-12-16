@@ -898,6 +898,16 @@ PRODUCT: dict[str, tuple[str, str]] = {
         "What a program reading a digline store may rely on, what may change "
         "in a minor, and the two run --json documents that carry no run.",
     ),
+    "product/adr/0088-the-judges-time-and-a-runs-duration.md": (
+        "ADR 0088: the judges' time and a run's duration",
+        "A run records how long its target, its judges and the whole run "
+        "took, and a resumed run is the same document less those times.",
+    ),
+    "product/adr/0089-a-target-that-declares-it-replays-captured-answers.md": (
+        "ADR 0089: a target that declares it replays captured answers",
+        "A run whose answers were given before it says so in every reading, "
+        "and is compared only with a reference of its own kind.",
+    ),
     "product/walkthroughs/index.md": (
         "Walkthroughs",
         "Come to see how digline is used: five applications, from the first "
