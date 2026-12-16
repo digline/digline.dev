@@ -1123,8 +1123,9 @@ DESCRIPTIONS: dict[str, str] = {
     ),
     "product/adr/0085-schema-train-27.md": (
         "schema 27, journal 5 and output 9 in one release: the keys of ADR "
-        "0081, 0083 and 0084, one migration step that writes nothing, and the "
-        "order of the pull requests; accepted, not started"
+        "0081, 0083, 0084, 0088 and 0089 and of a round on the reviewed "
+        "answers, one migration step that writes nothing, and the order of the "
+        "pull requests; accepted, not started"
     ),
     "product/adr/0086-checking-a-reference-without-its-run.md": (
         "digline reference holds the committed reference against the suite in "
@@ -1136,6 +1137,18 @@ DESCRIPTIONS: dict[str, str] = {
         "id and host, the fields of diffed and not its text, a declaration "
         "that may gain sets, and two run --json documents that carry no run; "
         "accepted, not released"
+    ),
+    "product/adr/0088-the-judges-time-and-a-runs-duration.md": (
+        "A run records its duration, its target's time and its judges' time, "
+        "and each case's judges' time, kept by the reference; a resumed run is "
+        "byte for byte the uninterrupted one less those keys; accepted, not "
+        "built, the legs of a resumed run held"
+    ),
+    "product/adr/0089-a-target-that-declares-it-replays-captured-answers.md": (
+        "A target declares that it replays captured answers, and a run whose "
+        "answers were given before it, by such a target or by a suite with no "
+        "target, says so and is compared only with its own kind; accepted, not "
+        "built"
     ),
     # Writing
     "blog/index.md": (
