@@ -1123,8 +1123,9 @@ DESCRIPTIONS: dict[str, str] = {
     ),
     "product/adr/0085-schema-train-27.md": (
         "schema 27, journal 5 and output 9 in one release: the keys of ADR "
-        "0081, 0083 and 0084, one migration step that writes nothing, and the "
-        "order of the pull requests; accepted, not started"
+        "0081, 0083, 0084, 0088 and 0089 and of a round on the reviewed "
+        "answers, one migration step that writes nothing, and the order of the "
+        "pull requests; accepted, not started"
     ),
     "product/adr/0086-checking-a-reference-without-its-run.md": (
         "digline reference holds the committed reference against the suite in "
