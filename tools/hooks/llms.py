@@ -1155,6 +1155,11 @@ DESCRIPTIONS: dict[str, str] = {
         "when nothing changed and the smallest drop it reports, and the run "
         "states how many such false alarms to expect; accepted, not released"
     ),
+    "product/adr/0091-a-rule-held-at-each-step-against-a-state.md": (
+        "EachStep holds a rule at each step of an agent's path against a state "
+        "computed from the steps before it, such as an authorisation still "
+        "valid; accepted, not released"
+    ),
     # Writing
     "blog/index.md": (
         "The posts, newest first, each with the runs behind it \u2014 written "

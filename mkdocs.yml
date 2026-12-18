@@ -430,6 +430,7 @@ nav:
           - ADR 0088 — The judges' time and a run's duration: product/adr/0088-the-judges-time-and-a-runs-duration.md
           - ADR 0089 — A target that declares it replays captured answers: product/adr/0089-a-target-that-declares-it-replays-captured-answers.md
           - ADR 0090 — What a check's noise floor says about its own false alarms: product/adr/0090-what-a-checks-noise-floor-says-about-its-own-false-alarms.md
+          - ADR 0091 — A rule held at each step, against a state: product/adr/0091-a-rule-held-at-each-step-against-a-state.md
       # The decisions say why it is shaped this way; the roadmap says what is
       # not decided yet. Both come out of digline/digline, like everything here.
       - Changelog: product/changelog.md
