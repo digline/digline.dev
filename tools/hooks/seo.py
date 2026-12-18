@@ -913,6 +913,11 @@ PRODUCT: dict[str, tuple[str, str]] = {
         "How often a digline check with a noise floor is reported worse when "
         "nothing changed, the smallest drop it reports, and the run's count.",
     ),
+    "product/adr/0091-a-rule-held-at-each-step-against-a-state.md": (
+        "ADR 0091: a rule held at each step, against a state",
+        "A digline check on an agent's path: a state is computed from the "
+        "steps before each one, and the rule holds where it applies.",
+    ),
     "product/walkthroughs/index.md": (
         "Walkthroughs",
         "Come to see how digline is used: five applications, from the first "
