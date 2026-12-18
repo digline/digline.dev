@@ -918,6 +918,11 @@ PRODUCT: dict[str, tuple[str, str]] = {
         "A digline check on an agent's path: a state is computed from the "
         "steps before each one, and the rule holds where it applies.",
     ),
+    "product/adr/0092-not-applicable-a-third-outcome.md": (
+        "ADR 0092: not applicable, a third outcome",
+        "Why a digline check whose rule met nothing to judge stops passing, and "
+        "what the counts, the comparison and the exit code say of it.",
+    ),
     "product/walkthroughs/index.md": (
         "Walkthroughs",
         "Come to see how digline is used: five applications, from the first "

@@ -1160,6 +1160,11 @@ DESCRIPTIONS: dict[str, str] = {
         "computed from the steps before it, such as an authorisation still "
         "valid; accepted, not released"
     ),
+    "product/adr/0092-not-applicable-a-third-outcome.md": (
+        "a check whose rule met nothing to judge says not applicable instead of "
+        "passing: what the counts, the comparison and the exit code do with it; "
+        "accepted, not built"
+    ),
     # Writing
     "blog/index.md": (
         "The posts, newest first, each with the runs behind it \u2014 written "
