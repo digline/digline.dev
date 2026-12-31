@@ -144,16 +144,57 @@ It has run on 0.7.1 and on every minor release since, each in the
 The line is **exposure**, and it is the same line every time.
 
 A **published advisory** for a vulnerability that shipped: a released
-version, on an index somebody could install from. Five exist: the three
-in the table above, one from the delta-pass over 0.12.0, fixed in
-0.12.1 —
-[GHSA-g25g-q7j3-jcgp](https://github.com/digline/digline/security/advisories/GHSA-g25g-q7j3-jcgp)
-(low, perimeter fields in comparison deltas) — and one from
-[the denominator article](../blog/denominator-trap.md), fixed across
-0.15.1 to 0.15.3 —
-[GHSA-8c38-f965-cgww](https://github.com/digline/digline/security/advisories/GHSA-8c38-f965-cgww)
-(medium, a gate raised from `fail` to `pass` reported as an improvement,
-where an unjudgeable case had shrunk the denominator under it).
+version, on an index somebody could install from. The three in the table
+above were the first. Those published since, oldest first:
+
+- [GHSA-g25g-q7j3-jcgp](https://github.com/digline/digline/security/advisories/GHSA-g25g-q7j3-jcgp)
+  (low, perimeter fields in comparison deltas):
+  digline from 0.6.0, fixed in 0.12.1. Found by the delta-pass over 0.12.0.
+- [GHSA-8c38-f965-cgww](https://github.com/digline/digline/security/advisories/GHSA-8c38-f965-cgww)
+  (medium, a gate raised from `fail` to `pass` reported as an improvement,
+  where an unjudgeable case had shrunk the denominator under it):
+  digline before 0.15.3, fixed across 0.15.1 to 0.15.3. Found by writing
+  [the denominator article](../blog/denominator-trap.md).
+- [GHSA-3q9c-qq5w-ff5m](https://github.com/digline/digline/security/advisories/GHSA-3q9c-qq5w-ff5m)
+  (medium, `digline migrate` writing through a symlink committed in the store):
+  digline before 0.19.2, fixed in 0.19.2.
+- [GHSA-qjqq-hrq4-rfgh](https://github.com/digline/digline/security/advisories/GHSA-qjqq-hrq4-rfgh)
+  (medium, `digline view` comparing two headers the same attacker chose):
+  digline before 0.19.2, fixed in 0.19.2.
+- [GHSA-m9mw-rwqm-g38r](https://github.com/digline/digline/security/advisories/GHSA-m9mw-rwqm-g38r)
+  (medium, `digline register` creating and appending to a file outside the
+  store, on the write that creates the register):
+  digline from 0.13.0, fixed in 0.19.2.
+- [GHSA-cf5q-xj23-cr2q](https://github.com/digline/digline/security/advisories/GHSA-cf5q-xj23-cr2q)
+  (medium, the launch key of `digline view --allow-promote` staying usable in
+  the browser's history):
+  digline 0.21.0, fixed in 0.21.1.
+- [GHSA-j589-v38m-4pwh](https://github.com/digline/digline/security/advisories/GHSA-j589-v38m-4pwh)
+  (low, an AWS account in verdict reasons, run files and reports):
+  digline-bedrock up to 0.6.0, fixed in 0.6.1.
+- [GHSA-x6w8-q92m-23h3](https://github.com/digline/digline/security/advisories/GHSA-x6w8-q92m-23h3)
+  (low, `digline-mcp` returning a suite's case data to the agent when the
+  suite fails to load):
+  digline from 0.6.0 and digline-mcp from 0.1.0, fixed in 0.29.0 and 0.4.5.
+- [GHSA-v524-xvf5-jrf9](https://github.com/digline/digline/security/advisories/GHSA-v524-xvf5-jrf9)
+  (medium, the recorder writing through a symlink committed in the store):
+  digline 1.1.1, fixed in 1.2.0.
+- [GHSA-mg7q-phfv-2g93](https://github.com/digline/digline/security/advisories/GHSA-mg7q-phfv-2g93)
+  (medium, `digline record proxy` answering a web page):
+  digline 1.1.1, fixed in 1.2.0.
+- [GHSA-v7r8-xg2j-wjx4](https://github.com/digline/digline/security/advisories/GHSA-v7r8-xg2j-wjx4)
+  (low, the recorder and the record proxy writing or printing a credential):
+  digline 1.1.1 and digline-anthropic 0.9.0, fixed in 1.2.0 and 0.9.1.
+- [GHSA-333p-3wrq-vcc9](https://github.com/digline/digline/security/advisories/GHSA-333p-3wrq-vcc9)
+  (low, `where` exposing case ids under `--names project`):
+  digline-mcp 0.11.0, fixed in 0.11.1.
+- [GHSA-x4wm-c7hq-9f42](https://github.com/digline/digline/security/advisories/GHSA-x4wm-c7hq-9f42)
+  (low, digline writing through a link planted beside a file it replaces):
+  digline from 1.1.0 to 1.10.1, fixed in 1.11.0.
+
+This list is a copy, kept by hand. The source is
+[the repository's own advisories](https://github.com/digline/digline/security/advisories):
+read there how many there are, and whether one is newer than this page.
 
 A **`Security` entry in the changelog and no advisory** for a finding
 the process caught before it could reach anybody. There is no version to

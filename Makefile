@@ -2,7 +2,7 @@
 # workflow checks the repository out and passes its path instead.
 DIGLINE ?= ../digline
 
-.PHONY: docs preview serve css bricks makefile claims actions dispatch source home opening agents operator indexes posts feed card glyphs assets bar translate i18n translations translation-checks agent build check clean
+.PHONY: docs preview serve css bricks makefile claims actions advisories dispatch source home opening agents operator indexes posts feed card glyphs assets bar translate i18n translations translation-checks agent build check clean
 
 docs:            ## copy digline's docs/ and examples/*/README.md into docs/product/
 	tools/sync-docs.sh $(DIGLINE)
@@ -37,6 +37,10 @@ claims:          ## absolute claims about where data goes, in English and in the
 actions:         ## every action of .github/workflows at a full commit, with its version beside it — needs no build
 	uv run tools/check-actions.py --selftest
 	uv run tools/check-actions.py
+
+advisories:      ## every advisory of digline's that its SECURITY.md names is on /product/security/ too — needs no build
+	uv run tools/check-advisories.py --selftest
+	uv run tools/check-advisories.py $(DIGLINE)
 
 dispatch:        ## every dispatch docs.yml accepts is one it deploys, and digline's two are among them — needs no build
 	uv run tools/check-deploy.py --selftest
@@ -96,7 +100,7 @@ translation-checks: docs  ## every translation against its original: the fake on
 agent: docs      ## the translating agent with a fake model — prompts, skipping, the fixed section, retries, the spending limit, the report, a real build — no network
 	uv run tools/translate.py --selftest
 
-build: docs css makefile claims actions dispatch source home opening agents operator indexes posts feed card glyphs assets bar translate i18n translations translation-checks agent  ## what CI does; a broken link, a wrong sitemap, a stylesheet a browser cannot read, an action at a tag or a branch, an unreleased source, a home.json the home cannot stand behind, a post with no date or a date in the future, a card whose width and height are not the image's, a post missing from the feed or a page in it that is not one, a character with no glyph in its face, a search icon on a page without search or missing from one with it, code a translator may rewrite, a catalog key named and missing, or held and unused, or a translation that does not hold together, or strays from its original, fails it
+build: docs css makefile claims actions advisories dispatch source home opening agents operator indexes posts feed card glyphs assets bar translate i18n translations translation-checks agent  ## what CI does; a broken link, a wrong sitemap, a stylesheet a browser cannot read, an action at a tag or a branch, an advisory of digline's the security page does not name, an unreleased source, a home.json the home cannot stand behind, a post with no date or a date in the future, a card whose width and height are not the image's, a post missing from the feed or a page in it that is not one, a character with no glyph in its face, a search icon on a page without search or missing from one with it, code a translator may rewrite, a catalog key named and missing, or held and unused, or a translation that does not hold together, or strays from its original, fails it
 	uv run mkdocs build --strict
 	tools/check-sitemap.py site
 	python3 tools/check-bricks.py
@@ -109,7 +113,7 @@ build: docs css makefile claims actions dispatch source home opening agents oper
 	uv run tools/check-translate.py site
 	uv run tools/check-translations.py site
 
-check: css makefile claims actions dispatch source  ## the stylesheets, the source, the two generated indexes and the glyphs against an existing site/
+check: css makefile claims actions advisories dispatch source  ## the stylesheets, the source, the two generated indexes and the glyphs against an existing site/
 	tools/check-sitemap.py site
 	python3 tools/check-bricks.py
 	tools/check-llms.py site

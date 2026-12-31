@@ -371,7 +371,7 @@ PRODUCT: dict[str, tuple[str, str]] = {
         "Security",
         "How digline thinks about its own attack surface: the five surfaces, "
         "the boundaries it declares rather than assumes, the fixes it found "
-        "and the four advisories it published \u2014 and the signs you can "
+        "and the advisories it published \u2014 and the signs you can "
         "check for yourself.",
     ),
     "product/roadmap.md": (

@@ -99,6 +99,8 @@ Why: `pages/product/operator.md` was written on 9 September as a copy of `exampl
 
 The gate, for the countable half: `tools/sync-docs.sh` writes `.operator-facts.json` (`tools/operator_facts.py`) — the alerts that ship, the files of `examples/operator/`, and digline's command list as `home.json` has it, all read at the latest `v*` tag the checkout contains. `tools/hooks/operator_page.py` fails the build when `/product/operator/` states a number of alerts that is not the number that ship, or names a command or one of those files as code. `promote` is the one command the page may name, because its *absence* from the operator's surface is the page's argument.
 
+The gate, for the advisories: `tools/check-advisories.py` (`make advisories`, in `make build` and in CI) fails when digline's `SECURITY.md` names an advisory of digline's that `pages/product/security.md` does not. It names the advisory: add it to the page's list, with the severity and the versions its own page gives. So an advisory written into `SECURITY.md` on digline's `main` turns this repository's `Build` red until the page has it, on every pull request and on a deploy too, and the live site keeps what it had meanwhile. Write the page's entry at the same time as the one in `SECURITY.md`: a page that names an advisory early passes. It does not read the severity or the versions, and it does not ask GitHub what is published: digline's own weekly run compares that with `SECURITY.md`.
+
 A decision rule is not gated and cannot be: it is a sentence, not a number. The answer there is not to write one — say what the operator is for, and let the example say what it decides.
 
 ## A release that changes rule 1 of AGENTS.md
